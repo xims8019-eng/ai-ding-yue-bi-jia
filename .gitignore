@@ -1,0 +1,7 @@
+node_modules
+.env
+.env.local
+data/app.db
+client/dist
+.vercel
+.DS_Store

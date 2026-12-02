@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>AI订阅比价</title>
+<meta name="description" content="个人 AI 订阅比价页：只用水獭 shuita.xyz 公开行情，核心 19 档 ChatGPT / Claude / Gemini / Grok / Cursor / Codex，每天 08:02 / 13:02 / 19:02 刷新。" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<header class="top">
+  <h1>AI订阅比价</h1>
+  <p class="sub">只做信息聚合，数据来源水獭 shuita.xyz，购买请前往原站。最低价常对应短效 / 共享 / 短质保等不同规格，同规格再比。</p>
+  <div class="stats" id="stats">
+    <div class="stat"><b id="stat-total">–</b><span>核心商品</span></div>
+    <div class="stat"><b id="stat-stock">–</b><span>有货商品</span></div>
+    <div class="stat"><b id="stat-shops">–</b><span>覆盖店铺</span></div>
+    <div class="stat"><b id="stat-updated">–</b><span>数据更新时间</span></div>
+  </div>
+  <div class="search-row">
+    <input id="search" type="search" placeholder="搜索商品名，如 GPT Plus、Claude Pro、Gemini" autocomplete="off" />
+    <button id="filter-toggle" type="button">筛选<span id="filter-dot" class="dot hidden" aria-hidden="true"></span></button>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="品牌筛选"></div>
+  <div class="filter-row hidden" id="filter-row">
+    <label>排序
+      <select id="sort">
+        <option value="low">价格从低到高</option>
+        <option value="save">比官方价省最多</option>
+        <option value="drop">较上次降幅最大</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="only-drop" /> 只看降价</label>
+    <div class="view-toggle" role="group" aria-label="视图切换">
+      <button id="view-card" type="button" class="active">卡片</button>
+      <button id="view-list" type="button">列表</button>
+    </div>
+  </div>
+  <p class="count" id="count">共 – 档商品 · 当前显示 – 档</p>
+</header>
+<main id="list" class="cards" aria-live="polite"></main>
+<footer>
+  <p id="meta-line">数据来源：水獭 shuita.xyz（llms.txt 公开行情，每小时更新）。本页只展示 19 档核心商品的最低价摘要并链回原页，不做整站复制；引用请注明水獭并附原文链接。</p>
+  <p>每天 08:02 / 13:02 / 19:02（北京时间）刷新；Vercel 定时任务 08:02 为备份。刷新方式见仓库 README。</p>
+  <p><button id="refresh" type="button">立即刷新</button> <span id="refresh-note"></span></p>
+</footer>
+<script src="./app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+// 解析水獭 shuita.xyz 公开的 llms.txt。
+// 只读公开行情，不爬卡网、不绕验证。llms.txt 每小时更新，
+// 直接 curl 会被 Cloudflare 挡（403），所以刷新由 Muse 用浏览器读
+// 到文本后 POST /api/refresh，或由 /api/cron 尝试直读（失败会如实返回）。
+
+export interface PriceItem {
+  sku: string;
+  name: string;
+  brand: string;
+  lowestPrice: number;
+  highestPrice: number | null;
+  shopCount: number;
+  officialUsd: number | null;
+  officialCny: number | null;
+  officialLabel: string | null;
+  note: string;
+  sourceUrl: string;
+}
+
+export interface PriceMeta {
+  shopCount: number | null;
+  listingCount: number | null;
+  sourceUpdatedLabel: string | null;
+  updatedAt: string | null;
+}
+
+export interface ParsedPrices {
+  products: PriceItem[];
+  meta: PriceMeta;
+}
+
+// 核心 19 档（和 Muse 空间版一致）。官方价是 llms.txt 里写的美区月价，
+// 固定不变也照原文取，解析不到时用这里的默认值补。
+export const CORE_SKUS: Record<string, { name: string; brand: string; officialUsd: number | null; officialCny: number | null }> = {
+  gpt_plus_topup: { name: "Plus 月付直充", brand: "ChatGPT", officialUsd: 20, officialCny: 133 },
+  gpt_plus_month: { name: "Plus 月付成品号", brand: "ChatGPT", officialUsd: 20, officialCny: 133 },
+  gpt_go: { name: "Go 月付", brand: "ChatGPT", officialUsd: 8, officialCny: 53 },
+  gpt_plus_short: { name: "短效 Plus", brand: "ChatGPT", officialUsd: null, officialCny: null },
+  gpt_pro_5x: { name: "Pro 5X", brand: "ChatGPT", officialUsd: 100, officialCny: 666 },
+  gpt_pro_20x: { name: "Pro 20X", brand: "ChatGPT", officialUsd: 200, officialCny: 1332 },
+  claude_pro: { name: "Claude Pro", brand: "Claude", officialUsd: 20, officialCny: 133 },
+  claude_5x: { name: "Claude Max 5X", brand: "Claude", officialUsd: 100, officialCny: 666 },
+  claude_20x: { name: "Claude Max 20X", brand: "Claude", officialUsd: 200, officialCny: 1332 },
+  gemini_pro: { name: "Gemini Pro", brand: "Gemini", officialUsd: 19.99, officialCny: 133 },
+  gemini_ultra: { name: "Gemini Ultra", brand: "Gemini", officialUsd: 99.99, officialCny: 666 },
+  gemini_pro_short: { name: "短效 Gemini Pro", brand: "Gemini", officialUsd: null, officialCny: null },
+  grok_super: { name: "Super Grok 月卡", brand: "Grok", officialUsd: 30, officialCny: 200 },
+  grok_plus: { name: "Grok Plus 月卡", brand: "Grok", officialUsd: null, officialCny: null },
+  grok_super_15x: { name: "SuperGrok 15x 月卡", brand: "Grok", officialUsd: null, officialCny: null },
+  grok_heavy: { name: "Grok Heavy 月卡", brand: "Grok", officialUsd: 300, officialCny: 1998 },
+  cursor_pro: { name: "Cursor Pro", brand: "Cursor", officialUsd: null, officialCny: null },
+  cursor_ultra: { name: "Cursor Ultra", brand: "Cursor", officialUsd: null, officialCny: null },
+  codex_credit: { name: "Codex 额度", brand: "Codex", officialUsd: null, officialCny: null },
+};
+
+const LINE_RE =
+  /\[([^\]]+)\]\(https:\/\/shuita\.xyz\/sku\/([a-z0-9_]+)\): 可买最低价 ¥([\d.]+)(?:，店内最高 ¥([\d.]+))?(?:，(\d+) 家卡网在售)?(?:；美区官方月价 \$([\d.]+)（约 ¥([\d.]+)）)?/;
+
+export function parseLlms(text: string): ParsedPrices {
+  const meta: PriceMeta = { shopCount: null, listingCount: null, sourceUpdatedLabel: null, updatedAt: null };
+  const head = text.match(/(\d+) 家发卡网[^、]*、([\d,]+) 件在售商品/);
+  if (head) {
+    meta.shopCount = Number(head[1]);
+    meta.listingCount = Number(head[2].replace(/,/g, ""));
+  }
+  const upd = text.match(/数据更新状态：([^\n。]+)/);
+  if (upd) meta.sourceUpdatedLabel = upd[1].trim();
+
+  const products: PriceItem[] = [];
+  for (const line of text.split("\n")) {
+    const m = line.match(LINE_RE);
+    if (!m) continue;
+    const sku = m[2];
+    const core = CORE_SKUS[sku];
+    if (!core) continue;
+    // 行尾最后一个括号是商品说明，例如（给你自己的账号充一个月 Plus，聊天记录保留）
+    const noteMatch = line.match(/（([^）]*)）\s*$/);
+    const officialUsd = m[6] ? Number(m[6]) : core.officialUsd;
+    const officialCny = m[7] ? Number(m[7]) : core.officialCny;
+    products.push({
+      sku,
+      name: m[1].trim(),
+      brand: core.brand,
+      lowestPrice: Number(m[3]),
+      highestPrice: m[4] ? Number(m[4]) : null,
+      shopCount: m[5] ? Number(m[5]) : 0,
+      officialUsd,
+      officialCny,
+      officialLabel: officialUsd ? `美区官方月价 $${officialUsd}` : null,
+      note: noteMatch ? noteMatch[1] : "",
+      sourceUrl: `https://shuita.xyz/sku/${sku}`,
+    });
+  }
+  // 按 CORE_SKUS 的顺序排，缺失的档直接丢掉、不编数据。
+  const order = Object.keys(CORE_SKUS);
+  products.sort((a, b) => order.indexOf(a.sku) - order.indexOf(b.sku));
+  return { products, meta };
+}

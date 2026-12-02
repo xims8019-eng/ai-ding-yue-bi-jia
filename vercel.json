@@ -1,0 +1,1 @@
+{"buildCommand":"bun run build","crons":[{"path":"/api/cron","schedule":"2 0 * * *"}],"functions":{"api/cron.ts":{"maxDuration":300},"api/prices.ts":{"maxDuration":300},"api/refresh.ts":{"maxDuration":300}},"outputDirectory":"client/dist","regions":["sin1"]}

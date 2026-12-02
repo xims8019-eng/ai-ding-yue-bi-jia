@@ -1,0 +1,95 @@
+// 本地刷新脚本：Muse 用浏览器读到水獭 llms.txt 全文后，存成 llms.txt，
+// 再跑这个脚本生成 data/prices.json，提交到 GitHub，Vercel 自动重新部署。
+// 用法：bun scripts/parse-llms.mjs /tmp/llms.txt
+// 和 server/src/parseLlms.ts 是同一套解析规则，保持一致。
+import { readFileSync, writeFileSync } from "node:fs";
+
+const CORE = {
+  gpt_plus_topup: { name: "Plus 月付直充", brand: "ChatGPT", officialUsd: 20, officialCny: 133 },
+  gpt_plus_month: { name: "Plus 月付成品号", brand: "ChatGPT", officialUsd: 20, officialCny: 133 },
+  gpt_go: { name: "Go 月付", brand: "ChatGPT", officialUsd: 8, officialCny: 53 },
+  gpt_plus_short: { name: "短效 Plus", brand: "ChatGPT", officialUsd: null, officialCny: null },
+  gpt_pro_5x: { name: "Pro 5X", brand: "ChatGPT", officialUsd: 100, officialCny: 666 },
+  gpt_pro_20x: { name: "Pro 20X", brand: "ChatGPT", officialUsd: 200, officialCny: 1332 },
+  claude_pro: { name: "Claude Pro", brand: "Claude", officialUsd: 20, officialCny: 133 },
+  claude_5x: { name: "Claude Max 5X", brand: "Claude", officialUsd: 100, officialCny: 666 },
+  claude_20x: { name: "Claude Max 20X", brand: "Claude", officialUsd: 200, officialCny: 1332 },
+  gemini_pro: { name: "Gemini Pro", brand: "Gemini", officialUsd: 19.99, officialCny: 133 },
+  gemini_ultra: { name: "Gemini Ultra", brand: "Gemini", officialUsd: 99.99, officialCny: 666 },
+  gemini_pro_short: { name: "短效 Gemini Pro", brand: "Gemini", officialUsd: null, officialCny: null },
+  grok_super: { name: "Super Grok 月卡", brand: "Grok", officialUsd: 30, officialCny: 200 },
+  grok_plus: { name: "Grok Plus 月卡", brand: "Grok", officialUsd: null, officialCny: null },
+  grok_super_15x: { name: "SuperGrok 15x 月卡", brand: "Grok", officialUsd: null, officialCny: null },
+  grok_heavy: { name: "Grok Heavy 月卡", brand: "Grok", officialUsd: 300, officialCny: 1998 },
+  cursor_pro: { name: "Cursor Pro", brand: "Cursor", officialUsd: null, officialCny: null },
+  cursor_ultra: { name: "Cursor Ultra", brand: "Cursor", officialUsd: null, officialCny: null },
+  codex_credit: { name: "Codex 额度", brand: "Codex", officialUsd: null, officialCny: null },
+};
+
+const LINE_RE = /\[([^\]]+)\]\(https:\/\/shuita\.xyz\/sku\/([a-z0-9_]+)\): 可买最低价 ¥([\d.]+)(?:，店内最高 ¥([\d.]+))?(?:，(\d+) 家卡网在售)?(?:；美区官方月价 \$([\d.]+)（约 ¥([\d.]+)）)?/;
+
+const file = process.argv[2];
+if (!file) {
+  console.error("用法：bun scripts/parse-llms.mjs /path/to/llms.txt");
+  process.exit(1);
+}
+const text = readFileSync(file, "utf-8");
+const meta = { shopCount: null, listingCount: null, sourceUpdatedLabel: null, status: "idle", updatedAt: null, source: "shuita.xyz/llms.txt" };
+const head = text.match(/(\d+) 家发卡网[^、]*、([\d,]+) 件在售商品/);
+if (head) {
+  meta.shopCount = Number(head[1]);
+  meta.listingCount = Number(head[2].replace(/,/g, ""));
+}
+const upd = text.match(/数据更新状态：([^\n。]+)/);
+if (upd) {
+  meta.sourceUpdatedLabel = upd[1].trim();
+  // "12月2日 15:32 更新" -> 2026-12-02T15:32:00+08:00（只在当年内有效，跨年需人工改）
+  const m = meta.sourceUpdatedLabel.match(/(\d+)月(\d+)日 (\d+):(\d+)/);
+  if (m) meta.updatedAt = `2026-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}T${m[3].padStart(2, "0")}:${m[4].padStart(2, "0")}:00+08:00`;
+}
+const prev = JSON.parse(readFileSync(new URL("../data/prices.json", import.meta.url), "utf-8"));
+const prevMap = new Map(prev.products.map((p) => [p.sku, p.lowestPrice]));
+const history = JSON.parse(readFileSync(new URL("../data/history.json", import.meta.url), "utf-8"));
+const products = [];
+for (const line of text.split("\n")) {
+  const m = line.match(LINE_RE);
+  if (!m || !CORE[m[2]]) continue;
+  const sku = m[2];
+  const core = CORE[sku];
+  const noteMatch = line.match(/（([^）]*)）\s*$/);
+  const lowest = Number(m[3]);
+  const weekLow = Math.min(
+    lowest,
+    ...history.snapshots.map((s) => s.prices[sku]).filter((v) => typeof v === "number"),
+  );
+  products.push({
+    sku,
+    name: m[1].trim(),
+    brand: core.brand,
+    lowestPrice: lowest,
+    highestPrice: m[4] ? Number(m[4]) : null,
+    shopCount: m[5] ? Number(m[5]) : 0,
+    officialUsd: m[6] ? Number(m[6]) : core.officialUsd,
+    officialCny: m[7] ? Number(m[7]) : core.officialCny,
+    officialLabel: m[6] ? `美区官方月价 $${m[6]}` : core.officialUsd ? `美区官方月价 $${core.officialUsd}` : null,
+    note: noteMatch ? noteMatch[1] : "",
+    sourceUrl: `https://shuita.xyz/sku/${sku}`,
+    prevPrice: prevMap.has(sku) ? prevMap.get(sku) : null,
+    weekLow,
+    updatedAt: meta.updatedAt,
+  });
+}
+const order = Object.keys(CORE);
+products.sort((a, b) => order.indexOf(a.sku) - order.indexOf(b.sku));
+if (products.length !== 19) {
+  console.error(`只解析到 ${products.length} 档，预期 19 档，先别提交，检查 llms.txt 是不是没读全`);
+  process.exit(1);
+}
+writeFileSync(new URL("../data/prices.json", import.meta.url), JSON.stringify({ meta, products }));
+const prices = Object.fromEntries(products.map((p) => [p.sku, p.lowestPrice]));
+if (history.snapshots[history.snapshots.length - 1]?.label !== meta.sourceUpdatedLabel) {
+  history.snapshots.push({ label: meta.sourceUpdatedLabel, prices });
+}
+history.snapshots = history.snapshots.slice(-30);
+writeFileSync(new URL("../data/history.json", import.meta.url), JSON.stringify(history));
+console.log(`解析到 ${products.length} 档，来源 ${meta.sourceUpdatedLabel}，已写 data/prices.json`);
