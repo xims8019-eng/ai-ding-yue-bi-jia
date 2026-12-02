@@ -77,6 +77,26 @@ export function parseLlms(text: string): ParsedPrices {
   const upd = text.match(/数据更新状态：([^\n。]+)/);
   if (upd) meta.sourceUpdatedLabel = upd[1].trim();
 
+  // 行尾最后一个括号是商品说明，例如（ChatGPT Pro 5X（$100 档）账号或代充）——
+  // 说明里可能还有一层括号，所以不能用 [^）]*，要按括号深度从行尾往回找。
+  // 若最后一组括号是官方价（约 ¥N）则说明没有商品说明。
+  const lastParenNote = (line: string): string => {
+    const end = line.lastIndexOf("）");
+    if (end === -1) return "";
+    let depth = 0;
+    for (let i = end; i >= 0; i--) {
+      if (line[i] === "）") depth++;
+      else if (line[i] === "（") {
+        depth--;
+        if (depth === 0) {
+          const inner = line.slice(i + 1, end);
+          return inner.startsWith("约 ¥") ? "" : inner;
+        }
+      }
+    }
+    return "";
+  };
+
   const products: PriceItem[] = [];
   for (const line of text.split("\n")) {
     const m = line.match(LINE_RE);
@@ -84,8 +104,9 @@ export function parseLlms(text: string): ParsedPrices {
     const sku = m[2];
     const core = CORE_SKUS[sku];
     if (!core) continue;
-    // 行尾最后一个括号是商品说明，例如（给你自己的账号充一个月 Plus，聊天记录保留）
-    const noteMatch = line.match(/（([^）]*)）\s*$/);
+    // 行尾最后一个括号是商品说明，例如（ChatGPT Pro 5X（$100 档）账号或代充）——
+    // 说明里可能还有一层括号，所以不能用 [^）]*，要按括号深度从行尾往回找。
+    const note = lastParenNote(line);
     const officialUsd = m[6] ? Number(m[6]) : core.officialUsd;
     const officialCny = m[7] ? Number(m[7]) : core.officialCny;
     products.push({
@@ -98,7 +119,7 @@ export function parseLlms(text: string): ParsedPrices {
       officialUsd,
       officialCny,
       officialLabel: officialUsd ? `美区官方月价 $${officialUsd}` : null,
-      note: noteMatch ? noteMatch[1] : "",
+      note,
       sourceUrl: `https://shuita.xyz/sku/${sku}`,
       // 默认去水獭商品页；有最低价店铺数据时由 add-lowest-shops.mjs 覆盖。
       lowestShopName: null,

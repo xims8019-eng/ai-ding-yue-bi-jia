@@ -50,13 +50,33 @@ if (upd) {
 const prev = JSON.parse(readFileSync(new URL("../data/prices.json", import.meta.url), "utf-8"));
 const prevMap = new Map(prev.products.map((p) => [p.sku, p.lowestPrice]));
 const history = JSON.parse(readFileSync(new URL("../data/history.json", import.meta.url), "utf-8"));
+// 行尾最后一个括号是商品说明，例如（ChatGPT Pro 5X（$100 档）账号或代充）——
+// 说明里可能还有一层括号，所以不能用 [^）]*，要按括号深度从行尾往回找。
+// 若最后一组括号是官方价（约 ¥N）则说明没有商品说明。
+const lastParenNote = (line) => {
+  const end = line.lastIndexOf("）");
+  if (end === -1) return "";
+  let depth = 0;
+  for (let i = end; i >= 0; i--) {
+    if (line[i] === "）") depth++;
+    else if (line[i] === "（") {
+      depth--;
+      if (depth === 0) {
+        const inner = line.slice(i + 1, end);
+        return inner.startsWith("约 ¥") ? "" : inner;
+      }
+    }
+  }
+  return "";
+};
+
 const products = [];
 for (const line of text.split("\n")) {
   const m = line.match(LINE_RE);
   if (!m || !CORE[m[2]]) continue;
   const sku = m[2];
   const core = CORE[sku];
-  const noteMatch = line.match(/（([^）]*)）\s*$/);
+  const note = lastParenNote(line);
   const lowest = Number(m[3]);
   const weekLow = Math.min(
     lowest,
@@ -72,7 +92,7 @@ for (const line of text.split("\n")) {
     officialUsd: m[6] ? Number(m[6]) : core.officialUsd,
     officialCny: m[7] ? Number(m[7]) : core.officialCny,
     officialLabel: m[6] ? `美区官方月价 $${m[6]}` : core.officialUsd ? `美区官方月价 $${core.officialUsd}` : null,
-    note: noteMatch ? noteMatch[1] : "",
+    note,
     sourceUrl: `https://shuita.xyz/sku/${sku}`,
     prevPrice: prevMap.has(sku) ? prevMap.get(sku) : null,
     weekLow,

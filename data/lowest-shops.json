@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02 20:33",
+  "generated_at": "2026-12-02 21:32",
   "note": "每档的 lowest 是 MCP shop_floors 里第一条 stock_status=in_stock 的报价（价格和 llms.txt 的可买最低价逐档对过，19 档全一致）。direct 是第一条有货、非 USDT 专付、shop_token 本身就是域名的报价；verified 表示我用浏览器打开过该店铺首页并看到了真实商品（3sun.cc 只返回 LOADING 的 JS 壳，算未验证，不直连）。usdt_only 的店一律不进 direct，因为用户用支付宝/微信付款。",
   "shops": {
     "claude_20x": {
@@ -180,9 +180,9 @@
         "verified": true
       },
       "lowest": {
-        "name": "瑕蝶AI源头直供",
-        "price": 538,
-        "token": "S366480"
+        "name": "AI奥特曼",
+        "price": 578.9,
+        "token": "S205325"
       }
     },
     "grok_heavy": {
