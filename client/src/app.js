@@ -1,14 +1,59 @@
 // 前端只读数据：先问 /api/prices（配了 Turso 时是库里最新数据），
 // 失败就读构建时拷进来的 data/prices.json 快照，页面不会空着。
-const BRANDS = ["全部", "ChatGPT", "Claude", "Gemini", "Grok", "Cursor", "Codex"];
+// 版式按 Winey 抖音视频里的截图重做（2026-12-02）：
+// 截图 1：AI聚合比价空间主页（四格统计、搜索+筛选、商品快筛、计数行）；
+// 截图 2：按商品筛选后的逐条报价卡（店铺标签、红色大价、有货徽标、观察时间、绿色去购买）；
+// 截图 3–4：aiprice.club 的商品详情页（价格对比、渠道报价表、形态分栏、店铺行）。
+// 本站只覆盖 19 档核心商品的最低价摘要，不是全量 6,477 条报价，
+// 所以卡片按档展示最低价那条报价，详情页的渠道表只列已核实的最低价店和直达店，
+// 全量渠道在水獭原商品页看。绝不编造没有的报价、店铺或库存数。
+const CHIPS = [
+  { label: "GPT Plus", test: (p) => p.sku.startsWith("gpt_plus") },
+  { label: "Claude Pro", test: (p) => p.sku === "claude_pro" },
+  { label: "Claude Max 20x", test: (p) => p.sku === "claude_20x" },
+  { label: "Gemini Pro", test: (p) => p.name.includes("Gemini Pro") },
+  { label: "Grok", test: (p) => p.sku.startsWith("grok_") },
+  { label: "Cursor", test: (p) => p.sku.startsWith("cursor_") },
+  { label: "Codex", test: (p) => p.sku === "codex_credit" },
+];
+// 交付形态：按商品本身归类（直充 = 代充），不是逐店核实；
+// 详情页的形态分栏只按这个归类过滤已列出的渠道行。
+const FORM_BY_SKU = {
+  gpt_plus_topup: "代充", gpt_plus_month: "成品号", gpt_go: "代充",
+  gpt_plus_short: "短效", gpt_pro_5x: "代充", gpt_pro_20x: "代充",
+  claude_pro: "代充", claude_5x: "代充", claude_20x: "代充",
+  gemini_pro: "卡密", gemini_ultra: "卡密", gemini_pro_short: "短效",
+  grok_super: "代充", grok_plus: "代充", grok_super_15x: "代充",
+  grok_heavy: "代充", cursor_pro: "代充", cursor_ultra: "代充",
+  codex_credit: "代充",
+};
+const FORMS = ["全部", "成品号", "代充", "卡密", "短效"];
+const DOMAIN_RE = /^[A-Za-z0-9][A-Za-z0-9.-]*\.[A-Za-z]{2,}$/;
+
 let all = [];
 let meta = {};
-let brand = "全部";
+let chip = null; // 当前选中的商品快筛，没有就是全部
 let view = "card";
+let detailSku = null;
+let detailForm = "全部";
+let detailQuery = "";
+let detailOnlyStock = true;
+let detailOnlyStandard = true;
 
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => "¥" + Number(n).toLocaleString("zh-CN", { maximumFractionDigits: 2 });
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+// 平台标签：按店铺 token 的形态推断（截图里链动小铺 / 16688 / 自建站就是这么标的）。
+// token 是域名 → 自建站；S+数字 → 16688；全大写数字的平台码 → 链动小铺；
+// 其他认不出的不标平台，只留“水獭”。
+function platformTag(token) {
+  if (!token) return "";
+  if (DOMAIN_RE.test(token)) return "自建站";
+  if (/^S\d+$/.test(token)) return "16688";
+  if (/^[A-Z0-9]{5,}$/.test(token)) return "链动小铺";
+  return "";
+}
 
 function save(p) {
   if (p.officialCny == null || p.lowestPrice == null) return null;
@@ -17,6 +62,9 @@ function save(p) {
 function dropPct(p) {
   if (p.prevPrice == null || !p.prevPrice) return null;
   return ((p.prevPrice - p.lowestPrice) / p.prevPrice) * 100;
+}
+function updatedLabel() {
+  return meta.sourceUpdatedLabel ? meta.sourceUpdatedLabel.replace(" 更新", "") : "–";
 }
 
 async function load() {
@@ -39,29 +87,34 @@ async function load() {
 }
 
 function renderStats() {
-  $("stat-total").textContent = all.length;
-  $("stat-stock").textContent = `${all.length} / ${all.length}`;
+  $("stat-total").textContent = meta.listingCount != null
+    ? Number(meta.listingCount).toLocaleString("zh-CN") : all.length;
   $("stat-shops").textContent = meta.shopCount ?? "–";
-  $("stat-updated").textContent = meta.sourceUpdatedLabel ? meta.sourceUpdatedLabel.replace(" 更新", "") : "–";
+  $("stat-stock").textContent = `${all.length} / ${all.length}`;
+  $("stat-updated").textContent = updatedLabel();
 }
 
 function renderChips() {
   const box = $("chips");
   box.innerHTML = "";
-  for (const b of BRANDS) {
+  for (const c of CHIPS) {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "chip" + (brand === b ? " active" : "");
-    btn.textContent = b;
-    btn.onclick = () => { brand = b; renderChips(); render(); };
+    btn.className = "chip" + (chip === c.label ? " active" : "");
+    btn.textContent = c.label;
+    btn.onclick = () => { chip = chip === c.label ? null : c.label; renderChips(); render(); };
     box.appendChild(btn);
   }
 }
 
 function filtered() {
   const q = $("search").value.trim().toLowerCase();
-  let list = all.filter((p) => (brand === "全部" || p.brand === brand));
-  if (q) list = list.filter((p) => (p.name + p.brand + p.sku).toLowerCase().includes(q));
+  let list = all;
+  if (chip) {
+    const c = CHIPS.find((x) => x.label === chip);
+    if (c) list = list.filter(c.test);
+  }
+  if (q) list = list.filter((p) => (p.name + p.brand + p.sku + (p.lowestShopName || "")).toLowerCase().includes(q));
   if ($("only-drop").checked) list = list.filter((p) => dropPct(p) !== null && dropPct(p) > 0);
   const sort = $("sort").value;
   const arr = [...list];
@@ -73,7 +126,9 @@ function filtered() {
 
 function render() {
   const list = filtered();
-  $("count").textContent = `共 ${all.length} 档商品 · 当前显示 ${list.length} 档`;
+  const total = meta.listingCount != null ? Number(meta.listingCount).toLocaleString("zh-CN") : all.length;
+  $("count").textContent = `共 ${total} 件商品 · 当前显示 ${list.length} 档`;
+  $("page").textContent = "第 1 / 1 页";
   const dot = $("filter-dot");
   const active = $("sort").value !== "low" || $("only-drop").checked;
   dot.classList.toggle("hidden", !active);
@@ -87,38 +142,191 @@ function render() {
     box.appendChild(p);
     return;
   }
-  for (const p of list) {
-    const card = document.createElement("article");
-    card.className = "card";
-    const s = save(p);
-    const d = dropPct(p);
-    const week = p.weekLow != null && p.weekLow < p.lowestPrice ? `<span class="low7">7 天最低 ¥${p.weekLow}</span>` : (p.weekLow === p.lowestPrice ? `<span class="low7">7 天最低</span>` : "");
-    const buyUrl = p.buyUrl || p.sourceUrl;
-    const buyLabel = p.buyLabel || "去购买";
-    // 主按钮直达店铺时，备选链回水獭比价页；主按钮是水獭页时，
-    // 有已验证的独立站就多一条“直达店铺”小链接。
-    const altBuy =
-      buyUrl !== p.sourceUrl
-        ? `<a class="alt-buy" href="${p.sourceUrl}" target="_blank" rel="noopener">水獭比价</a>`
-        : p.directShopUrl
-          ? `<a class="alt-buy" href="${p.directShopUrl}" target="_blank" rel="noopener">直达 ${esc(p.directShopName)} ¥${p.directShopPrice}</a>`
-          : "";
-    const shopName = esc(p.lowestShopName) || "—";
-    card.innerHTML = `
-      <div class="top-row"><span class="src">水獭</span><span class="brand-tag">${p.brand}</span></div>
-      <h2>${p.name}</h2>
-      <p class="note">${p.note || ""}</p>
+  for (const p of list) box.appendChild(cardEl(p));
+}
+
+function cardEl(p) {
+  const card = document.createElement("article");
+  card.className = "card";
+  const s = save(p);
+  const d = dropPct(p);
+  const week = p.weekLow != null && p.weekLow < p.lowestPrice
+    ? `<span class="low7">7 天最低 ¥${p.weekLow}</span>`
+    : (p.weekLow === p.lowestPrice ? `<span class="low7">7 天最低</span>` : "");
+  const buyUrl = p.buyUrl || p.sourceUrl;
+  const buyLabel = p.buyLabel || "去购买";
+  // 主按钮直达店铺时，备选链回水獭比价页；主按钮是水獭页时，
+  // 有已验证的独立站就多一条“直达店铺”小链接。
+  const altBuy =
+    buyUrl !== p.sourceUrl
+      ? `<a class="alt-buy" href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">水獭比价</a>`
+      : p.directShopUrl
+        ? `<a class="alt-buy" href="${esc(p.directShopUrl)}" target="_blank" rel="noopener">直达 ${esc(p.directShopName)} ¥${p.directShopPrice}</a>`
+        : "";
+  const platform = platformTag(p.lowestShopToken);
+  const shopName = esc(p.lowestShopName) || "—";
+  card.innerHTML = `
+    <div class="tags-row">
+      ${platform ? `<span class="platform-tag">${platform}</span>` : ""}
+      <span class="src">水獭</span>
+      <span class="product-pill">${esc(p.name)}</span>
+    </div>
+    <h2>${esc(p.name)}</h2>
+    ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
+    <div class="price-row">
       <div class="price"><small>¥</small>${Number(p.lowestPrice).toLocaleString("zh-CN", { maximumFractionDigits: 2 })}</div>
-      <div class="meta-line">
-        <span class="badge">有货 ${p.shopCount} 家</span>
-        ${p.officialLabel ? `<span>${p.officialLabel}（约 ¥${p.officialCny}）</span>` : ""}
+      <span class="badge">有货 ${p.shopCount} 家</span>
+    </div>
+    <div class="shop-row">
+      <div class="shop-info">
+        <b>${shopName}</b>
+        <span>观察于 ${esc(updatedLabel())}</span>
+      </div>
+      <a class="buy" href="${esc(buyUrl)}" target="_blank" rel="noopener">${buyLabel}</a>
+    </div>
+    <div class="card-foot">
+      <span class="foot-meta">
+        ${p.officialLabel ? `<span>${esc(p.officialLabel)}（约 ¥${p.officialCny}）</span>` : ""}
         ${s !== null && s > 0 ? `<span>比官方省 ¥${s}</span>` : ""}
         ${d !== null && d !== 0 ? `<span>较上次 ${d > 0 ? "跌" : "涨"} ${Math.abs(d).toFixed(1)}%</span>` : ""}
         ${week}
-      </div>
-      <div class="bottom-row"><span class="shop">最低价店：${shopName}</span><span class="buy-wrap">${altBuy}<a class="buy" href="${buyUrl}" target="_blank" rel="noopener">${buyLabel}</a></span></div>`;
-    box.appendChild(card);
+      </span>
+      <span class="foot-links">${altBuy}<a class="detail-link" href="#/sku/${p.sku}">查看渠道报价 →</a></span>
+    </div>`;
+  card.addEventListener("click", (e) => {
+    if (e.target.closest("a, button")) return;
+    location.hash = `#/sku/${p.sku}`;
+  });
+  return card;
+}
+
+// ---- 商品详情页（截图 3–4：aiprice.club 的价格对比 + 渠道报价表）----
+// 渠道行只列本站已核实的两个：最低价店、直达店（和最低价店不同店时才另列一行）。
+// 全量渠道没有逐店数据，不编，最后一行链去水獭原商品页看全部。
+function channelsOf(p) {
+  const form = FORM_BY_SKU[p.sku] || "代充";
+  const rows = [{
+    shop: p.lowestShopName, token: p.lowestShopToken, price: p.lowestPrice,
+    url: p.buyUrl || p.sourceUrl, label: p.buyLabel || "去购买",
+    form, standard: true, stock: true, note: p.note || "",
+  }];
+  if (p.directShopUrl && p.directShopName !== p.lowestShopName) {
+    rows.push({
+      shop: p.directShopName, token: p.directShopUrl.replace(/^https?:\/\//, "").replace(/\/$/, ""),
+      price: p.directShopPrice, url: p.directShopUrl, label: "前往购买",
+      form, standard: true, stock: true, note: p.note || "",
+    });
   }
+  return rows;
+}
+
+function openDetail(sku) {
+  const p = all.find((x) => x.sku === sku);
+  detailSku = p ? sku : null;
+  if (!p) { closeDetail(); return; }
+  detailForm = "全部";
+  detailQuery = "";
+  detailOnlyStock = true;
+  detailOnlyStandard = true;
+  $("list").classList.add("hidden");
+  document.querySelector("header.top").classList.add("hidden");
+  document.querySelector("footer").classList.add("hidden");
+  const d = $("detail");
+  d.classList.remove("hidden");
+  renderDetail(p);
+  window.scrollTo(0, 0);
+}
+
+function closeDetail() {
+  detailSku = null;
+  $("detail").classList.add("hidden");
+  $("detail").innerHTML = "";
+  $("list").classList.remove("hidden");
+  document.querySelector("header.top").classList.remove("hidden");
+  document.querySelector("footer").classList.remove("hidden");
+  if (location.hash.startsWith("#/sku/")) history.replaceState(null, "", location.pathname + location.search);
+}
+
+function renderDetail(p) {
+  const d = $("detail");
+  const rows = channelsOf(p).filter((r) => {
+    if (detailOnlyStock && !r.stock) return false;
+    if (detailOnlyStandard && !r.standard) return false;
+    if (detailForm !== "全部" && r.form !== detailForm) return false;
+    if (detailQuery) {
+      const hay = (r.shop + r.token + r.note + r.form).toLowerCase();
+      if (!hay.includes(detailQuery)) return false;
+    }
+    return true;
+  });
+  const tabs = FORMS.map((f) => {
+    const n = f === "全部" ? channelsOf(p).length : channelsOf(p).filter((r) => r.form === f).length;
+    return `<button type="button" class="tab${detailForm === f ? " active" : ""}" data-form="${f}">${f}<span class="tab-n">${n}</span></button>`;
+  }).join("");
+  d.innerHTML = `
+    <div class="detail-top">
+      <a class="back-link" href="#/">← 返回卡网比价</a>
+      <div class="detail-chips">
+        <span class="d-chip">${esc(p.brand)}</span>
+        <span class="d-chip">${esc(p.name)}</span>
+        ${p.officialLabel ? `<span class="d-chip">官方订阅价 ${esc(p.officialLabel)}（约 ¥${p.officialCny}）→</span>` : ""}
+      </div>
+      <h1>${esc(p.name)} <span class="detail-title-suffix">价格对比</span></h1>
+      <p class="detail-stats">有货最低 <b class="detail-low">${fmt(p.lowestPrice)}</b>　${p.shopCount} 个渠道</p>
+      <p class="detail-meta">${p.shopCount} 家有货 · 最近更新 ${esc(updatedLabel())}</p>
+      <button type="button" class="share-btn" id="share-btn">分享</button>
+    </div>
+    <div class="channel-table">
+      <h2>渠道报价表</h2>
+      <input id="detail-search" type="search" placeholder="筛选商品名，如质保、直充、卡密" value="${esc(detailQuery)}" autocomplete="off" />
+      <div class="detail-checks">
+        <label class="check"><input type="checkbox" id="detail-only-standard" ${detailOnlyStandard ? "checked" : ""} /> 只看标准商品</label>
+        <label class="check"><input type="checkbox" id="detail-only-stock" ${detailOnlyStock ? "checked" : ""} /> 只看有货</label>
+      </div>
+      <div class="tabs">${tabs}</div>
+      <div class="channel-rows">
+        ${rows.length ? rows.map((r) => {
+          const platform = platformTag(r.token);
+          const initial = (r.shop || "?").trim().charAt(0);
+          return `<div class="channel-row">
+            <div class="channel-shop">
+              <span class="avatar">${esc(initial)}</span>
+              <div>
+                <b>${esc(r.shop)}</b>
+                <span class="channel-sub">${platform ? platform + " / " : ""}${esc(r.token || "")}</span>
+                <span class="channel-sub">水獭收录 · 标准商品</span>
+              </div>
+            </div>
+            <div class="channel-main">
+              <span class="form-pill">${esc(r.form)}</span>
+              <span class="channel-title">${esc(p.name)}${r.note ? ` ${esc(r.note)}` : ""}</span>
+            </div>
+            <div class="channel-buy">
+              <span class="channel-price">${fmt(r.price)}</span>
+              <a class="buy" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)}</a>
+              <span class="badge">有货</span>
+            </div>
+          </div>`;
+        }).join("") : `<p class="empty">该形态暂无报价，去水獭查看全部渠道。</p>`}
+      </div>
+      <p class="detail-more">本站只列了已核实的最低价店和直达店，全量 ${p.shopCount} 家渠道报价请去水獭原商品页看：<a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">在水獭查看全部渠道 →</a></p>
+    </div>`;
+  d.querySelector(".back-link").addEventListener("click", (e) => { e.preventDefault(); closeDetail(); });
+  d.querySelector("#share-btn").addEventListener("click", async () => {
+    const url = location.origin + location.pathname + `#/sku/${p.sku}`;
+    try { await navigator.clipboard.writeText(url); d.querySelector("#share-btn").textContent = "已复制链接"; }
+    catch { d.querySelector("#share-btn").textContent = url; }
+  });
+  d.querySelector("#detail-search").addEventListener("input", (e) => { detailQuery = e.target.value.trim().toLowerCase(); renderDetail(p); const s = d.querySelector("#detail-search"); s.focus(); s.setSelectionRange(s.value.length, s.value.length); });
+  d.querySelector("#detail-only-standard").addEventListener("change", (e) => { detailOnlyStandard = e.target.checked; renderDetail(p); });
+  d.querySelector("#detail-only-stock").addEventListener("change", (e) => { detailOnlyStock = e.target.checked; renderDetail(p); });
+  d.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => { detailForm = t.dataset.form; renderDetail(p); }));
+}
+
+function route() {
+  const m = location.hash.match(/^#\/sku\/([\w-]+)$/);
+  if (m) openDetail(m[1]);
+  else if (detailSku) closeDetail();
 }
 
 $("search").addEventListener("input", render);
@@ -135,5 +343,6 @@ $("refresh").addEventListener("click", async () => {
   await load();
   $("refresh-note").textContent = "已重新读取当前最新数据。";
 });
+window.addEventListener("hashchange", route);
 
-load();
+load().then(route);
