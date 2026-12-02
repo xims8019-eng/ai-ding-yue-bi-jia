@@ -42,6 +42,9 @@ let detailOnlyStandard = true;
 
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => "¥" + Number(n).toLocaleString("zh-CN", { maximumFractionDigits: 2 });
+// 算出来的金额（官方价 − 最低价这类浮点差值）一律保留 2 位小数，
+// 否则 200 − 150.48 会渲染成 ¥49.52000000000001。
+const money2 = (n) => "¥" + Number(n).toFixed(2);
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // 平台标签：按店铺 token 的形态推断（截图里链动小铺 / 16688 / 自建站就是这么标的）。
@@ -150,9 +153,9 @@ function cardEl(p) {
   card.className = "card";
   const s = save(p);
   const d = dropPct(p);
-  const week = p.weekLow != null && p.weekLow < p.lowestPrice
-    ? `<span class="low7">7 天最低 ¥${p.weekLow}</span>`
-    : (p.weekLow === p.lowestPrice ? `<span class="low7">7 天最低</span>` : "");
+  // 7 天最低有值就一定显示数值（weekLow == lowestPrice 时数值就是现价），
+  // 绝不只渲染一个没有数字的“7 天最低”空标签。
+  const week = p.weekLow != null ? `<span class="low7">7 天最低 ${fmt(p.weekLow)}</span>` : "";
   const buyUrl = p.buyUrl || p.sourceUrl;
   const buyLabel = p.buyLabel || "去购买";
   // 主按钮直达店铺时，备选链回水獭比价页；主按钮是水獭页时，
@@ -161,7 +164,7 @@ function cardEl(p) {
     buyUrl !== p.sourceUrl
       ? `<a class="alt-buy" href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">水獭比价</a>`
       : p.directShopUrl
-        ? `<a class="alt-buy" href="${esc(p.directShopUrl)}" target="_blank" rel="noopener">直达 ${esc(p.directShopName)} ¥${p.directShopPrice}</a>`
+        ? `<a class="alt-buy" href="${esc(p.directShopUrl)}" target="_blank" rel="noopener">直达 ${esc(p.directShopName)} ${fmt(p.directShopPrice)}</a>`
         : "";
   const platform = platformTag(p.lowestShopToken);
   const shopName = esc(p.lowestShopName) || "—";
@@ -186,8 +189,8 @@ function cardEl(p) {
     </div>
     <div class="card-foot">
       <span class="foot-meta">
-        ${p.officialLabel ? `<span>${esc(p.officialLabel)}（约 ¥${p.officialCny}）</span>` : ""}
-        ${s !== null && s > 0 ? `<span>比官方省 ¥${s}</span>` : ""}
+        ${p.officialLabel ? `<span>${esc(p.officialLabel)}（约 ${fmt(p.officialCny)}）</span>` : ""}
+        ${s !== null && s > 0 ? `<span>比官方省 ${money2(s)}</span>` : ""}
         ${d !== null && d !== 0 ? `<span>较上次 ${d > 0 ? "跌" : "涨"} ${Math.abs(d).toFixed(1)}%</span>` : ""}
         ${week}
       </span>
@@ -213,7 +216,7 @@ function channelsOf(p) {
   if (p.directShopUrl && p.directShopName !== p.lowestShopName) {
     rows.push({
       shop: p.directShopName, token: p.directShopUrl.replace(/^https?:\/\//, "").replace(/\/$/, ""),
-      price: p.directShopPrice, url: p.directShopUrl, label: "前往购买",
+      price: p.directShopPrice, url: p.directShopUrl, label: "去购买",
       form, standard: true, stock: true, note: p.note || "",
     });
   }
@@ -249,7 +252,11 @@ function closeDetail() {
 
 function renderDetail(p) {
   const d = $("detail");
-  const rows = channelsOf(p).filter((r) => {
+  // 详情页只列本站已核实的渠道行（channelsOf 最多 2 行），下面所有计数
+  // 都以这份已列清单为准，不再用全量 shopCount 充当已列数；
+  // 水獭的全量渠道数只在括号里注明，并链去水獭原页看全部。
+  const allRows = channelsOf(p);
+  const rows = allRows.filter((r) => {
     if (detailOnlyStock && !r.stock) return false;
     if (detailOnlyStandard && !r.standard) return false;
     if (detailForm !== "全部" && r.form !== detailForm) return false;
@@ -260,7 +267,7 @@ function renderDetail(p) {
     return true;
   });
   const tabs = FORMS.map((f) => {
-    const n = f === "全部" ? channelsOf(p).length : channelsOf(p).filter((r) => r.form === f).length;
+    const n = f === "全部" ? allRows.length : allRows.filter((r) => r.form === f).length;
     return `<button type="button" class="tab${detailForm === f ? " active" : ""}" data-form="${f}">${f}<span class="tab-n">${n}</span></button>`;
   }).join("");
   d.innerHTML = `
@@ -269,11 +276,11 @@ function renderDetail(p) {
       <div class="detail-chips">
         <span class="d-chip">${esc(p.brand)}</span>
         <span class="d-chip">${esc(p.name)}</span>
-        ${p.officialLabel ? `<span class="d-chip">官方订阅价 ${esc(p.officialLabel)}（约 ¥${p.officialCny}）→</span>` : ""}
+        ${p.officialLabel ? `<span class="d-chip">官方订阅价 ${esc(p.officialLabel)}（约 ${fmt(p.officialCny)}）→</span>` : ""}
       </div>
       <h1>${esc(p.name)} <span class="detail-title-suffix">价格对比</span></h1>
-      <p class="detail-stats">有货最低 <b class="detail-low">${fmt(p.lowestPrice)}</b>　${p.shopCount} 个渠道</p>
-      <p class="detail-meta">${p.shopCount} 家有货 · 最近更新 ${esc(updatedLabel())}</p>
+      <p class="detail-stats">有货最低 <b class="detail-low">${fmt(p.lowestPrice)}</b>　本站已核实 ${allRows.length} 个渠道（水獭共 ${p.shopCount} 家有货）</p>
+      <p class="detail-meta">已列 ${allRows.length} 家 · 最近更新 ${esc(updatedLabel())}</p>
       <button type="button" class="share-btn" id="share-btn">分享</button>
     </div>
     <div class="channel-table">
@@ -309,7 +316,7 @@ function renderDetail(p) {
           </div>`;
         }).join("") : `<p class="empty">该形态暂无报价，去水獭查看全部渠道。</p>`}
       </div>
-      <p class="detail-more">本站只列了已核实的最低价店和直达店，全量 ${p.shopCount} 家渠道报价请去水獭原商品页看：<a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">在水獭查看全部渠道 →</a></p>
+      <p class="detail-more">本站只列了已核实的 ${allRows.length} 家渠道报价，全量 ${p.shopCount} 家渠道报价请去水獭原商品页看：<a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">在水獭查看全部渠道 →</a></p>
     </div>`;
   d.querySelector(".back-link").addEventListener("click", (e) => { e.preventDefault(); closeDetail(); });
   d.querySelector("#share-btn").addEventListener("click", async () => {
@@ -324,6 +331,9 @@ function renderDetail(p) {
 }
 
 function route() {
+  // 数据还没加载完时不做路由判定，等 load().then(route) 再处理，
+  // 否则 openDetail 找不到商品会把 #/sku/ 深链清掉。
+  if (!all.length) return;
   const m = location.hash.match(/^#\/sku\/([\w-]+)$/);
   if (m) openDetail(m[1]);
   else if (detailSku) closeDetail();
