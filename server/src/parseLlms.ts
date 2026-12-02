@@ -15,6 +15,17 @@ export interface PriceItem {
   officialLabel: string | null;
   note: string;
   sourceUrl: string;
+  // 最低价店铺（快照专用，由 scripts/add-lowest-shops.mjs 从水獭 MCP
+  // /api/mcp/sku/<SKU>.json 合并进来；数据库路径暂不存这些字段，
+  // 见 README“去购买是怎么跳的”）。
+  lowestShopName?: string | null;
+  lowestShopToken?: string | null;
+  lowestShopPrice?: number | null;
+  buyUrl?: string | null;
+  buyLabel?: string | null;
+  directShopName?: string | null;
+  directShopPrice?: number | null;
+  directShopUrl?: string | null;
 }
 
 export interface PriceMeta {
@@ -89,6 +100,15 @@ export function parseLlms(text: string): ParsedPrices {
       officialLabel: officialUsd ? `美区官方月价 $${officialUsd}` : null,
       note: noteMatch ? noteMatch[1] : "",
       sourceUrl: `https://shuita.xyz/sku/${sku}`,
+      // 默认去水獭商品页；有最低价店铺数据时由 add-lowest-shops.mjs 覆盖。
+      lowestShopName: null,
+      lowestShopToken: null,
+      lowestShopPrice: null,
+      buyUrl: `https://shuita.xyz/sku/${sku}`,
+      buyLabel: "去购买",
+      directShopName: null,
+      directShopPrice: null,
+      directShopUrl: null,
     });
   }
   // 按 CORE_SKUS 的顺序排，缺失的档直接丢掉、不编数据。

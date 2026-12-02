@@ -15,6 +15,38 @@ GitHub 仓库 + Vercel 部署，`vercel.json`、`/api/cron`、`/api/refresh`、T
   本站不做整站复制、不参与交易、不担保任何渠道。
 - 最低价常对应短效 / 共享 / 短质保等不同规格，页面上已写明“同规格再比”。
 
+## 去购买是怎么跳的（2026-12-02 修的 Cloudflare 拦截问题）
+
+根因：链接本身没坏，`shuita.xyz/sku/<SKU>` 用浏览器读文本是通的，
+但 Cloudflare 会间歇性把浏览器访问也挡掉（“Sorry, you have been blocked”，
+无验证框），服务器直连更是每次 403。所以只链水獭页，买家时不时就撞墙。
+
+修法：每张卡片现在标出**最低价店名**，购买分三档（数据在
+`data/lowest-shops.json`，由 `scripts/add-lowest-shops.mjs` 合并进快照）：
+
+- 最低价店本身就是独立域名（如 Claude Pro 的 ai猪猪侠 `aizzx.me`、
+  Gemini Ultra 的 AICC数卡商城 `aicc98.com`）：「去购买」改成
+  「去店铺购买」，直达该店；卡片另给一条「水獭比价」小链接。
+- 最低价店是平台内编号、没独立站时：「去购买」仍去水獭商品页；
+  若有已验证的独立站且有货（如 Gemini Pro 直达 AICC数卡商城 ¥12.88），
+  卡片多一条「直达 <店名> ¥<价>」小链接。
+- 没验证过的独立站不直连：Claude Max 5X 的三羊商城 `3sun.cc`
+  只返回 JS 壳、没看到真实商品，所以只留水獭链接；Cursor Ultra
+  的 MCP 列表里没有任何独立站，也只留水獭链接。
+- 直达店只挑非 USDT 专付的（用户用支付宝 / 微信付款），
+  且只在合并前逐档核对过：MCP 最低价店的价 = llms.txt 的可买最低价。
+
+页脚也写了提示：水獭弹 Sorry, you have been blocked 时刷新页面、
+换 Edge 或过一会儿再试，拦截是间歇性的。
+
+刷新时要先更新 `data/lowest-shops.json`（按 MCP
+`https://shuita.xyz/api/mcp/sku/<SKU>.json` 里第一条 in_stock 报价），
+再跑 `bun scripts/parse-llms.mjs /tmp/llms.txt` 和
+`bun scripts/add-lowest-shops.mjs`；两脚本会校验最低价是否对得上，
+对不上就退出、不写错价。注意：数据库路径（`server/src/db.ts`）暂不存
+最低价店字段——没配 Turso 时页面走快照，不受影响；以后配了库，
+`/api/refresh` 写库时这几个字段会丢，需要再给 prices 表加列。
+
 ## 结构（对照新闻页）
 
 | 新闻页 xin-wen-ye | 本仓库 |
@@ -77,7 +109,8 @@ bun scripts/parse-llms.mjs /tmp/llms.txt
 
 ## 当前快照
 
-`data/prices.json` 是 2026-12-02 15:32 从水獭抓的行情：
-172 家店、12,065 件在售。核对过的几个价：Gemini Pro ¥12.88、
-Plus 月付直充 ¥85（早上 08:34 还是 ¥105.6）、Plus 成品号 ¥50、
-Claude Pro ¥145、Gemini Ultra ¥135。
+`data/prices.json` 是 2026-12-02 19:33 从水獭抓的行情：
+171 家店、12,136 件在售。核对过的几个价：Gemini Pro ¥12.30
+（15:32 还是 ¥12.88）、Plus 月付直充 ¥87.55、Plus 成品号 ¥50、
+Claude Pro ¥145、Gemini Ultra ¥135、Grok Heavy ¥650（15:32 是 ¥1080）、
+Cursor Pro ¥35.69（15:32 是 ¥210）、Cursor Ultra ¥1205。

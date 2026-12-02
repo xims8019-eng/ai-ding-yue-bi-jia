@@ -8,6 +8,7 @@ let view = "card";
 
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => "¥" + Number(n).toLocaleString("zh-CN", { maximumFractionDigits: 2 });
+const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 function save(p) {
   if (p.officialCny == null || p.lowestPrice == null) return null;
@@ -92,6 +93,17 @@ function render() {
     const s = save(p);
     const d = dropPct(p);
     const week = p.weekLow != null && p.weekLow < p.lowestPrice ? `<span class="low7">7 天最低 ¥${p.weekLow}</span>` : (p.weekLow === p.lowestPrice ? `<span class="low7">7 天最低</span>` : "");
+    const buyUrl = p.buyUrl || p.sourceUrl;
+    const buyLabel = p.buyLabel || "去购买";
+    // 主按钮直达店铺时，备选链回水獭比价页；主按钮是水獭页时，
+    // 有已验证的独立站就多一条“直达店铺”小链接。
+    const altBuy =
+      buyUrl !== p.sourceUrl
+        ? `<a class="alt-buy" href="${p.sourceUrl}" target="_blank" rel="noopener">水獭比价</a>`
+        : p.directShopUrl
+          ? `<a class="alt-buy" href="${p.directShopUrl}" target="_blank" rel="noopener">直达 ${esc(p.directShopName)} ¥${p.directShopPrice}</a>`
+          : "";
+    const shopName = esc(p.lowestShopName) || "—";
     card.innerHTML = `
       <div class="top-row"><span class="src">水獭</span><span class="brand-tag">${p.brand}</span></div>
       <h2>${p.name}</h2>
@@ -104,7 +116,7 @@ function render() {
         ${d !== null && d !== 0 ? `<span>较上次 ${d > 0 ? "跌" : "涨"} ${Math.abs(d).toFixed(1)}%</span>` : ""}
         ${week}
       </div>
-      <div class="bottom-row"><span></span><a class="buy" href="${p.sourceUrl}" target="_blank" rel="noopener">去购买</a></div>`;
+      <div class="bottom-row"><span class="shop">最低价店：${shopName}</span><span class="buy-wrap">${altBuy}<a class="buy" href="${buyUrl}" target="_blank" rel="noopener">${buyLabel}</a></span></div>`;
     box.appendChild(card);
   }
 }
