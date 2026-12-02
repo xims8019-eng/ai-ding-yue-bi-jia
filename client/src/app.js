@@ -77,7 +77,12 @@ async function load() {
     const d = await r.json();
     all = d.products || [];
     meta = d.meta || {};
-    if (d.source) $("meta-line").textContent += `（本次数据：${d.source === "db" ? "数据库最新" : "仓库快照"}）`;
+    // 只标注一次数据来源：load() 会被“立即刷新”反复调用，
+    // 直接 += 会让页脚的“（本次数据：仓库快照）”越点越多。
+    if (d.source && !$("meta-line").dataset.sourceTagged) {
+      $("meta-line").textContent += `（本次数据：${d.source === "db" ? "数据库最新" : "仓库快照"}）`;
+      $("meta-line").dataset.sourceTagged = "1";
+    }
   } catch {
     const r = await fetch("./data/prices.json", { cache: "no-store" });
     const d = await r.json();
@@ -191,6 +196,7 @@ function cardEl(p) {
       <span class="foot-meta">
         ${p.officialLabel ? `<span>${esc(p.officialLabel)}（约 ${fmt(p.officialCny)}）</span>` : ""}
         ${s !== null && s > 0 ? `<span>比官方省 ${money2(s)}</span>` : ""}
+        ${s !== null && s < 0 ? `<span class="over-official">比官方贵 ${money2(-s)}</span>` : ""}
         ${d !== null && d !== 0 ? `<span>较上次 ${d > 0 ? "跌" : "涨"} ${Math.abs(d).toFixed(1)}%</span>` : ""}
         ${week}
       </span>
@@ -351,7 +357,8 @@ $("view-list").addEventListener("click", () => { view = "list"; $("view-list").c
 $("refresh").addEventListener("click", async () => {
   $("refresh-note").textContent = "正在重新读取…（真正刷新每天 08:02 / 13:02 / 19:02 由定时任务做）";
   await load();
-  $("refresh-note").textContent = "已重新读取当前最新数据。";
+  // 这里只是重读当前快照，不是抓了新价：写明快照时间，别写“最新数据”误导人。
+  $("refresh-note").textContent = `已重新读取当前快照（${updatedLabel()}）。`;
 });
 window.addEventListener("hashchange", route);
 
