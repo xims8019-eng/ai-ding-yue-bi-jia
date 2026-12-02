@@ -40,13 +40,15 @@ export interface ParsedPrices {
   meta: PriceMeta;
 }
 
-// 核心 19 档（和 Muse 空间版一致）。官方价是 llms.txt 里写的美区月价，
+// 核心 22 档（和 Muse 空间版一致）。官方价是 llms.txt 里写的美区月价，
 // 固定不变也照原文取，解析不到时用这里的默认值补。
 export const CORE_SKUS: Record<string, { name: string; brand: string; officialUsd: number | null; officialCny: number | null }> = {
   gpt_plus_topup: { name: "Plus 月付直充", brand: "ChatGPT", officialUsd: 20, officialCny: 133 },
   gpt_plus_month: { name: "Plus 月付成品号", brand: "ChatGPT", officialUsd: 20, officialCny: 133 },
   gpt_go: { name: "Go 月付", brand: "ChatGPT", officialUsd: 8, officialCny: 53 },
   gpt_plus_short: { name: "短效 Plus", brand: "ChatGPT", officialUsd: null, officialCny: null },
+  gpt_plus_year: { name: "Plus 年卡", brand: "ChatGPT", officialUsd: null, officialCny: null },
+  gpt_plus_topup_half: { name: "Plus 半价直充", brand: "ChatGPT", officialUsd: null, officialCny: null },
   gpt_pro_5x: { name: "Pro 5X", brand: "ChatGPT", officialUsd: 100, officialCny: 666 },
   gpt_pro_20x: { name: "Pro 20X", brand: "ChatGPT", officialUsd: 200, officialCny: 1332 },
   claude_pro: { name: "Claude Pro", brand: "Claude", officialUsd: 20, officialCny: 133 },
@@ -62,6 +64,7 @@ export const CORE_SKUS: Record<string, { name: string; brand: string; officialUs
   cursor_pro: { name: "Cursor Pro", brand: "Cursor", officialUsd: null, officialCny: null },
   cursor_ultra: { name: "Cursor Ultra", brand: "Cursor", officialUsd: null, officialCny: null },
   codex_credit: { name: "Codex 额度", brand: "Codex", officialUsd: null, officialCny: null },
+  gpt_otp: { name: "接码号", brand: "接码", officialUsd: null, officialCny: null },
 };
 
 const LINE_RE =

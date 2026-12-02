@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-12-02 21:32",
-  "note": "每档的 lowest 是 MCP shop_floors 里第一条 stock_status=in_stock 的报价（价格和 llms.txt 的可买最低价逐档对过，19 档全一致）。direct 是第一条有货、非 USDT 专付、shop_token 本身就是域名的报价；verified 表示我用浏览器打开过该店铺首页并看到了真实商品（3sun.cc 只返回 LOADING 的 JS 壳，算未验证，不直连）。usdt_only 的店一律不进 direct，因为用户用支付宝/微信付款。",
+  "note": "每档的 lowest 是 MCP shop_floors 里第一条 stock_status=in_stock 的报价（价格和 llms.txt 的可买最低价逐档对过，22 档全一致）。direct 是第一条有货、非 USDT 专付、shop_token 本身就是域名的报价；verified 表示我用浏览器打开过该店铺首页并看到了真实商品（3sun.cc 只返回 LOADING 的 JS 壳，算未验证，不直连）。usdt_only 的店一律不进 direct，因为用户用支付宝/微信付款。",
   "shops": {
     "claude_20x": {
       "direct": {
@@ -119,6 +119,19 @@
         "token": "HXQPGZR0"
       }
     },
+    "gpt_otp": {
+      "direct": {
+        "name": "AICC数卡商城",
+        "price": 2.1,
+        "token": "aicc98.com",
+        "verified": true
+      },
+      "lowest": {
+        "name": "NEON AI",
+        "price": 0.73,
+        "token": "1GKD3RKQ"
+      }
+    },
     "gpt_plus_month": {
       "direct": {
         "name": "解郁杂货店",
@@ -157,6 +170,32 @@
         "price": 85,
         "token": "theyulin.com",
         "verified": false
+      }
+    },
+    "gpt_plus_topup_half": {
+      "direct": {
+        "name": "HuaBF AI软件商城",
+        "price": 62,
+        "token": "c.aivbra.com",
+        "verified": true
+      },
+      "lowest": {
+        "name": "AI源头批发",
+        "price": 55.8,
+        "token": "S335317"
+      }
+    },
+    "gpt_plus_year": {
+      "direct": {
+        "name": "闪购狐",
+        "price": 1345,
+        "token": "goufox.com",
+        "verified": true
+      },
+      "lowest": {
+        "name": "FT7",
+        "price": 1270,
+        "token": "FT7"
       }
     },
     "gpt_pro_20x": {

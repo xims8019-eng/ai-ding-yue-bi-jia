@@ -4,7 +4,7 @@
 // 截图 1：AI聚合比价空间主页（四格统计、搜索+筛选、商品快筛、计数行）；
 // 截图 2：按商品筛选后的逐条报价卡（店铺标签、红色大价、有货徽标、观察时间、绿色去购买）；
 // 截图 3–4：aiprice.club 的商品详情页（价格对比、渠道报价表、形态分栏、店铺行）。
-// 本站只覆盖 19 档核心商品的最低价摘要，不是全量 6,477 条报价，
+// 本站只覆盖 22 档核心商品的最低价摘要，不是全量 6,477 条报价，
 // 所以卡片按档展示最低价那条报价，详情页的渠道表只列已核实的最低价店和直达店，
 // 全量渠道在水獭原商品页看。绝不编造没有的报价、店铺或库存数。
 const CHIPS = [
@@ -15,19 +15,21 @@ const CHIPS = [
   { label: "Grok", test: (p) => p.sku.startsWith("grok_") },
   { label: "Cursor", test: (p) => p.sku.startsWith("cursor_") },
   { label: "Codex", test: (p) => p.sku === "codex_credit" },
+  { label: "接码", test: (p) => p.sku === "gpt_otp" },
 ];
 // 交付形态：按商品本身归类（直充 = 代充），不是逐店核实；
 // 详情页的形态分栏只按这个归类过滤已列出的渠道行。
 const FORM_BY_SKU = {
   gpt_plus_topup: "代充", gpt_plus_month: "成品号", gpt_go: "代充",
-  gpt_plus_short: "短效", gpt_pro_5x: "代充", gpt_pro_20x: "代充",
+  gpt_plus_short: "短效", gpt_plus_year: "代充", gpt_plus_topup_half: "代充",
+  gpt_pro_5x: "代充", gpt_pro_20x: "代充", gpt_otp: "接码",
   claude_pro: "代充", claude_5x: "代充", claude_20x: "代充",
   gemini_pro: "卡密", gemini_ultra: "卡密", gemini_pro_short: "短效",
   grok_super: "代充", grok_plus: "代充", grok_super_15x: "代充",
   grok_heavy: "代充", cursor_pro: "代充", cursor_ultra: "代充",
   codex_credit: "代充",
 };
-const FORMS = ["全部", "成品号", "代充", "卡密", "短效"];
+const FORMS = ["全部", "成品号", "代充", "卡密", "短效", "接码"];
 const DOMAIN_RE = /^[A-Za-z0-9][A-Za-z0-9.-]*\.[A-Za-z]{2,}$/;
 
 let all = [];

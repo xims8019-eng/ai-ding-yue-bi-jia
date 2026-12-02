@@ -9,6 +9,8 @@ const CORE = {
   gpt_plus_month: { name: "Plus 月付成品号", brand: "ChatGPT", officialUsd: 20, officialCny: 133 },
   gpt_go: { name: "Go 月付", brand: "ChatGPT", officialUsd: 8, officialCny: 53 },
   gpt_plus_short: { name: "短效 Plus", brand: "ChatGPT", officialUsd: null, officialCny: null },
+  gpt_plus_year: { name: "Plus 年卡", brand: "ChatGPT", officialUsd: null, officialCny: null },
+  gpt_plus_topup_half: { name: "Plus 半价直充", brand: "ChatGPT", officialUsd: null, officialCny: null },
   gpt_pro_5x: { name: "Pro 5X", brand: "ChatGPT", officialUsd: 100, officialCny: 666 },
   gpt_pro_20x: { name: "Pro 20X", brand: "ChatGPT", officialUsd: 200, officialCny: 1332 },
   claude_pro: { name: "Claude Pro", brand: "Claude", officialUsd: 20, officialCny: 133 },
@@ -24,6 +26,7 @@ const CORE = {
   cursor_pro: { name: "Cursor Pro", brand: "Cursor", officialUsd: null, officialCny: null },
   cursor_ultra: { name: "Cursor Ultra", brand: "Cursor", officialUsd: null, officialCny: null },
   codex_credit: { name: "Codex 额度", brand: "Codex", officialUsd: null, officialCny: null },
+  gpt_otp: { name: "接码号", brand: "接码", officialUsd: null, officialCny: null },
 };
 
 const LINE_RE = /\[([^\]]+)\]\(https:\/\/shuita\.xyz\/sku\/([a-z0-9_]+)\): 可买最低价 ¥([\d.]+)(?:，店内最高 ¥([\d.]+))?(?:，(\d+) 家卡网在售)?(?:；美区官方月价 \$([\d.]+)（约 ¥([\d.]+)）)?/;
@@ -101,8 +104,8 @@ for (const line of text.split("\n")) {
 }
 const order = Object.keys(CORE);
 products.sort((a, b) => order.indexOf(a.sku) - order.indexOf(b.sku));
-if (products.length !== 19) {
-  console.error(`只解析到 ${products.length} 档，预期 19 档，先别提交，检查 llms.txt 是不是没读全`);
+if (products.length !== 22) {
+  console.error(`只解析到 ${products.length} 档，预期 22 档，先别提交，检查 llms.txt 是不是没读全`);
   process.exit(1);
 }
 writeFileSync(new URL("../data/prices.json", import.meta.url), JSON.stringify({ meta, products }));

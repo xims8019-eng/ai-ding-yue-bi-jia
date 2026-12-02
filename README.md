@@ -7,9 +7,10 @@ GitHub 仓库 + Vercel 部署，`vercel.json`、`/api/cron`、`/api/refresh`、T
 ## 数据来源（只用公开行情，不爬卡网）
 
 - 唯一来源：水獭 shuita.xyz 公开的 `llms.txt`（每小时更新，无需 key）。
-- 核心 19 档：ChatGPT Plus 直充 / 成品号 / Go / 短效 / Pro 5X / 20X，
+- 核心 22 档：ChatGPT Plus 直充 / 成品号 / Go / 短效 / Pro 5X / 20X，
   Claude Pro / Max 5X / 20X，Gemini Pro / Ultra / 短效，
-  Grok Plus / Super / 15x / Heavy，Cursor Pro / Ultra，Codex 额度。
+  Grok Plus / Super / 15x / Heavy，Cursor Pro / Ultra，Codex 额度，
+  Plus 年卡 / 半价直充，接码号。
 - 每档只展示最低价摘要（可买最低价、在售店数、店内最高价、美区官方价）
   并链回水獭原商品页；水獭的使用条款欢迎摘要和引用（请注明水獭并附原文链接），
   本站不做整站复制、不参与交易、不担保任何渠道。
@@ -23,13 +24,14 @@ GitHub 仓库 + Vercel 部署，`vercel.json`、`/api/cron`、`/api/refresh`、T
 
 - 截图 1（AI聚合比价空间主页）：标题改成「AI聚合比价空间」，
   副标题一字不差；四格统计改成商品总数（水獭在售总数 12,136）、
-  覆盖店铺（171）、有货商品（19 / 19，19 档核心商品全有货）、
+  覆盖店铺（171）、有货商品（22 / 22，22 档核心商品全有货）、
   数据更新时间；搜索框占位文案、筛选按钮（带红点）、
   计数行「共 12,136 件商品 · 当前显示 N 档」+ 右侧「第 1 / 1 页」。
 - 快筛芯片改成按商品：GPT Plus / Claude Pro / Claude Max 20x /
   Gemini Pro / Grok / Cursor / Codex，选中变绿，再点取消。
-  视频里第三行还有接码 / 虚拟卡 / 中转站，本站 19 档数据里没有
-  这三类商品，**没加死芯片**（点了是空列表，骗人）。
+  视频里第三行还有接码 / 虚拟卡 / 中转站，接码号已补进本站
+  （单独一个「接码」芯片）；虚拟卡 / 中转站水獭总表里没有，
+  **没加死芯片**（点了是空列表，骗人）。
 - 截图 2（逐条报价卡）：卡片改成标签行（平台黑标 + 水獭 + 商品名圆角标）
   → 商品名 → 红色大价 + 右侧「有货 N 家」绿徽标
   → 店铺名加粗 +「观察于 + 快照时间」→ 右侧绿色去购买按钮；
@@ -38,7 +40,7 @@ GitHub 仓库 + Vercel 部署，`vercel.json`、`/api/cron`、`/api/refresh`、T
   平台黑标是按店铺 token 形态推断的：域名 → 自建站，S+数字 →
   16688，全大写数字平台码 → 链动小铺（截图 2、3、4 里就是这么标的），
   认不出的不标，不编平台名。卡片按档展示该档最低价那条报价，
-  不是全量 6,477 条逐条报价（本站只做 19 档最低价摘要，见上）。
+  不是全量 6,477 条逐条报价（本站只做 22 档最低价摘要，见上）。
 - 截图 3–4（aiprice.club 商品详情页）：点卡片进详情页，
   有返回链接、品牌 / 商品 / 官方订阅价芯片、「{商品} 价格对比」大标题、
   有货最低价 + 渠道数、分享按钮、「渠道报价表」（搜索框、
@@ -126,7 +128,7 @@ GitHub 仓库 + Vercel 部署，`vercel.json`、`/api/cron`、`/api/refresh`、T
      配了之后 `/api/cron` 和 `/api/refresh` 才认 Bearer 口令。
 5. 点 Deploy。部署成功后的地址一般是
    `https://ai-ding-yue-bi-jia.vercel.app`，在浏览器里打开核对：
-   顶部四格、19 档价格、去购买能跳水獭原页。
+   顶部四格、22 档价格、去购买能跳水獭原页。
 6. 以后 Muse 每天三次刷新按上面第 1 条做；用户在 Windows 上用 Codex
    打开部署好的网址核对结果，和新闻页一样。
 
@@ -142,8 +144,10 @@ bun scripts/parse-llms.mjs /tmp/llms.txt
 
 ## 当前快照
 
-`data/prices.json` 是 2026-12-02 19:33 从水獭抓的行情：
-171 家店、12,136 件在售。核对过的几个价：Gemini Pro ¥12.30
-（15:32 还是 ¥12.88）、Plus 月付直充 ¥87.55、Plus 成品号 ¥50、
-Claude Pro ¥145、Gemini Ultra ¥135、Grok Heavy ¥650（15:32 是 ¥1080）、
-Cursor Pro ¥35.69（15:32 是 ¥210）、Cursor Ultra ¥1205。
+`data/prices.json` 是 2026-12-02 21:32 从水獭抓的行情：
+171 家店、12,150 件在售，22 档（2026-12-02 晚补了 Plus 年卡、
+Plus 半价直充、接码号）。核对过的几个价：Gemini Pro ¥12.30、
+Plus 月付直充 ¥85、Plus 成品号 ¥50、Claude Pro ¥145、
+Gemini Ultra ¥135、Grok Heavy ¥650、Cursor Pro ¥35.69、
+Cursor Ultra ¥1205、Plus 年卡 ¥1270、Plus 半价直充 ¥55.8、
+接码号 ¥0.73。
