@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03 07:31",
+ "generated_at": "2026-12-03 14:46",
  "note": "每档的 lowest 是 MCP shop_floors 里第一条 stock_status=in_stock 的报价（价格和 llms.txt 的可买最低价逐档对过，22 档全一致）。direct 是第一条有货、非 USDT 专付、shop_token 本身就是域名的报价；verified 表示我用浏览器打开过该店铺首页并看到了真实商品（3sun.cc 只返回 LOADING 的 JS 壳，算未验证，不直连）。usdt_only 的店一律不进 direct，因为用户用支付宝/微信付款。",
  "shops": {
   "claude_20x": {
@@ -10,9 +10,9 @@
     "verified": true
    },
    "lowest": {
-    "name": "moyanovo",
-    "price": 1575,
-    "token": "moyanovo"
+    "name": "小久",
+    "price": 1560,
+    "token": "S974686"
    }
   },
   "claude_5x": {
@@ -23,9 +23,9 @@
     "verified": false
    },
    "lowest": {
-    "name": "moyanovo",
-    "price": 796.95,
-    "token": "moyanovo"
+    "name": "小久",
+    "price": 760,
+    "token": "S974686"
    }
   },
   "claude_pro": {
@@ -38,12 +38,16 @@
    }
   },
   "codex_credit": {
-   "direct": null,
-   "lowest": {
+   "direct": {
     "name": "HuaBF AI软件商城",
     "price": 69,
     "token": "c.aivbra.com",
     "verified": true
+   },
+   "lowest": {
+    "name": "速速上车ai源头专卖",
+    "price": 2.5,
+    "token": "S393579"
    }
   },
   "cursor_pro": {
@@ -162,23 +166,23 @@
     "verified": true
    },
    "lowest": {
-    "name": "Cursor 专卖",
-    "price": 82.97,
-    "token": "cursor-pro"
+    "name": "theyulin 发卡网",
+    "price": 85,
+    "token": "theyulin.com",
+    "verified": false
    }
   },
   "gpt_plus_topup_half": {
    "direct": {
     "name": "HuaBF AI软件商城",
-    "price": 62,
+    "price": 56,
     "token": "c.aivbra.com",
     "verified": true
    },
    "lowest": {
-    "name": "沐风小铺",
-    "price": 56,
-    "token": "mfhubs.com",
-    "verified": false
+    "name": "AI源头批发",
+    "price": 55.8,
+    "token": "S335317"
    }
   },
   "gpt_plus_year": {
@@ -215,10 +219,9 @@
     "verified": true
    },
    "lowest": {
-    "name": "秋九一卡网",
-    "price": 590,
-    "token": "autnine.com",
-    "verified": false
+    "name": "ZH API",
+    "price": 577,
+    "token": "S946133"
    }
   },
   "grok_heavy": {
@@ -269,7 +272,7 @@
    },
    "lowest": {
     "name": "Cursor 专卖",
-    "price": 467.11,
+    "price": 459.64,
     "token": "cursor-pro"
    }
   }
