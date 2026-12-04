@@ -35,9 +35,10 @@ for (const p of data.products) {
   p.directShopName = null;
   p.directShopPrice = null;
   p.directShopUrl = null;
-  const lowestIsDomain = DOMAIN_RE.test(entry.lowest.token) && entry.lowest.verified !== false;
+  const lowestIsDomain = DOMAIN_RE.test(entry.lowest.token) && entry.lowest.verified !== false && !entry.lowest.usdt_only;
   if (lowestIsDomain) {
     // 最低价店自己就是独立站：去购买直达该店，水獭比价页作备选。
+    // 但 USDT 专付的最低价店除外：用户用支付宝/微信付款，不能把它当成可直达的正常买价。
     p.buyUrl = `https://${entry.lowest.token}`;
     p.buyLabel = "去店铺购买";
   } else {
