@@ -41,9 +41,13 @@ let detailForm = "全部";
 let detailQuery = "";
 let detailOnlyStock = true;
 let detailOnlyStandard = true;
+let savedScroll = 0; // 进详情前列表的滚动位置，返回时恢复
 
 const $ = (id) => document.getElementById(id);
-const fmt = (n) => "¥" + Number(n).toLocaleString("zh-CN", { maximumFractionDigits: 2 });
+// 金额统一 2 位小数（¥5.00、¥93.50），和 Space 侧一致，也避免浮点尾巴。
+const fmt = (n) => "¥" + Number(n).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// 多关键词搜索：空格分词，每词都要命中（「Gemini 3个月」能搜到 Gemini Pro 3个月）。
+const matchQuery = (hay, q) => q.split(/\s+/).filter(Boolean).every((t) => hay.includes(t));
 // 算出来的金额（官方价 − 最低价这类浮点差值）一律保留 2 位小数，
 // 否则 200 − 150.48 会渲染成 ¥49.52000000000001。
 const money2 = (n) => "¥" + Number(n).toFixed(2);
@@ -73,6 +77,7 @@ function updatedLabel() {
 }
 
 async function load() {
+  if (!all.length) $("list").innerHTML = '<p class="empty">正在读取价格…</p>';
   try {
     const r = await fetch("/api/prices", { cache: "no-store" });
     if (!r.ok) throw new Error("api " + r.status);
@@ -86,10 +91,21 @@ async function load() {
       $("meta-line").dataset.sourceTagged = "1";
     }
   } catch {
-    const r = await fetch("./data/prices.json", { cache: "no-store" });
-    const d = await r.json();
-    all = d.products || [];
-    meta = d.meta || {};
+    try {
+      const r = await fetch("./data/prices.json", { cache: "no-store" });
+      if (!r.ok) throw new Error("snapshot " + r.status);
+      const d = await r.json();
+      all = d.products || [];
+      meta = d.meta || {};
+    } catch {
+      // 两条路都失败时给明确提示和重试入口，不留空白页。
+      if (!all.length) {
+        $("list").innerHTML = '<p class="empty">价格读取失败，检查网络后重试。<br /><button type="button" class="clear-btn" id="retry-load">重新读取</button></p>';
+        $("retry-load").addEventListener("click", () => load().then(route));
+        $("count").textContent = "价格读取失败";
+      }
+      return;
+    }
   }
   renderStats();
   renderChips();
@@ -100,7 +116,7 @@ function renderStats() {
   $("stat-total").textContent = meta.listingCount != null
     ? Number(meta.listingCount).toLocaleString("zh-CN") : all.length;
   $("stat-shops").textContent = meta.shopCount ?? "–";
-  $("stat-stock").textContent = `${all.length} / ${all.length}`;
+  $("stat-stock").textContent = `${all.filter((p) => p.shopCount > 0).length} / ${all.length}`;
   $("stat-updated").textContent = updatedLabel();
 }
 
@@ -111,6 +127,7 @@ function renderChips() {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "chip" + (chip === c.label ? " active" : "");
+    btn.setAttribute("aria-pressed", String(chip === c.label));
     btn.textContent = c.label;
     btn.onclick = () => { chip = chip === c.label ? null : c.label; renderChips(); render(); };
     box.appendChild(btn);
@@ -124,7 +141,8 @@ function filtered() {
     const c = CHIPS.find((x) => x.label === chip);
     if (c) list = list.filter(c.test);
   }
-  if (q) list = list.filter((p) => (p.name + p.brand + p.sku + (p.lowestShopName || "")).toLowerCase().includes(q));
+  if (q) list = list.filter((p) => matchQuery(
+    [p.name, p.brand, p.sku, p.note || "", p.lowestShopName || "", p.directShopName || ""].join(" ").toLowerCase(), q));
   if ($("only-drop").checked) list = list.filter((p) => dropPct(p) !== null && dropPct(p) > 0);
   const sort = $("sort").value;
   const arr = [...list];
@@ -148,8 +166,12 @@ function render() {
   if (!list.length) {
     const p = document.createElement("p");
     p.className = "empty";
-    p.textContent = "没有符合条件的商品，换个筛选试试。";
+    p.innerHTML = '没有符合条件的商品，换个筛选试试。<br /><button type="button" class="clear-btn" id="clear-filter">清除筛选</button>';
     box.appendChild(p);
+    $("clear-filter").addEventListener("click", () => {
+      $("search").value = ""; chip = null; $("only-drop").checked = false;
+      renderChips(); render();
+    });
     return;
   }
   for (const p of list) box.appendChild(cardEl(p));
@@ -184,7 +206,7 @@ function cardEl(p) {
     <h2>${esc(p.name)}</h2>
     ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
     <div class="price-row">
-      <div class="price"><small>¥</small>${Number(p.lowestPrice).toLocaleString("zh-CN", { maximumFractionDigits: 2 })}</div>
+      <div class="price"><small>¥</small>${Number(p.lowestPrice).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
       <span class="badge">有货 ${p.shopCount} 家</span>
     </div>
     <div class="shop-row">
@@ -204,8 +226,10 @@ function cardEl(p) {
       </span>
       <span class="foot-links">${altBuy}<a class="detail-link" href="#/sku/${p.sku}">查看渠道报价 →</a></span>
     </div>`;
+  card.querySelector(".detail-link").addEventListener("click", () => { savedScroll = window.scrollY; });
   card.addEventListener("click", (e) => {
     if (e.target.closest("a, button")) return;
+    savedScroll = window.scrollY;
     location.hash = `#/sku/${p.sku}`;
   });
   return card;
@@ -256,6 +280,8 @@ function closeDetail() {
   document.querySelector("header.top").classList.remove("hidden");
   document.querySelector("footer").classList.remove("hidden");
   if (location.hash.startsWith("#/sku/")) history.replaceState(null, "", location.pathname + location.search);
+  // 回到进详情前列表的位置，不用从头翻。
+  requestAnimationFrame(() => window.scrollTo(0, savedScroll));
 }
 
 function renderDetail(p) {
@@ -269,14 +295,14 @@ function renderDetail(p) {
     if (detailOnlyStandard && !r.standard) return false;
     if (detailForm !== "全部" && r.form !== detailForm) return false;
     if (detailQuery) {
-      const hay = (r.shop + r.token + r.note + r.form).toLowerCase();
-      if (!hay.includes(detailQuery)) return false;
+      const hay = [r.shop || "", r.token || "", r.note, r.form, p.name].join(" ").toLowerCase();
+      if (!matchQuery(hay, detailQuery)) return false;
     }
     return true;
   });
   const tabs = FORMS.map((f) => {
     const n = f === "全部" ? allRows.length : allRows.filter((r) => r.form === f).length;
-    return `<button type="button" class="tab${detailForm === f ? " active" : ""}" data-form="${f}">${f}<span class="tab-n">${n}</span></button>`;
+    return `<button type="button" class="tab${detailForm === f ? " active" : ""}" data-form="${f}" aria-pressed="${detailForm === f}">${f}<span class="tab-n">${n}</span></button>`;
   }).join("");
   d.innerHTML = `
     <div class="detail-top">
@@ -293,7 +319,7 @@ function renderDetail(p) {
     </div>
     <div class="channel-table">
       <h2>渠道报价表</h2>
-      <input id="detail-search" type="search" placeholder="筛选商品名，如质保、直充、卡密" value="${esc(detailQuery)}" autocomplete="off" />
+      <input id="detail-search" type="search" aria-label="筛选渠道" placeholder="筛选商品名，如质保、直充、卡密" value="${esc(detailQuery)}" autocomplete="off" />
       <div class="detail-checks">
         <label class="check"><input type="checkbox" id="detail-only-standard" ${detailOnlyStandard ? "checked" : ""} /> 只看标准商品</label>
         <label class="check"><input type="checkbox" id="detail-only-stock" ${detailOnlyStock ? "checked" : ""} /> 只看有货</label>
@@ -322,15 +348,30 @@ function renderDetail(p) {
               <span class="badge">有货</span>
             </div>
           </div>`;
-        }).join("") : `<p class="empty">该形态暂无报价，去水獭查看全部渠道。</p>`}
+        }).join("") : `<p class="empty">没有符合条件的渠道报价，去水獭查看全部渠道。<br /><button type="button" class="clear-btn" id="clear-detail-filter">清除筛选</button></p>`}
       </div>
       <p class="detail-more">本站只列了已核实的 ${allRows.length} 家渠道报价，全量 ${p.shopCount} 家渠道报价请去水獭原商品页看：<a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">在水獭查看全部渠道 →</a></p>
     </div>`;
   d.querySelector(".back-link").addEventListener("click", (e) => { e.preventDefault(); closeDetail(); });
+  const clearDetail = d.querySelector("#clear-detail-filter");
+  if (clearDetail) clearDetail.addEventListener("click", () => {
+    detailForm = "全部"; detailQuery = ""; detailOnlyStock = true; detailOnlyStandard = true;
+    renderDetail(p);
+  });
   d.querySelector("#share-btn").addEventListener("click", async () => {
+    const btn = d.querySelector("#share-btn");
     const url = location.origin + location.pathname + `#/sku/${p.sku}`;
-    try { await navigator.clipboard.writeText(url); d.querySelector("#share-btn").textContent = "已复制链接"; }
-    catch { d.querySelector("#share-btn").textContent = url; }
+    try {
+      await navigator.clipboard.writeText(url);
+      btn.textContent = "已复制链接 ✓";
+    } catch {
+      // 剪贴板不可用时把链接显示在按钮下方供长按复制，不塞进按钮撑爆布局。
+      btn.textContent = "复制失败，长按下方链接复制";
+      let tip = d.querySelector(".share-url");
+      if (!tip) { tip = document.createElement("p"); tip.className = "share-url"; btn.after(tip); }
+      tip.textContent = url;
+    }
+    setTimeout(() => { btn.textContent = "分享"; }, 2500);
   });
   d.querySelector("#detail-search").addEventListener("input", (e) => { detailQuery = e.target.value.trim().toLowerCase(); renderDetail(p); const s = d.querySelector("#detail-search"); s.focus(); s.setSelectionRange(s.value.length, s.value.length); });
   d.querySelector("#detail-only-standard").addEventListener("change", (e) => { detailOnlyStandard = e.target.checked; renderDetail(p); });
@@ -352,16 +393,35 @@ $("sort").addEventListener("change", render);
 $("only-drop").addEventListener("change", render);
 $("filter-toggle").addEventListener("click", () => {
   $("filter-row").classList.toggle("hidden");
-  $("filter-toggle").firstChild.textContent = $("filter-row").classList.contains("hidden") ? "筛选" : "收起";
+  const open = !$("filter-row").classList.contains("hidden");
+  $("filter-toggle").firstChild.textContent = open ? "收起" : "筛选";
+  $("filter-toggle").setAttribute("aria-expanded", String(open));
 });
-$("view-card").addEventListener("click", () => { view = "card"; $("view-card").classList.add("active"); $("view-list").classList.remove("active"); render(); });
-$("view-list").addEventListener("click", () => { view = "list"; $("view-list").classList.add("active"); $("view-card").classList.remove("active"); render(); });
+function setView(v) {
+  view = v;
+  $("view-card").classList.toggle("active", v === "card");
+  $("view-list").classList.toggle("active", v === "list");
+  $("view-card").setAttribute("aria-pressed", String(v === "card"));
+  $("view-list").setAttribute("aria-pressed", String(v === "list"));
+  render();
+}
+$("view-card").addEventListener("click", () => setView("card"));
+$("view-list").addEventListener("click", () => setView("list"));
 $("refresh").addEventListener("click", async () => {
+  const btn = $("refresh");
+  btn.disabled = true;
   $("refresh-note").textContent = "正在重新读取…（真正刷新每天 08:02 / 13:02 / 19:02 由定时任务做）";
   await load();
+  btn.disabled = false;
   // 这里只是重读当前快照，不是抓了新价：写明快照时间，别写“最新数据”误导人。
   $("refresh-note").textContent = `已重新读取当前快照（${updatedLabel()}）。`;
 });
+// 回到顶部：滚过一屏多才出现，避免挡内容。
+const toTop = $("to-top");
+window.addEventListener("scroll", () => {
+  toTop.classList.toggle("hidden", window.scrollY < 600);
+}, { passive: true });
+toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 window.addEventListener("hashchange", route);
 
 load().then(route);

@@ -18,13 +18,13 @@
     <div class="stat"><b id="stat-updated">–</b><span>数据更新时间</span></div>
   </div>
   <div class="search-row">
-    <input id="search" type="search" placeholder="搜索商品名，如 GPT Plus、Claude Pro" autocomplete="off" />
-    <button id="filter-toggle" type="button">筛选<span id="filter-dot" class="dot hidden" aria-hidden="true"></span></button>
+    <input id="search" type="search" aria-label="搜索商品" placeholder="搜索商品，如 Gemini 3个月、Claude Pro" autocomplete="off" />
+    <button id="filter-toggle" type="button" aria-expanded="false">筛选<span id="filter-dot" class="dot hidden" aria-hidden="true"></span></button>
   </div>
   <div class="chips" id="chips" role="group" aria-label="商品筛选"></div>
   <div class="filter-row hidden" id="filter-row">
     <label>排序
-      <select id="sort">
+      <select id="sort" aria-label="排序方式">
         <option value="low">价格从低到高</option>
         <option value="save">比官方价省最多</option>
         <option value="drop">较上次降幅最大</option>
@@ -32,8 +32,8 @@
     </label>
     <label class="check"><input type="checkbox" id="only-drop" /> 只看降价</label>
     <div class="view-toggle" role="group" aria-label="视图切换">
-      <button id="view-card" type="button" class="active">卡片</button>
-      <button id="view-list" type="button">列表</button>
+      <button id="view-card" type="button" class="active" aria-pressed="true">卡片</button>
+      <button id="view-list" type="button" aria-pressed="false">列表</button>
     </div>
   </div>
   <p class="count"><span id="count">共 – 件商品 · 当前显示 – 档</span><span id="page">第 1 / 1 页</span></p>
@@ -44,8 +44,9 @@
   <p id="meta-line">数据来源：水獭 shuita.xyz（llms.txt 公开行情，每小时更新）。本页只展示 23 档核心商品的最低价摘要并链回原页，不做整站复制；引用请注明水獭并附原文链接。商品总数是在售商品总数。</p>
   <p>每天 08:02 / 13:02 / 19:02（北京时间）刷新；Vercel 定时任务 08:02 为备份。刷新方式见仓库 README。</p>
   <p>点「去购买」后如果水獭显示 Sorry, you have been blocked，那是水獭的 Cloudflare 拦截，时有时无：刷新页面、换 Edge 或过一会儿再试；卡片上已标出最低价店铺名，带「直达店铺」的可以直接去店铺买。</p>
-  <p><button id="refresh" type="button">立即刷新</button> <span id="refresh-note"></span></p>
+  <p><button id="refresh" type="button">立即刷新</button> <span id="refresh-note" role="status"></span></p>
 </footer>
+<button id="to-top" type="button" class="to-top hidden" aria-label="回到顶部">↑</button>
 <script src="./app.js" defer></script>
 </body>
 </html>
