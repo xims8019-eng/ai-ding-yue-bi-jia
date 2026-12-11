@@ -11,14 +11,18 @@ const CORE = {
   gpt_plus_short: { name: "短效 Plus", brand: "ChatGPT", officialUsd: null, officialCny: null },
   gpt_plus_year: { name: "Plus 年卡", brand: "ChatGPT", officialUsd: null, officialCny: null },
   gpt_plus_topup_half: { name: "Plus 半价直充", brand: "ChatGPT", officialUsd: null, officialCny: null },
-  gpt_pro_5x: { name: "Pro 5X", brand: "ChatGPT", officialUsd: 100, officialCny: 666 },
-  gpt_pro_20x: { name: "Pro 20X", brand: "ChatGPT", officialUsd: 200, officialCny: 1332 },
+  gpt_pro_5x: { name: "Pro 100", brand: "ChatGPT", officialUsd: 100, officialCny: 666 },
+  gpt_pro_20x: { name: "Pro 200", brand: "ChatGPT", officialUsd: 200, officialCny: 1332 },
   claude_pro: { name: "Claude Pro", brand: "Claude", officialUsd: 20, officialCny: 133 },
-  claude_5x: { name: "Claude Max 5X", brand: "Claude", officialUsd: 100, officialCny: 666 },
-  claude_20x: { name: "Claude Max 20X", brand: "Claude", officialUsd: 200, officialCny: 1332 },
+  claude_5x: { name: "Claude 5X", brand: "Claude", officialUsd: 100, officialCny: 666 },
+  claude_20x: { name: "Claude 20X", brand: "Claude", officialUsd: 200, officialCny: 1332 },
   gemini_pro: { name: "Gemini Pro", brand: "Gemini", officialUsd: 19.99, officialCny: 133 },
   gemini_ultra: { name: "Gemini Ultra", brand: "Gemini", officialUsd: 99.99, officialCny: 666 },
   gemini_pro_short: { name: "短效 Gemini Pro", brand: "Gemini", officialUsd: null, officialCny: null },
+  // 水獭 llms.txt 没有单独的 3 个月 SKU：这一档由刷新时从 gemini_pro_short
+  // 的有货 listings 按标题含“3个月”过滤后，拼一行同格式文本进 llms 文件再解析
+  // （只算 in_stock、标题明确 3 个月，排除学生 12 个月/年卡/18 个月/无货低价档）。
+  gemini_pro_3month: { name: "Gemini Pro 3个月", brand: "Gemini", officialUsd: null, officialCny: null },
   grok_super: { name: "Super Grok 月卡", brand: "Grok", officialUsd: 30, officialCny: 200 },
   grok_plus: { name: "Grok Plus 月卡", brand: "Grok", officialUsd: null, officialCny: null },
   grok_super_15x: { name: "SuperGrok 15x 月卡", brand: "Grok", officialUsd: null, officialCny: null },
@@ -87,7 +91,7 @@ for (const line of text.split("\n")) {
   );
   products.push({
     sku,
-    name: m[1].trim(),
+    name: core.name, // 显示名用短名，llms 标题是 SEO 长标题
     brand: core.brand,
     lowestPrice: lowest,
     highestPrice: m[4] ? Number(m[4]) : null,
@@ -96,7 +100,7 @@ for (const line of text.split("\n")) {
     officialCny: m[7] ? Number(m[7]) : core.officialCny,
     officialLabel: m[6] ? `美区官方月价 $${m[6]}` : core.officialUsd ? `美区官方月价 $${core.officialUsd}` : null,
     note,
-    sourceUrl: `https://shuita.xyz/sku/${sku}`,
+    sourceUrl: sku === "gemini_pro_3month" ? "https://shuita.xyz/sku/gemini_pro_short" : `https://shuita.xyz/sku/${sku}`,
     prevPrice: prevMap.has(sku) ? prevMap.get(sku) : null,
     weekLow,
     updatedAt: meta.updatedAt,
@@ -104,8 +108,8 @@ for (const line of text.split("\n")) {
 }
 const order = Object.keys(CORE);
 products.sort((a, b) => order.indexOf(a.sku) - order.indexOf(b.sku));
-if (products.length !== 22) {
-  console.error(`只解析到 ${products.length} 档，预期 22 档，先别提交，检查 llms.txt 是不是没读全`);
+if (products.length !== 23) {
+  console.error(`只解析到 ${products.length} 档，预期 23 档（含拼入的 Gemini Pro 3个月行），先别提交，检查 llms.txt 是不是没读全`);
   process.exit(1);
 }
 writeFileSync(new URL("../data/prices.json", import.meta.url), JSON.stringify({ meta, products }));

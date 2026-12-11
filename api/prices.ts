@@ -1,4 +1,4 @@
-// GET /api/prices — 返回核心 22 档的最新价格。
+// GET /api/prices — 返回核心 23 档的最新价格。
 // 优先读 Turso（配了数据库时）；没配或库里没数据时，返回仓库里
 // data/prices.json 的快照，页面照常显示，不会空着。
 

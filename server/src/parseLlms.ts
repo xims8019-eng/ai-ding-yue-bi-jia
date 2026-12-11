@@ -40,7 +40,9 @@ export interface ParsedPrices {
   meta: PriceMeta;
 }
 
-// 核心 22 档（和 Muse 空间版一致）。官方价是 llms.txt 里写的美区月价，
+// 核心 23 档（和 Muse 空间版一致；Gemini Pro 3个月不在水獭 llms.txt 里，
+// 由刷新时从 gemini_pro_short 有货 listings 按标题含“3个月”过滤后拼行传入，
+// 真实 llms.txt 直读时只解析出 22 档，属正常）。官方价是 llms.txt 里写的美区月价，
 // 固定不变也照原文取，解析不到时用这里的默认值补。
 export const CORE_SKUS: Record<string, { name: string; brand: string; officialUsd: number | null; officialCny: number | null }> = {
   gpt_plus_topup: { name: "Plus 月付直充", brand: "ChatGPT", officialUsd: 20, officialCny: 133 },
@@ -49,14 +51,15 @@ export const CORE_SKUS: Record<string, { name: string; brand: string; officialUs
   gpt_plus_short: { name: "短效 Plus", brand: "ChatGPT", officialUsd: null, officialCny: null },
   gpt_plus_year: { name: "Plus 年卡", brand: "ChatGPT", officialUsd: null, officialCny: null },
   gpt_plus_topup_half: { name: "Plus 半价直充", brand: "ChatGPT", officialUsd: null, officialCny: null },
-  gpt_pro_5x: { name: "Pro 5X", brand: "ChatGPT", officialUsd: 100, officialCny: 666 },
-  gpt_pro_20x: { name: "Pro 20X", brand: "ChatGPT", officialUsd: 200, officialCny: 1332 },
+  gpt_pro_5x: { name: "Pro 100", brand: "ChatGPT", officialUsd: 100, officialCny: 666 },
+  gpt_pro_20x: { name: "Pro 200", brand: "ChatGPT", officialUsd: 200, officialCny: 1332 },
   claude_pro: { name: "Claude Pro", brand: "Claude", officialUsd: 20, officialCny: 133 },
-  claude_5x: { name: "Claude Max 5X", brand: "Claude", officialUsd: 100, officialCny: 666 },
-  claude_20x: { name: "Claude Max 20X", brand: "Claude", officialUsd: 200, officialCny: 1332 },
+  claude_5x: { name: "Claude 5X", brand: "Claude", officialUsd: 100, officialCny: 666 },
+  claude_20x: { name: "Claude 20X", brand: "Claude", officialUsd: 200, officialCny: 1332 },
   gemini_pro: { name: "Gemini Pro", brand: "Gemini", officialUsd: 19.99, officialCny: 133 },
   gemini_ultra: { name: "Gemini Ultra", brand: "Gemini", officialUsd: 99.99, officialCny: 666 },
   gemini_pro_short: { name: "短效 Gemini Pro", brand: "Gemini", officialUsd: null, officialCny: null },
+  gemini_pro_3month: { name: "Gemini Pro 3个月", brand: "Gemini", officialUsd: null, officialCny: null },
   grok_super: { name: "Super Grok 月卡", brand: "Grok", officialUsd: 30, officialCny: 200 },
   grok_plus: { name: "Grok Plus 月卡", brand: "Grok", officialUsd: null, officialCny: null },
   grok_super_15x: { name: "SuperGrok 15x 月卡", brand: "Grok", officialUsd: null, officialCny: null },
@@ -114,7 +117,7 @@ export function parseLlms(text: string): ParsedPrices {
     const officialCny = m[7] ? Number(m[7]) : core.officialCny;
     products.push({
       sku,
-      name: m[1].trim(),
+      name: core.name,
       brand: core.brand,
       lowestPrice: Number(m[3]),
       highestPrice: m[4] ? Number(m[4]) : null,
@@ -123,7 +126,7 @@ export function parseLlms(text: string): ParsedPrices {
       officialCny,
       officialLabel: officialUsd ? `美区官方月价 $${officialUsd}` : null,
       note,
-      sourceUrl: `https://shuita.xyz/sku/${sku}`,
+      sourceUrl: sku === "gemini_pro_3month" ? "https://shuita.xyz/sku/gemini_pro_short" : `https://shuita.xyz/sku/${sku}`,
       // 默认去水獭商品页；有最低价店铺数据时由 add-lowest-shops.mjs 覆盖。
       lowestShopName: null,
       lowestShopToken: null,
