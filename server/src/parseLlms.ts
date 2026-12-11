@@ -70,6 +70,20 @@ export const CORE_SKUS: Record<string, { name: string; brand: string; officialUs
   gpt_otp: { name: "接码号", brand: "接码", officialUsd: null, officialCny: null },
 };
 
+// 2026-12-12 06:34 起 Gemini 三档换口径（正规月卡 ¥95 / 短效有货最低 ¥30 /
+// 3 个月合成档 ¥48）：此前的历史价是旧口径（¥9.23 / ¥5），算 prevPrice /
+// 7 天最低时不能把它们带回来，只算这个时间点及之后的快照。
+export const GEMINI_RESET_FLOOR_ISO = "2026-12-12T06:34:00+08:00";
+export const GEMINI_RESET_SKUS = new Set(["gemini_pro", "gemini_pro_short", "gemini_pro_3month"]);
+
+// 真实 llms.txt 只有核心 22 档（3 个月是合成档，缺它属正常，库中已有卡保留）；
+// 其余 22 档缺一档就拒绝整次刷新，避免半份数据覆盖。
+export const REQUIRED_SKUS = Object.keys(CORE_SKUS).filter((sku) => sku !== "gemini_pro_3month");
+export function missingRequiredSkus(products: PriceItem[]): string[] {
+  const have = new Set(products.map((p) => p.sku));
+  return REQUIRED_SKUS.filter((sku) => !have.has(sku));
+}
+
 const LINE_RE =
   /\[([^\]]+)\]\(https:\/\/shuita\.xyz\/sku\/([a-z0-9_]+)\): 可买最低价 ¥([\d.]+)(?:，店内最高 ¥([\d.]+))?(?:，(\d+) 家卡网在售)?(?:；美区官方月价 \$([\d.]+)（约 ¥([\d.]+)）)?/;
 
@@ -104,34 +118,42 @@ export function parseLlms(text: string): ParsedPrices {
   };
 
   const products: PriceItem[] = [];
+  const seenSkus = new Set<string>();
   for (const line of text.split("\n")) {
     const m = line.match(LINE_RE);
     if (!m) continue;
     const sku = m[2];
     const core = CORE_SKUS[sku];
-    if (!core) continue;
+    if (!core || seenSkus.has(sku)) continue;
+    const lowestPrice = Number(m[3]);
+    if (!Number.isFinite(lowestPrice) || lowestPrice <= 0) continue;
+    seenSkus.add(sku);
     // 行尾最后一个括号是商品说明，例如（ChatGPT Pro 5X（$100 档）账号或代充）——
     // 说明里可能还有一层括号，所以不能用 [^）]*，要按括号深度从行尾往回找。
     const note = lastParenNote(line);
     const officialUsd = m[6] ? Number(m[6]) : core.officialUsd;
     const officialCny = m[7] ? Number(m[7]) : core.officialCny;
+    const sourceUrl =
+      sku === "gemini_pro_3month" ? "https://shuita.xyz/sku/gemini_pro_short" : `https://shuita.xyz/sku/${sku}`;
     products.push({
       sku,
       name: core.name,
       brand: core.brand,
-      lowestPrice: Number(m[3]),
-      highestPrice: m[4] ? Number(m[4]) : null,
+      lowestPrice,
+      highestPrice: m[4] && Number(m[4]) >= lowestPrice ? Number(m[4]) : null,
       shopCount: m[5] ? Number(m[5]) : 0,
       officialUsd,
       officialCny,
       officialLabel: officialUsd ? `美区官方月价 $${officialUsd}` : null,
       note,
-      sourceUrl: sku === "gemini_pro_3month" ? "https://shuita.xyz/sku/gemini_pro_short" : `https://shuita.xyz/sku/${sku}`,
+      sourceUrl,
       // 默认去水獭商品页；有最低价店铺数据时由 add-lowest-shops.mjs 覆盖。
+      // 3 个月合成档没有自己的水獭页，buyUrl 必须跟 sourceUrl 一样映射到短效页，
+      // 不能拼 /sku/gemini_pro_3month。
       lowestShopName: null,
       lowestShopToken: null,
       lowestShopPrice: null,
-      buyUrl: `https://shuita.xyz/sku/${sku}`,
+      buyUrl: sourceUrl,
       buyLabel: "去购买",
       directShopName: null,
       directShopPrice: null,

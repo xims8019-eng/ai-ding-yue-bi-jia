@@ -57,6 +57,16 @@ if (upd) {
 const prev = JSON.parse(readFileSync(new URL("../data/prices.json", import.meta.url), "utf-8"));
 const prevMap = new Map(prev.products.map((p) => [p.sku, p.lowestPrice]));
 const history = JSON.parse(readFileSync(new URL("../data/history.json", import.meta.url), "utf-8"));
+// Gemini 三档 2026-12-12 06:34 换口径（¥95/¥30/¥48）：prev / 7 天最低只算
+// 重置点之后的快照，旧口径 ¥9.23/¥5 不能带回来（和 Space 版同一口径）。
+const RESET_FLOOR = Date.parse("2026-12-12T06:34:00+08:00");
+const RESET_SKUS = new Set(["gemini_pro", "gemini_pro_short", "gemini_pro_3month"]);
+const snapshotTime = (label) => {
+  const m = String(label ?? "").match(/(\d+)月(\d+)日 (\d+):(\d+)/);
+  return m ? Date.parse(`2026-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}T${m[3].padStart(2, "0")}:${m[4].padStart(2, "0")}:00+08:00`) : null;
+};
+const nowMs = meta.updatedAt ? Date.parse(meta.updatedAt) : null;
+const prevMs = prev.meta?.updatedAt ? Date.parse(prev.meta.updatedAt) : null;
 // 行尾最后一个括号是商品说明，例如（ChatGPT Pro 5X（$100 档）账号或代充）——
 // 说明里可能还有一层括号，所以不能用 [^）]*，要按括号深度从行尾往回找。
 // 若最后一组括号是官方价（约 ¥N）则说明没有商品说明。
@@ -78,38 +88,62 @@ const lastParenNote = (line) => {
 };
 
 const products = [];
+const seenSkus = new Set();
 for (const line of text.split("\n")) {
   const m = line.match(LINE_RE);
-  if (!m || !CORE[m[2]]) continue;
+  if (!m || !CORE[m[2]] || seenSkus.has(m[2])) continue;
   const sku = m[2];
   const core = CORE[sku];
   const note = lastParenNote(line);
   const lowest = Number(m[3]);
+  if (!Number.isFinite(lowest) || lowest <= 0) continue;
+  seenSkus.add(sku);
+  // 7 天最低只算最近 7 天内的快照（此前取全部历史，Dec3 的低点会一直挂着，
+  // 和 Space 版对不上）；Gemini 三档再叠加重置点过滤。
+  const weekAgo = nowMs !== null ? nowMs - 7 * 24 * 3600 * 1000 : null;
   const weekLow = Math.min(
     lowest,
-    ...history.snapshots.map((s) => s.prices[sku]).filter((v) => typeof v === "number"),
+    ...history.snapshots
+      .filter((s) => {
+        const t = snapshotTime(s.label);
+        if (t === null) return false;
+        if (weekAgo !== null && t < weekAgo) return false;
+        if (RESET_SKUS.has(sku) && t < RESET_FLOOR) return false;
+        return true;
+      })
+      .map((s) => s.prices[sku])
+      .filter((v) => typeof v === "number"),
   );
+  const prevPrice =
+    RESET_SKUS.has(sku) && prevMs !== null && prevMs < RESET_FLOOR
+      ? null
+      : prevMap.has(sku)
+        ? prevMap.get(sku)
+        : null;
   products.push({
     sku,
     name: core.name, // 显示名用短名，llms 标题是 SEO 长标题
     brand: core.brand,
     lowestPrice: lowest,
-    highestPrice: m[4] ? Number(m[4]) : null,
+    highestPrice: m[4] && Number(m[4]) >= lowest ? Number(m[4]) : null,
     shopCount: m[5] ? Number(m[5]) : 0,
     officialUsd: m[6] ? Number(m[6]) : core.officialUsd,
     officialCny: m[7] ? Number(m[7]) : core.officialCny,
     officialLabel: m[6] ? `美区官方月价 $${m[6]}` : core.officialUsd ? `美区官方月价 $${core.officialUsd}` : null,
     note,
     sourceUrl: sku === "gemini_pro_3month" ? "https://shuita.xyz/sku/gemini_pro_short" : `https://shuita.xyz/sku/${sku}`,
-    prevPrice: prevMap.has(sku) ? prevMap.get(sku) : null,
+    prevPrice,
     weekLow,
     updatedAt: meta.updatedAt,
   });
 }
 const order = Object.keys(CORE);
 products.sort((a, b) => order.indexOf(a.sku) - order.indexOf(b.sku));
-if (products.length !== 23) {
-  console.error(`只解析到 ${products.length} 档，预期 23 档（含拼入的 Gemini Pro 3个月行），先别提交，检查 llms.txt 是不是没读全`);
+const missingSkus = order.filter((sku) => !seenSkus.has(sku));
+if (products.length !== 23 || missingSkus.length > 0) {
+  console.error(
+    `只解析到 ${products.length} 档（缺 ${missingSkus.join("、") || "无"}），预期 23 档（含拼入的 Gemini Pro 3个月行），先别提交，检查 llms.txt 是不是没读全`,
+  );
   process.exit(1);
 }
 writeFileSync(new URL("../data/prices.json", import.meta.url), JSON.stringify({ meta, products }));

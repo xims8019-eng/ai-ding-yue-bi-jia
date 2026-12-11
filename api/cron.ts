@@ -10,7 +10,7 @@
 // vercel.json 里只留一条 08:02（北京时间）的 cron 做备份，和新闻页一样。
 
 import { getDb, savePrices } from "../server/src/db.js";
-import { parseLlms } from "../server/src/parseLlms.js";
+import { missingRequiredSkus, parseLlms } from "../server/src/parseLlms.js";
 
 export const maxDuration = 60;
 
@@ -52,6 +52,17 @@ export default async function handler(req: any, res: any): Promise<void> {
     const { products, meta } = parseLlms(text);
     if (products.length === 0) {
       sendJson(res, 200, { ok: false, reason: "parsed 0 products from llms.txt", updatedAt: new Date().toISOString() });
+      return;
+    }
+    // 缺合成的 Gemini Pro 3个月属正常（库中已有卡保留）；核心 22 档缺一档不写。
+    const missing = missingRequiredSkus(products);
+    if (missing.length > 0) {
+      sendJson(res, 200, {
+        ok: false,
+        reason: `missing required SKUs: ${missing.join(",")}`,
+        count: products.length,
+        updatedAt: new Date().toISOString(),
+      });
       return;
     }
     const updatedAt = new Date().toISOString();

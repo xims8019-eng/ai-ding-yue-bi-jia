@@ -3,7 +3,13 @@
 // 调用方改用仓库里的 data/prices.json 快照，页面照常显示。
 
 import { createClient, type Client } from "@libsql/client";
-import type { PriceItem, PriceMeta } from "./parseLlms.js";
+import {
+  CORE_SKUS,
+  GEMINI_RESET_FLOOR_ISO,
+  GEMINI_RESET_SKUS,
+  type PriceItem,
+  type PriceMeta,
+} from "./parseLlms.js";
 
 let client: Client | null | undefined;
 
@@ -87,11 +93,19 @@ export async function savePrices(
         args: [p.sku, p.lowestPrice, updatedAt],
       });
     }
+    // llms 头部统计偶尔解析不到时保留库中旧值，不覆盖成空（和 Space 版一致）。
+    const oldState = await tx.execute("SELECT source_updated_label, shop_count, listing_count FROM refresh_state WHERE id = 1");
+    const old = oldState.rows[0];
     await tx.execute({
       sql: `INSERT INTO refresh_state (id, status, source_updated_label, shop_count, listing_count, updated_at)
             VALUES (1, 'idle', ?, ?, ?, ?)
             ON CONFLICT(id) DO UPDATE SET status='idle', source_updated_label=excluded.source_updated_label, shop_count=excluded.shop_count, listing_count=excluded.listing_count, updated_at=excluded.updated_at`,
-      args: [meta.sourceUpdatedLabel, meta.shopCount, meta.listingCount, updatedAt],
+      args: [
+        meta.sourceUpdatedLabel ?? (old ? String(old.source_updated_label ?? "") || null : null),
+        meta.shopCount ?? (old ? Number(old.shop_count) : null),
+        meta.listingCount ?? (old ? Number(old.listing_count) : null),
+        updatedAt,
+      ],
     });
     await tx.commit();
   } catch (e) {
@@ -107,15 +121,27 @@ export async function readPrices(db: Client): Promise<StoredPrices | null> {
   const state = await db.execute("SELECT * FROM refresh_state WHERE id = 1");
   const s = state.rows[0];
   const products = [];
-  for (const r of rows.rows) {
+  // 按核心 23 档展示顺序排，不按 rowid（3 个月合成档后插入时 rowid 在最后）。
+  const order = Object.keys(CORE_SKUS);
+  const sortedRows = [...rows.rows].sort(
+    (a, b) => order.indexOf(String(a.sku)) - order.indexOf(String(b.sku)),
+  );
+  for (const r of sortedRows) {
     const sku = String(r.sku);
+    // Gemini 三档 2026-12-12 换口径：prev / 7 天最低只算重置点之后的快照，
+    // 旧口径 ¥9.23 / ¥5 不能带回来（和 Space 版 ingest 同一口径）。
+    const reset = GEMINI_RESET_SKUS.has(sku);
     const prevRows = await db.execute({
-      sql: "SELECT lowest_price FROM price_snapshots WHERE sku = ? ORDER BY taken_at DESC LIMIT 1 OFFSET 1",
-      args: [sku],
+      sql: reset
+        ? "SELECT lowest_price FROM price_snapshots WHERE sku = ? AND datetime(taken_at) >= datetime(?) ORDER BY datetime(taken_at) DESC LIMIT 1 OFFSET 1"
+        : "SELECT lowest_price FROM price_snapshots WHERE sku = ? ORDER BY datetime(taken_at) DESC LIMIT 1 OFFSET 1",
+      args: reset ? [sku, GEMINI_RESET_FLOOR_ISO] : [sku],
     });
     const weekRows = await db.execute({
-      sql: "SELECT MIN(lowest_price) AS low FROM price_snapshots WHERE sku = ? AND taken_at >= datetime('now', '-7 days')",
-      args: [sku],
+      sql: reset
+        ? "SELECT MIN(lowest_price) AS low FROM price_snapshots WHERE sku = ? AND datetime(taken_at) >= datetime('now', '-7 days') AND datetime(taken_at) >= datetime(?)"
+        : "SELECT MIN(lowest_price) AS low FROM price_snapshots WHERE sku = ? AND datetime(taken_at) >= datetime('now', '-7 days')",
+      args: reset ? [sku, GEMINI_RESET_FLOOR_ISO] : [sku],
     });
     products.push({
       sku,
@@ -130,7 +156,10 @@ export async function readPrices(db: Client): Promise<StoredPrices | null> {
       note: String(r.note ?? ""),
       sourceUrl: String(r.source_url),
       prevPrice: prevRows.rows[0] ? Number(prevRows.rows[0].lowest_price) : null,
-      weekLow: weekRows.rows[0] && weekRows.rows[0].low !== null ? Number(weekRows.rows[0].low) : null,
+      weekLow:
+        weekRows.rows[0] && weekRows.rows[0].low !== null
+          ? Math.min(Number(r.lowest_price), Number(weekRows.rows[0].low))
+          : Number(r.lowest_price),
       updatedAt: String(r.updated_at),
     });
   }

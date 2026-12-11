@@ -5,7 +5,7 @@
 // 请求带 Authorization: Bearer <REFRESH_SECRET>；没配时拒绝写入。
 
 import { getDb, savePrices } from "../server/src/db.js";
-import { parseLlms, type PriceItem } from "../server/src/parseLlms.js";
+import { missingRequiredSkus, parseLlms, type PriceItem } from "../server/src/parseLlms.js";
 
 export const maxDuration = 60;
 
@@ -63,6 +63,13 @@ export default async function handler(req: any, res: any): Promise<void> {
     }
     if (products.length === 0) {
       sendJson(res, 400, { error: "parsed 0 products" });
+      return;
+    }
+    // 真实 llms 只有核心 22 档（缺合成的 Gemini Pro 3个月属正常，库中已有卡
+    // 由 savePrices 只 upsert 不删除而保留）；其余 22 档缺一档拒绝整次写入。
+    const missing = missingRequiredSkus(products);
+    if (missing.length > 0) {
+      sendJson(res, 400, { error: `missing required SKUs: ${missing.join(",")}`, count: products.length });
       return;
     }
     const db = getDb();
