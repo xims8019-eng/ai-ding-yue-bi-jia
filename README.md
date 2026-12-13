@@ -7,8 +7,9 @@ GitHub 仓库 + Vercel 部署，`vercel.json`、`/api/cron`、`/api/refresh`、T
 ## 数据来源（只用公开行情，不爬卡网）
 
 - 唯一来源：水獭 shuita.xyz 公开的 `llms.txt`（每小时更新，无需 key）。
-- 核心 22 档：ChatGPT Plus 直充 / 成品号 / Go / 短效 / Pro 5X / 20X，
-  Claude Pro / Max 5X / 20X，Gemini Pro / Ultra / 短效，
+- 核心 23 档：ChatGPT Plus 直充 / 成品号 / Go / 短效 / Pro 100 / 200，
+  Claude Pro / Max 5X / 20X，Gemini Pro / Ultra / 短效 / Pro 3个月（合成档，
+  从短效页标题含“3个月”的有货 listings 过滤），
   Grok Plus / Super / 15x / Heavy，Cursor Pro / Ultra，Codex 额度，
   Plus 年卡 / 半价直充，接码号。
 - 每档只展示最低价摘要（可买最低价、在售店数、店内最高价、美区官方价）
@@ -40,7 +41,7 @@ GitHub 仓库 + Vercel 部署，`vercel.json`、`/api/cron`、`/api/refresh`、T
   平台黑标是按店铺 token 形态推断的：域名 → 自建站，S+数字 →
   16688，全大写数字平台码 → 链动小铺（截图 2、3、4 里就是这么标的），
   认不出的不标，不编平台名。卡片按档展示该档最低价那条报价，
-  不是全量 6,477 条逐条报价（本站只做 22 档最低价摘要，见上）。
+  不是全量 6,477 条逐条报价（本站只做 23 档最低价摘要，见上）。
 - 截图 3–4（aiprice.club 商品详情页）：点卡片进详情页，
   有返回链接、品牌 / 商品 / 官方订阅价芯片、「{商品} 价格对比」大标题、
   有货最低价 + 渠道数、分享按钮、「渠道报价表」（搜索框、
@@ -78,9 +79,9 @@ GitHub 仓库 + Vercel 部署，`vercel.json`、`/api/cron`、`/api/refresh`、T
 `https://shuita.xyz/api/mcp/sku/<SKU>.json` 里第一条 in_stock 报价），
 再跑 `bun scripts/parse-llms.mjs /tmp/llms.txt` 和
 `bun scripts/add-lowest-shops.mjs`；两脚本会校验最低价是否对得上，
-对不上就退出、不写错价。注意：数据库路径（`server/src/db.ts`）暂不存
-最低价店字段——没配 Turso 时页面走快照，不受影响；以后配了库，
-`/api/refresh` 写库时这几个字段会丢，需要再给 prices 表加列。
+对不上就退出、不写错价。数据库路径（`server/src/db.ts`）自 2026-12-13 起同步存最低价店/直达/购买
+链接字段（旧库自动加列迁移）；llms 解析不带店铺信息时，价格没变保留旧店铺
+信息、价格变了清掉对不上的最低价店价并把主按钮退回水獭页。
 
 ## 结构（对照新闻页）
 
@@ -144,10 +145,10 @@ bun scripts/parse-llms.mjs /tmp/llms.txt
 
 ## 当前快照
 
-`data/prices.json` 是 2026-12-02 21:32 从水獭抓的行情：
-171 家店、12,150 件在售，22 档（2026-12-02 晚补了 Plus 年卡、
-Plus 半价直充、接码号）。核对过的几个价：Gemini Pro ¥12.30、
-Plus 月付直充 ¥85、Plus 成品号 ¥50、Claude Pro ¥145、
-Gemini Ultra ¥135、Grok Heavy ¥650、Cursor Pro ¥35.69、
-Cursor Ultra ¥1205、Plus 年卡 ¥1270、Plus 半价直充 ¥55.8、
-接码号 ¥0.73。
+`data/prices.json` 是 2026-12-13 15:36 从水獭抓的行情：
+177 家店、14,846 件在售，23 档。核对过的几个价：Gemini Pro ¥72.06、
+Gemini Pro 3个月 ¥17.38（有货最低，土豆AI小铺，库存 178）、
+Plus 月付直充 ¥97.85、Plus 成品号 ¥50、Claude Pro ¥138、
+Gemini Ultra ¥62.23、Grok Heavy ¥650、Cursor Pro ¥35.69、
+Cursor Ultra ¥947.6、Plus 年卡 ¥1276.17、Plus 半价直充 ¥55.8、
+接码号 ¥1。

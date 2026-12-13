@@ -45,9 +45,10 @@ let savedScroll = 0; // 进详情前列表的滚动位置，返回时恢复
 
 const $ = (id) => document.getElementById(id);
 // 金额统一 2 位小数（¥5.00、¥93.50），和 Space 侧一致，也避免浮点尾巴。
-const fmt = (n) => "¥" + Number(n).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmt = (n) => n == null || !Number.isFinite(Number(n)) ? "—" : "¥" + Number(n).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 // 多关键词搜索：空格分词，每词都要命中（「Gemini 3个月」能搜到 Gemini Pro 3个月）。
-const matchQuery = (hay, q) => q.split(/\s+/).filter(Boolean).every((t) => hay.includes(t));
+const normQ = (q) => q.toLowerCase().replace(/三个月|三月/g, "3个月");
+const matchQuery = (hay, q) => normQ(q).split(/\s+/).filter(Boolean).every((t) => hay.includes(t));
 // 算出来的金额（官方价 − 最低价这类浮点差值）一律保留 2 位小数，
 // 否则 200 − 150.48 会渲染成 ¥49.52000000000001。
 const money2 = (n) => "¥" + Number(n).toFixed(2);
@@ -79,20 +80,20 @@ function updatedLabel() {
 async function load() {
   if (!all.length) $("list").innerHTML = '<p class="empty">正在读取价格…</p>';
   try {
-    const r = await fetch("/api/prices", { cache: "no-store" });
+    const r = await fetch("/api/prices", { cache: "no-store", signal: AbortSignal.timeout(15000) });
     if (!r.ok) throw new Error("api " + r.status);
     const d = await r.json();
     all = d.products || [];
     meta = d.meta || {};
-    // 只标注一次数据来源：load() 会被“立即刷新”反复调用，
-    // 直接 += 会让页脚的“（本次数据：仓库快照）”越点越多。
-    if (d.source && !$("meta-line").dataset.sourceTagged) {
-      $("meta-line").textContent += `（本次数据：${d.source === "db" ? "数据库最新" : "仓库快照"}）`;
-      $("meta-line").dataset.sourceTagged = "1";
+    // 数据来源标注每次覆盖更新（先快照后数据库时不能一直写仓库快照）。
+    if (d.source) {
+      const el = $("meta-line");
+      el.textContent = el.textContent.replace(/（本次数据：[^）]*）$/, "") +
+        `（本次数据：${d.source === "db" ? "数据库最新" : "仓库快照"}）`;
     }
   } catch {
     try {
-      const r = await fetch("./data/prices.json", { cache: "no-store" });
+      const r = await fetch("./data/prices.json", { cache: "no-store", signal: AbortSignal.timeout(15000) });
       if (!r.ok) throw new Error("snapshot " + r.status);
       const d = await r.json();
       all = d.products || [];
@@ -103,13 +104,17 @@ async function load() {
         $("list").innerHTML = '<p class="empty">价格读取失败，检查网络后重试。<br /><button type="button" class="clear-btn" id="retry-load">重新读取</button></p>';
         $("retry-load").addEventListener("click", () => load().then(route));
         $("count").textContent = "价格读取失败";
+      } else {
+        // 已有数据时刷新失败不能静默：明说仍在显示哪一时点的数据。
+        $("refresh-note").textContent = `刷新失败，仍显示 ${updatedLabel()} 的数据。`;
       }
-      return;
+      return false;
     }
   }
   renderStats();
   renderChips();
   render();
+  return true;
 }
 
 function renderStats() {
@@ -142,7 +147,7 @@ function filtered() {
     if (c) list = list.filter(c.test);
   }
   if (q) list = list.filter((p) => matchQuery(
-    [p.name, p.brand, p.sku, p.note || "", p.lowestShopName || "", p.directShopName || ""].join(" ").toLowerCase(), q));
+    [p.name, p.brand, p.sku, p.note || "", p.lowestShopName || "", p.directShopName || "", FORM_BY_SKU[p.sku] || "", p.lowestShopToken || "", (p.directShopUrl || "").replace(/^https?:\/\//, "")].join(" ").toLowerCase(), q));
   if ($("only-drop").checked) list = list.filter((p) => dropPct(p) !== null && dropPct(p) > 0);
   const sort = $("sort").value;
   const arr = [...list];
@@ -207,24 +212,24 @@ function cardEl(p) {
     ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
     <div class="price-row">
       <div class="price"><small>¥</small>${Number(p.lowestPrice).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
-      <span class="badge">有货 ${p.shopCount} 家</span>
+      ${p.shopCount > 0 ? `<span class="badge">有货 ${p.shopCount} 家</span>` : `<span class="badge">暂无有货店</span>`}
     </div>
     <div class="shop-row">
       <div class="shop-info">
         <b>${shopName}</b>
         <span>观察于 ${esc(updatedLabel())}</span>
       </div>
-      <a class="buy" href="${esc(buyUrl)}" target="_blank" rel="noopener">${buyLabel}</a>
+      <a class="buy" href="${esc(buyUrl)}" target="_blank" rel="noopener">${esc(buyLabel)}</a>
     </div>
     <div class="card-foot">
       <span class="foot-meta">
         ${p.officialLabel ? `<span>${esc(p.officialLabel)}（约 ${fmt(p.officialCny)}）</span>` : ""}
         ${s !== null && s > 0 ? `<span>比官方省 ${money2(s)}</span>` : ""}
         ${s !== null && s < 0 ? `<span class="over-official">比官方贵 ${money2(-s)}</span>` : ""}
-        ${d !== null && d !== 0 ? `<span>较上次 ${d > 0 ? "跌" : "涨"} ${Math.abs(d).toFixed(1)}%</span>` : ""}
+        ${d !== null && Math.abs(d) >= 0.05 ? `<span>较上次 ${d > 0 ? "跌" : "涨"} ${Math.abs(d).toFixed(1)}%</span>` : ""}
         ${week}
       </span>
-      <span class="foot-links">${altBuy}<a class="detail-link" href="#/sku/${p.sku}">查看渠道报价 →</a></span>
+      <span class="foot-links">${altBuy}<a class="detail-link" href="#/sku/${esc(p.sku)}">查看渠道报价 →</a></span>
     </div>`;
   card.querySelector(".detail-link").addEventListener("click", () => { savedScroll = window.scrollY; });
   card.addEventListener("click", (e) => {
@@ -243,13 +248,13 @@ function channelsOf(p) {
   const rows = [{
     shop: p.lowestShopName, token: p.lowestShopToken, price: p.lowestPrice,
     url: p.buyUrl || p.sourceUrl, label: p.buyLabel || "去购买",
-    form, standard: true, stock: true, note: p.note || "",
+    form, standard: true, stock: true, note: p.note || "", kind: "最低价店",
   }];
   if (p.directShopUrl && p.directShopName !== p.lowestShopName) {
     rows.push({
       shop: p.directShopName, token: p.directShopUrl.replace(/^https?:\/\//, "").replace(/\/$/, ""),
       price: p.directShopPrice, url: p.directShopUrl, label: "去购买",
-      form, standard: true, stock: true, note: p.note || "",
+      form, standard: true, stock: true, note: p.note || "", kind: "已验证直达店",
     });
   }
   return rows;
@@ -300,17 +305,19 @@ function renderDetail(p) {
     }
     return true;
   });
-  const tabs = FORMS.map((f) => {
-    const n = f === "全部" ? allRows.length : allRows.filter((r) => r.form === f).length;
-    return `<button type="button" class="tab${detailForm === f ? " active" : ""}" data-form="${f}" aria-pressed="${detailForm === f}">${f}<span class="tab-n">${n}</span></button>`;
-  }).join("");
+  // 只显示有渠道行的形态 tab，0 计数的 tab 点进去只有空状态，不留死控件。
+  const tabs = FORMS
+    .map((f) => ({ f, n: f === "全部" ? allRows.length : allRows.filter((r) => r.form === f).length }))
+    .filter(({ f, n }) => f === "全部" || n > 0)
+    .map(({ f, n }) => `<button type="button" class="tab${detailForm === f ? " active" : ""}" data-form="${f}" aria-pressed="${detailForm === f}">${f}<span class="tab-n">${n}</span></button>`)
+    .join("");
   d.innerHTML = `
     <div class="detail-top">
       <a class="back-link" href="#/">← 返回卡网比价</a>
       <div class="detail-chips">
         <span class="d-chip">${esc(p.brand)}</span>
         <span class="d-chip">${esc(p.name)}</span>
-        ${p.officialLabel ? `<span class="d-chip">官方订阅价 ${esc(p.officialLabel)}（约 ${fmt(p.officialCny)}）→</span>` : ""}
+        ${p.officialLabel ? `<span class="d-chip">官方订阅价 ${esc(p.officialLabel)}（约 ${fmt(p.officialCny)}）</span>` : ""}
       </div>
       <h1>${esc(p.name)} <span class="detail-title-suffix">价格对比</span></h1>
       <p class="detail-stats">有货最低 <b class="detail-low">${fmt(p.lowestPrice)}</b>　本站已核实 ${allRows.length} 个渠道（水獭共 ${p.shopCount} 家有货）</p>
@@ -319,11 +326,7 @@ function renderDetail(p) {
     </div>
     <div class="channel-table">
       <h2>渠道报价表</h2>
-      <input id="detail-search" type="search" aria-label="筛选渠道" placeholder="筛选商品名，如质保、直充、卡密" value="${esc(detailQuery)}" autocomplete="off" />
-      <div class="detail-checks">
-        <label class="check"><input type="checkbox" id="detail-only-standard" ${detailOnlyStandard ? "checked" : ""} /> 只看标准商品</label>
-        <label class="check"><input type="checkbox" id="detail-only-stock" ${detailOnlyStock ? "checked" : ""} /> 只看有货</label>
-      </div>
+      <input id="detail-search" type="search" aria-label="筛选渠道" placeholder="筛选渠道，如店名、代充、质保" value="${esc(detailQuery)}" autocomplete="off" />
       <div class="tabs">${tabs}</div>
       <div class="channel-rows">
         ${rows.length ? rows.map((r) => {
@@ -335,7 +338,7 @@ function renderDetail(p) {
               <div>
                 <b>${esc(r.shop)}</b>
                 <span class="channel-sub">${platform ? platform + " / " : ""}${esc(r.token || "")}</span>
-                <span class="channel-sub">水獭收录 · 标准商品</span>
+                <span class="channel-sub">${esc(r.kind || "水獭收录")} · 标准商品</span>
               </div>
             </div>
             <div class="channel-main">
@@ -373,9 +376,19 @@ function renderDetail(p) {
     }
     setTimeout(() => { btn.textContent = "分享"; }, 2500);
   });
-  d.querySelector("#detail-search").addEventListener("input", (e) => { detailQuery = e.target.value.trim().toLowerCase(); renderDetail(p); const s = d.querySelector("#detail-search"); s.focus(); s.setSelectionRange(s.value.length, s.value.length); });
-  d.querySelector("#detail-only-standard").addEventListener("change", (e) => { detailOnlyStandard = e.target.checked; renderDetail(p); });
-  d.querySelector("#detail-only-stock").addEventListener("change", (e) => { detailOnlyStock = e.target.checked; renderDetail(p); });
+  const ds = d.querySelector("#detail-search");
+  let composing = false;
+  ds.addEventListener("compositionstart", () => { composing = true; });
+  ds.addEventListener("compositionend", (e) => { composing = false; detailQuery = e.target.value.trim().toLowerCase(); renderDetail(p); const s2 = d.querySelector("#detail-search"); s2.focus(); s2.setSelectionRange(s2.value.length, s2.value.length); });
+  ds.addEventListener("input", (e) => {
+    if (composing || e.isComposing) return; // 中文组字期间不重渲染，避免打断输入法
+    const pos = e.target.selectionStart;
+    detailQuery = e.target.value.trim().toLowerCase();
+    renderDetail(p);
+    const s2 = d.querySelector("#detail-search");
+    s2.focus();
+    try { s2.setSelectionRange(pos, pos); } catch { s2.setSelectionRange(s2.value.length, s2.value.length); }
+  });
   d.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => { detailForm = t.dataset.form; renderDetail(p); }));
 }
 
@@ -411,17 +424,17 @@ $("refresh").addEventListener("click", async () => {
   const btn = $("refresh");
   btn.disabled = true;
   $("refresh-note").textContent = "正在重新读取…（真正刷新每天 08:02 / 13:02 / 19:02 由定时任务做）";
-  await load();
+  const ok = await load();
   btn.disabled = false;
   // 这里只是重读当前快照，不是抓了新价：写明快照时间，别写“最新数据”误导人。
-  $("refresh-note").textContent = `已重新读取当前快照（${updatedLabel()}）。`;
+  if (ok) $("refresh-note").textContent = `已重新读取当前快照（${updatedLabel()}）。`;
 });
 // 回到顶部：滚过一屏多才出现，避免挡内容。
 const toTop = $("to-top");
-window.addEventListener("scroll", () => {
-  toTop.classList.toggle("hidden", window.scrollY < 600);
-}, { passive: true });
-toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+const syncToTop = () => toTop.classList.toggle("hidden", window.scrollY < 600);
+window.addEventListener("scroll", syncToTop, { passive: true });
+syncToTop();
+toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
 window.addEventListener("hashchange", route);
 
 load().then(route);

@@ -50,9 +50,15 @@ if (head) {
 const upd = text.match(/数据更新状态：([^\n。]+)/);
 if (upd) {
   meta.sourceUpdatedLabel = upd[1].trim();
-  // "12月2日 15:32 更新" -> 2026-12-02T15:32:00+08:00（只在当年内有效，跨年需人工改）
+  // "12月2日 15:32 更新" -> ISO（年份取当前年；1 月读到 12 月标签时回退一年）
   const m = meta.sourceUpdatedLabel.match(/(\d+)月(\d+)日 (\d+):(\d+)/);
-  if (m) meta.updatedAt = `2026-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}T${m[3].padStart(2, "0")}:${m[4].padStart(2, "0")}:00+08:00`;
+  if (m) {
+    const now = new Date();
+    let year = now.getFullYear();
+    if (Number(m[1]) === 12 && now.getMonth() === 0) year -= 1;
+    if (Number(m[1]) === 1 && now.getMonth() === 11) year += 1;
+    meta.updatedAt = `${year}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}T${m[3].padStart(2, "0")}:${m[4].padStart(2, "0")}:00+08:00`;
+  }
 }
 const prev = JSON.parse(readFileSync(new URL("../data/prices.json", import.meta.url), "utf-8"));
 const prevMap = new Map(prev.products.map((p) => [p.sku, p.lowestPrice]));
@@ -61,9 +67,15 @@ const history = JSON.parse(readFileSync(new URL("../data/history.json", import.m
 // 重置点之后的快照，旧口径 ¥9.23/¥5 不能带回来（和 Space 版同一口径）。
 const RESET_FLOOR = Date.parse("2026-12-12T06:34:00+08:00");
 const RESET_SKUS = new Set(["gemini_pro", "gemini_pro_short", "gemini_pro_3month"]);
+const baseYear = meta.updatedAt ? Number(meta.updatedAt.slice(0, 4)) : new Date().getFullYear();
 const snapshotTime = (label) => {
   const m = String(label ?? "").match(/(\d+)月(\d+)日 (\d+):(\d+)/);
-  return m ? Date.parse(`2026-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}T${m[3].padStart(2, "0")}:${m[4].padStart(2, "0")}:00+08:00`) : null;
+  if (!m) return null;
+  // 历史标签只有月日：与当前快照同年，12 月标签出现在 1 月快照里时算上一年。
+  let year = baseYear;
+  const curMonth = meta.updatedAt ? Number(meta.updatedAt.slice(5, 7)) : null;
+  if (curMonth === 1 && Number(m[1]) === 12) year -= 1;
+  return Date.parse(`${year}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}T${m[3].padStart(2, "0")}:${m[4].padStart(2, "0")}:00+08:00`);
 };
 const nowMs = meta.updatedAt ? Date.parse(meta.updatedAt) : null;
 const prevMs = prev.meta?.updatedAt ? Date.parse(prev.meta.updatedAt) : null;
@@ -103,19 +115,19 @@ for (const line of text.split("\n")) {
   const weekAgo = nowMs !== null ? nowMs - 7 * 24 * 3600 * 1000 : null;
   const weekLow = Math.min(
     lowest,
-    ...history.snapshots
+    ...(nowMs === null ? [] : history.snapshots
       .filter((s) => {
         const t = snapshotTime(s.label);
         if (t === null) return false;
         if (weekAgo !== null && t < weekAgo) return false;
         if (RESET_SKUS.has(sku) && t < RESET_FLOOR) return false;
         return true;
-      })
+      }))
       .map((s) => s.prices[sku])
       .filter((v) => typeof v === "number"),
   );
   const prevPrice =
-    RESET_SKUS.has(sku) && prevMs !== null && prevMs < RESET_FLOOR
+    RESET_SKUS.has(sku) && (prevMs === null || prevMs < RESET_FLOOR)
       ? null
       : prevMap.has(sku)
         ? prevMap.get(sku)
@@ -153,4 +165,4 @@ if (history.snapshots[history.snapshots.length - 1]?.label !== meta.sourceUpdate
 }
 history.snapshots = history.snapshots.slice(-30);
 writeFileSync(new URL("../data/history.json", import.meta.url), JSON.stringify(history));
-console.log(`解析到 ${products.length} 档，来源 ${meta.sourceUpdatedLabel}，已写 data/prices.json`);
+console.log(`解析到 ${products.length} 档，来源 ${meta.sourceUpdatedLabel}，已写 data/prices.json（店铺字段已清空，记得接着跑 bun scripts/add-lowest-shops.mjs）`);

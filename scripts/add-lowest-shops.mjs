@@ -35,7 +35,7 @@ for (const p of data.products) {
   p.directShopName = null;
   p.directShopPrice = null;
   p.directShopUrl = null;
-  const lowestIsDomain = DOMAIN_RE.test(entry.lowest.token) && entry.lowest.verified !== false && !entry.lowest.usdt_only;
+  const lowestIsDomain = DOMAIN_RE.test(entry.lowest.token) && entry.lowest.verified === true && !entry.lowest.usdt_only && entry.lowest.token !== "theyulin.com";
   if (lowestIsDomain) {
     // 最低价店自己就是独立站：去购买直达该店，水獭比价页作备选。
     // 但 USDT 专付的最低价店除外：用户用支付宝/微信付款，不能把它当成可直达的正常买价。
@@ -45,7 +45,7 @@ for (const p of data.products) {
     p.buyUrl = p.sourceUrl;
     p.buyLabel = "去购买";
     const d = entry.direct;
-    if (d && d.verified && DOMAIN_RE.test(d.token)) {
+    if (d && d.verified && DOMAIN_RE.test(d.token) && d.token !== "theyulin.com" && !d.usdt_only) {
       p.directShopName = d.name;
       p.directShopPrice = d.price;
       p.directShopUrl = `https://${d.token}`;

@@ -15,9 +15,9 @@ export interface PriceItem {
   officialLabel: string | null;
   note: string;
   sourceUrl: string;
-  // 最低价店铺（快照专用，由 scripts/add-lowest-shops.mjs 从水獭 MCP
-  // /api/mcp/sku/<SKU>.json 合并进来；数据库路径暂不存这些字段，
-  // 见 README“去购买是怎么跳的”）。
+  // 最低价店铺（由 scripts/add-lowest-shops.mjs 从水獭 MCP
+  // /api/mcp/sku/<SKU>.json 合并进来；数据库路径自 2026-12-13 起
+  // 同步存这组字段，llms 解析本身不带店铺信息时 savePrices 保留旧值）。
   lowestShopName?: string | null;
   lowestShopToken?: string | null;
   lowestShopPrice?: number | null;
