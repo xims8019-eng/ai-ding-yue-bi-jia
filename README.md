@@ -145,10 +145,27 @@ bun scripts/parse-llms.mjs /tmp/llms.txt
 
 ## 当前快照
 
-`data/prices.json` 是 2026-12-13 15:36 从水獭抓的行情：
-177 家店、14,846 件在售，23 档。核对过的几个价：Gemini Pro ¥72.06、
-Gemini Pro 3个月 ¥17.38（有货最低，土豆AI小铺，库存 178）、
+`data/prices.json` 是 2026-12-18 16:33 从水獭抓的行情：
+222 家店、19,400 件在售，23 档。核对过的几个价：Gemini Pro ¥80.79、
+Gemini Pro 3个月 ¥13.39（可乐Gemini专营，库存 33，标题为 50 个起批发
+代订阅规格、非单买价，单买显式 3 个月约 ¥32.88 起）、
 Plus 月付直充 ¥97.85、Plus 成品号 ¥50、Claude Pro ¥138、
-Gemini Ultra ¥62.23、Grok Heavy ¥650、Cursor Pro ¥35.69、
-Cursor Ultra ¥947.6、Plus 年卡 ¥1276.17、Plus 半价直充 ¥55.8、
-接码号 ¥1。
+Gemini Ultra ¥93.5、Grok Heavy ¥753.34、Cursor Pro ¥35.69、
+Cursor Ultra ¥947.6、Plus 年卡 ¥1230、Plus 半价直充 ¥56、
+接码号 ¥0.98。
+
+## 自动更新停滞复盘（2026-12-18 修）
+
+停滞原因：三个 Muse 定时任务（08:02/13:02/19:02）此前只是
+space_action，只调用 Space 的 refreshPrices，从不更新 Vercel；
+Vercel 自己的 cron 直连水獭必吃 Cloudflare 403。所以 Vercel
+快照停在 2026-12-13 手动推送版，Space 靠 refreshPrices 后台
+任务更新到 12-16 后也静默失败（12-17/18 两天没新快照），
+3 个月合成档更是一直停在 12-13。2026-12-18 起三个定时任务
+改为 agent 任务：每次用 browser.open 读 llms.txt + 23 档 MCP
+JSON + gemini_pro_short 商品页标题（合成 3 个月档），ingest
+Space 并校正最低价/直达店，再更新本仓库 data/ 三个文件推
+GitHub，最后 curl /api/prices 与 Space getPrices 逐档核对；
+成功静默，失败或快照仍旧才报。受水獭 403 限制，服务器直连
+仍不可靠，自动更新依赖 Muse 定时任务能读到水獭页面，
+不保证每一轮都成功，但失败不再静默。
