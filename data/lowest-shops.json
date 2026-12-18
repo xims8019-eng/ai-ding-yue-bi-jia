@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-18 16:33 CST",
- "note": "2026-12-18 16:33快照（MCP generated_at 2026-12-18 08:33 UTC），23档MCP第一条in_stock价与llms逐档一致。gemini_pro_3month从gemini_pro_short商品页标题显式含3个月的有货listings过滤：单买最低¥32.88 Aishuka商城(aishuka.cc,库存10,保首登不包反重力);另有50个起批发¥13.39可乐Gemini专营非单买价不计;可见单买显式listings5条最高¥53.56,折叠区未计。theyulin.com不在最低,绝不直链;解郁杂货店本轮不在最低(Grok Plus最低GG_Bong¥48.67,解郁¥49第2),仍按USDT-only规则不直链。Plus年卡最低王哈哈shop.whh985.com与Pro100最低秋九一autnine.com均为usdt_only,主按钮走水獭。direct只取已验证域名白名单第一条in_stock。",
+ "generated_at": "2026-12-18 18:33 CST",
+ "note": "2026-12-18 18:33快照（MCP generated_at 2026-12-18 10:33 UTC），23档MCP第一条in_stock价与llms逐档一致。gemini_pro_3month从gemini_pro_short商品页标题显式含3个月的有货listings过滤（与16:33同口径：标题含「Gemini Pro 3个月 成品号」计入）：单买最低¥32.88 Aishuka商城(aishuka.cc,库存8,保首登不包反重力);另有50个起批发¥13.39可乐Gemini专营非单买价不计;可见单买显式listings5条最高¥53.56,折叠区未计。theyulin.com不在最低,绝不直链;解郁杂货店本轮不在最低(Plus成品号同价¥50排第3),仍按USDT-only规则不直链。Plus年卡最低王哈哈shop.whh985.com与Pro100最低秋九一autnine.com均为usdt_only,主按钮走水獭。direct只取已验证域名白名单第一条in_stock。",
  "shops": {
   "gpt_plus_topup": {
    "lowest": {
@@ -39,9 +39,9 @@
   },
   "gpt_plus_short": {
    "lowest": {
-    "name": "一梦AI货源",
-    "price": 6,
-    "token": "S104052"
+    "name": "店铺 S626586",
+    "price": 6.8,
+    "token": "S626586"
    },
    "direct": {
     "name": "云端小铺",
@@ -89,12 +89,16 @@
   },
   "gpt_pro_20x": {
    "lowest": {
+    "name": "Cursor 专卖",
+    "price": 840.98,
+    "token": "cursor-pro"
+   },
+   "direct": {
     "name": "HuaBF AI软件商城",
     "price": 964,
     "token": "c.aivbra.com",
     "verified": true
-   },
-   "direct": null
+   }
   },
   "claude_pro": {
    "lowest": {
@@ -249,9 +253,9 @@
   },
   "codex_credit": {
    "lowest": {
-    "name": "yi",
-    "price": 65,
-    "token": "S705608"
+    "name": "大个儿",
+    "price": 68.8,
+    "token": "S677698"
    },
    "direct": {
     "name": "HuaBF AI软件商城",

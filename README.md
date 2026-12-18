@@ -145,14 +145,14 @@ bun scripts/parse-llms.mjs /tmp/llms.txt
 
 ## 当前快照
 
-`data/prices.json` 是 2026-12-18 16:33 从水獭抓的行情：
-222 家店、19,400 件在售，23 档。核对过的几个价：Gemini Pro ¥80.79、
-Gemini Pro 3个月 ¥32.88（Aishuka商城，库存 10，单买显式 3 个月最低、
+`data/prices.json` 是 2026-12-18 18:33 从水獭抓的行情：
+222 家店、19,410 件在售，23 档。核对过的几个价：Gemini Pro ¥80.79、
+Gemini Pro 3个月 ¥32.88（Aishuka商城，库存 8，单买显式 3 个月最低、
 保首登；另有 50 个起批发 ¥13.39 非单买价不计）、
 Plus 月付直充 ¥97.85、Plus 成品号 ¥50、Claude Pro ¥138、
 Gemini Ultra ¥93.5、Grok Heavy ¥753.34、Cursor Pro ¥35.69、
 Cursor Ultra ¥947.6、Plus 年卡 ¥1230、Plus 半价直充 ¥56、
-接码号 ¥0.98。
+Pro 200 ¥840.98、Codex 额度 ¥68.8、接码号 ¥0.98。
 
 ## 自动更新停滞复盘（2026-12-18 修）
 
