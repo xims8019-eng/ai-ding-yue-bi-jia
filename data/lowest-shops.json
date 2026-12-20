@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-18 18:33 CST",
- "note": "2026-12-18 18:33快照（MCP generated_at 2026-12-18 10:33 UTC），23档MCP第一条in_stock价与llms逐档一致。gemini_pro_3month从gemini_pro_short商品页标题显式含3个月的有货listings过滤（与16:33同口径：标题含「Gemini Pro 3个月 成品号」计入）：单买最低¥32.88 Aishuka商城(aishuka.cc,库存8,保首登不包反重力);另有50个起批发¥13.39可乐Gemini专营非单买价不计;可见单买显式listings5条最高¥53.56,折叠区未计。theyulin.com不在最低,绝不直链;解郁杂货店本轮不在最低(Plus成品号同价¥50排第3),仍按USDT-only规则不直链。Plus年卡最低王哈哈shop.whh985.com与Pro100最低秋九一autnine.com均为usdt_only,主按钮走水獭。direct只取已验证域名白名单第一条in_stock。",
+ "generated_at": "2026-12-20 18:33 CST",
+ "note": "2026-12-20 18:33快照（MCP generated_at 2026-12-20 10:33 UTC），23档MCP第一条in_stock价与llms逐档一致。gemini_pro_3month从gemini_pro_short商品页标题显式含3个月的有货listings过滤（排除之前3个月的过期号¥29.87、不足三个月、2-3个月）：单买最低¥32.88 Aishuka商城(aishuka.cc,库存3,真机订阅成品号、保首登、不包反重力)，上一轮¥42.23码愿AI仍在售；商品页可见显式3个月listings 7条、可见最高¥52.6（高价段未完全展开，条数/最高为确认口径），未见50个起批发价。本轮MCP新标c.aivbra.com/aizzx.me多档usdt_only：按非USDT直达规则跳过，direct取白名单下一条非usdt_only in_stock（Plus直充AI-MEMBER¥112.78、Plus成品号闪购狐¥87、年卡AI-MEMBER¥1359.45、Pro100 AICC¥638.8、Pro200 AICC¥1038.88、Claude5X云端¥899、Claude20X闪购狐¥1899、Gemini Pro AI-MEMBER¥130.91、Grok Plus AI-MEMBER¥65.46、Codex AICC¥72.8）；Go/半价最低HuaBF c.aivbra.com本轮usdt_only，主按钮退回水獭、direct分别为AI-MEMBER¥37.26/AICC¥78.86。theyulin.com未出现,绝不直链;Plus成品号与Grok Plus最低均为解郁杂货店shop.xujunjiong.cc,按USDT-only主按钮走水獭;Plus年卡最低王哈哈shop.whh985.com为usdt_only主按钮走水獭。短效Plus最低跌至¥1.49 Cursor专卖;Pro100最低¥549.99瑕蝶AI已无货,升至¥566.5哈基米的AI小屋。",
  "shops": {
   "gpt_plus_topup": {
    "lowest": {
@@ -9,22 +9,23 @@
     "token": "cursor-pro"
    },
    "direct": {
-    "name": "HuaBF AI软件商城",
-    "price": 105,
-    "token": "c.aivbra.com",
+    "name": "AI-MEMBER发卡网",
+    "price": 112.78,
+    "token": "ai-member.icu",
     "verified": true
    }
   },
   "gpt_plus_month": {
    "lowest": {
-    "name": "速速上车ai源头专卖",
+    "name": "解郁杂货店",
     "price": 50,
-    "token": "S393579"
+    "token": "shop.xujunjiong.cc",
+    "usdt_only": true
    },
    "direct": {
-    "name": "ai猪猪侠",
-    "price": 74,
-    "token": "aizzx.me",
+    "name": "闪购狐",
+    "price": 87,
+    "token": "goufox.com",
     "verified": true
    }
   },
@@ -33,15 +34,20 @@
     "name": "HuaBF AI软件商城",
     "price": 27.5,
     "token": "c.aivbra.com",
-    "verified": true
+    "usdt_only": true
    },
-   "direct": null
+   "direct": {
+    "name": "AI-MEMBER发卡网",
+    "price": 37.26,
+    "token": "ai-member.icu",
+    "verified": true
+   }
   },
   "gpt_plus_short": {
    "lowest": {
-    "name": "店铺 S626586",
-    "price": 6.8,
-    "token": "S626586"
+    "name": "Cursor 专卖",
+    "price": 1.49,
+    "token": "cursor-pro"
    },
    "direct": {
     "name": "云端小铺",
@@ -59,7 +65,7 @@
    },
    "direct": {
     "name": "AI-MEMBER发卡网",
-    "price": 1350,
+    "price": 1359.45,
     "token": "ai-member.icu",
     "verified": true
    }
@@ -69,21 +75,25 @@
     "name": "HuaBF AI软件商城",
     "price": 56,
     "token": "c.aivbra.com",
-    "verified": true
-   },
-   "direct": null
-  },
-  "gpt_pro_5x": {
-   "lowest": {
-    "name": "秋九一卡网",
-    "price": 580,
-    "token": "autnine.com",
     "usdt_only": true
    },
    "direct": {
-    "name": "HuaBF AI软件商城",
-    "price": 615,
-    "token": "c.aivbra.com",
+    "name": "AICC数卡商城",
+    "price": 78.86,
+    "token": "aicc98.com",
+    "verified": true
+   }
+  },
+  "gpt_pro_5x": {
+   "lowest": {
+    "name": "哈基米的AI小屋",
+    "price": 566.5,
+    "token": "EDNT0DJP"
+   },
+   "direct": {
+    "name": "AICC数卡商城",
+    "price": 638.8,
+    "token": "aicc98.com",
     "verified": true
    }
   },
@@ -94,74 +104,82 @@
     "token": "cursor-pro"
    },
    "direct": {
-    "name": "HuaBF AI软件商城",
-    "price": 964,
-    "token": "c.aivbra.com",
+    "name": "AICC数卡商城",
+    "price": 1038.88,
+    "token": "aicc98.com",
     "verified": true
    }
   },
   "claude_pro": {
    "lowest": {
+    "name": "天哥AI",
+    "price": 137,
+    "token": "tgai.yokpon.com"
+   },
+   "direct": {
     "name": "AI-MEMBER发卡网",
-    "price": 138,
+    "price": 138.97,
     "token": "ai-member.icu",
     "verified": true
-   },
-   "direct": null
+   }
   },
   "claude_5x": {
    "lowest": {
-    "name": "速速上车ai源头专卖",
-    "price": 734.4,
-    "token": "S393579"
+    "name": "stayAI",
+    "price": 741.6,
+    "token": "QHN4YVQP"
    },
    "direct": {
-    "name": "ai猪猪侠",
-    "price": 830,
-    "token": "aizzx.me",
+    "name": "云端小铺",
+    "price": 899,
+    "token": "ycloudshop.com",
     "verified": true
    }
   },
   "claude_20x": {
    "lowest": {
-    "name": "速速上车ai源头专卖",
-    "price": 1468.85,
-    "token": "S393579"
+    "name": "NianHuaStore",
+    "price": 1116.5,
+    "token": "store.chong.autos"
    },
    "direct": {
-    "name": "ai猪猪侠",
-    "price": 1640,
-    "token": "aizzx.me",
+    "name": "闪购狐",
+    "price": 1899,
+    "token": "goufox.com",
     "verified": true
    }
   },
   "gemini_pro": {
    "lowest": {
-    "name": "码愿AI",
-    "price": 80.79,
-    "token": "6YHGJOPN"
+    "name": "店铺 S878919",
+    "price": 88.92,
+    "token": "S878919"
    },
    "direct": {
-    "name": "AICC数卡商城",
-    "price": 138.8,
-    "token": "aicc98.com",
+    "name": "AI-MEMBER发卡网",
+    "price": 130.91,
+    "token": "ai-member.icu",
     "verified": true
    }
   },
   "gemini_ultra": {
    "lowest": {
-    "name": "ai猪猪侠",
-    "price": 93.5,
-    "token": "aizzx.me",
-    "verified": true
+    "name": "小北AI",
+    "price": 528,
+    "token": "S764490"
    },
-   "direct": null
+   "direct": {
+    "name": "AICC数卡商城",
+    "price": 668,
+    "token": "aicc98.com",
+    "verified": true
+   }
   },
   "gemini_pro_short": {
    "lowest": {
-    "name": "可乐Gemini专营",
-    "price": 13.39,
-    "token": "T6R369O3"
+    "name": "陆柒科技",
+    "price": 29.87,
+    "token": "M18V0XVF"
    },
    "direct": {
     "name": "闪购狐",
@@ -180,9 +198,9 @@
   },
   "grok_super": {
    "lowest": {
-    "name": "Ai小伙计",
-    "price": 118.45,
-    "token": "153180461"
+    "name": "一梦AI货源",
+    "price": 56.54,
+    "token": "S104052"
    },
    "direct": {
     "name": "闪购狐",
@@ -193,13 +211,14 @@
   },
   "grok_plus": {
    "lowest": {
-    "name": "GG_Bong",
-    "price": 48.67,
-    "token": "GG_Bong"
+    "name": "解郁杂货店",
+    "price": 49,
+    "token": "shop.xujunjiong.cc",
+    "usdt_only": true
    },
    "direct": {
     "name": "AI-MEMBER发卡网",
-    "price": 65,
+    "price": 65.46,
     "token": "ai-member.icu",
     "verified": true
    }
@@ -253,14 +272,14 @@
   },
   "codex_credit": {
    "lowest": {
-    "name": "大个儿",
-    "price": 68.8,
-    "token": "S677698"
+    "name": "FranklyBuilds的AI小店",
+    "price": 9.86,
+    "token": "7LFUCYI0"
    },
    "direct": {
-    "name": "HuaBF AI软件商城",
-    "price": 69,
-    "token": "c.aivbra.com",
+    "name": "AICC数卡商城",
+    "price": 72.8,
+    "token": "aicc98.com",
     "verified": true
    }
   },

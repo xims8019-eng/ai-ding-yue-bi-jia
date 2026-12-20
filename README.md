@@ -145,14 +145,17 @@ bun scripts/parse-llms.mjs /tmp/llms.txt
 
 ## 当前快照
 
-`data/prices.json` 是 2026-12-18 18:33 从水獭抓的行情：
-222 家店、19,410 件在售，23 档。核对过的几个价：Gemini Pro ¥80.79、
-Gemini Pro 3个月 ¥32.88（Aishuka商城，库存 8，单买显式 3 个月最低、
-保首登；另有 50 个起批发 ¥13.39 非单买价不计）、
-Plus 月付直充 ¥97.85、Plus 成品号 ¥50、Claude Pro ¥138、
-Gemini Ultra ¥93.5、Grok Heavy ¥753.34、Cursor Pro ¥35.69、
-Cursor Ultra ¥947.6、Plus 年卡 ¥1230、Plus 半价直充 ¥56、
-Pro 200 ¥840.98、Codex 额度 ¥68.8、接码号 ¥0.98。
+`data/prices.json` 是 2026-12-20 18:33 从水獭抓的行情：
+236 家店、19,335 件在售，23 档。核对过的几个价：Gemini Pro ¥88.92、
+Gemini Pro 3个月 ¥32.88（Aishuka商城，库存 3，单买显式 3 个月最低、
+真机订阅成品号、保首登、不包反重力；上一轮 ¥42.23 码愿AI仍在售）、
+Plus 月付直充 ¥97.85、Plus 成品号 ¥50（解郁杂货店）、Claude Pro ¥137、
+Gemini Ultra ¥528、Grok Heavy ¥753.34、短效 Plus ¥1.49（Cursor 专卖，
+由 ¥4.07 跌）、Pro 100 ¥566.5（¥549.99 瑕蝶AI已无货）、
+Cursor Pro ¥35.69、Cursor Ultra ¥947.6、Plus 年卡 ¥1230、
+Plus 半价直充 ¥56、Pro 200 ¥840.98、Codex 额度 ¥9.86、接码号 ¥0.98。
+本轮 MCP 新标 c.aivbra.com / aizzx.me 多档 usdt_only，直达店按非 USDT
+规则取白名单下一条（Go / 半价最低 HuaBF 主按钮退回水獭）。
 
 ## 自动更新停滞复盘（2026-12-18 修）
 
