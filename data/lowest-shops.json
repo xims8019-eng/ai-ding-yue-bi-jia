@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-21 07:32 CST",
- "note": "2026-12-21 07:32快照（MCP generated_at 2026-12-20 23:32 UTC），23档MCP第一条in_stock价与llms逐档一致；llms.txt本轮核心行缺cursor_pro，按MCP补一行同格式（最低¥35.69 AI OPC、店内最高¥210、9家，与上一版一致）。gemini_pro_3month从gemini_pro_short商品页标题显式含3个月的有货listings过滤（排除3-12个月¥32.88 AICC、2-3个月、不足三个月）：单买最低¥35 X AI(heimao-ai,库存10,独享成品号、不可用反重力)，上一轮¥32.88 Aishuka已不在合格清单；商品页可见显式3个月listings 14条、可见最高¥53.56（高价段未完全展开，条数/最高为确认口径），未见50个起批发价。claude_pro最低变为AI-MEMBER ¥138.97、gemini_pro_short最低变为AICC ¥32.88，均为已验证独立域名非USDT，主按钮直达该店、direct清空。codex_credit最低涨至¥69 HuaBF c.aivbra.com usdt_only，主按钮走水獭、direct AICC ¥72.8；Go/半价最低HuaBF usdt_only主按钮走水獭。theyulin.com未出现,绝不直链;Plus成品号与Grok Plus最低均为解郁杂货店shop.xujunjiong.cc,按USDT-only主按钮走水獭;Plus年卡最低王哈哈shop.whh985.com usdt_only主按钮走水獭。Pro100最低¥549.99瑕蝶AI回货;Grok Super最低涨至¥71.38 GG_Bong;Grok Heavy最低涨至¥817.31鹰鹰小铺。",
+ "generated_at": "2026-12-21 12:32 CST",
+ "note": "2026-12-21 12:32快照（MCP generated_at 2026-12-21 04:32 UTC），23档MCP第一条in_stock价与llms逐档一致；llms.txt本轮核心行缺cursor_pro，按MCP补一行同格式（最低¥35.69 AI OPC、店内最高¥210、in_stock 6家）。gemini_pro_3month从gemini_pro_short商品页标题显式含3个月的有货listings过滤（排除3-12个月、2-3个月、不足三个月）：单买最低¥32 7237846(S358946,库存29,成品号、不质保订阅、不可用反重力、质保2H内首登)，可见合格17条、可见最高¥59.8，未见50个起批发价。Gemini Ultra最低降至¥85.16码愿AI(库存2)；短效Gemini最低变为¥32 7237846、直达闪购狐¥78、主按钮回水獭；Claude Pro最低仍AI-MEMBER ¥138.97已验证独立域名非USDT，主按钮直达、direct清空。Go/半价/Codex最低HuaBF usdt_only主按钮走水獭；Plus年卡最低沐风小铺mfhubs.com usdt_only主按钮走水獭；Grok Plus最低解郁杂货店shop.xujunjiong.cc按USDT-only主按钮走水獭。theyulin.com未出现,绝不直链。直达店取白名单第一条非usdt_only in_stock。",
  "shops": {
   "gpt_plus_topup": {
    "lowest": {
@@ -17,10 +17,9 @@
   },
   "gpt_plus_month": {
    "lowest": {
-    "name": "解郁杂货店",
+    "name": "店铺 S728287",
     "price": 50,
-    "token": "shop.xujunjiong.cc",
-    "usdt_only": true
+    "token": "S728287"
    },
    "direct": {
     "name": "闪购狐",
@@ -58,9 +57,9 @@
   },
   "gpt_plus_year": {
    "lowest": {
-    "name": "王哈哈",
-    "price": 1230,
-    "token": "shop.whh985.com",
+    "name": "沐风小铺",
+    "price": 1280,
+    "token": "mfhubs.com",
     "usdt_only": true
    },
    "direct": {
@@ -86,9 +85,9 @@
   },
   "gpt_pro_5x": {
    "lowest": {
-    "name": "瑕蝶AI",
-    "price": 549.99,
-    "token": "S366480"
+    "name": "哈基米的AI小屋",
+    "price": 566.5,
+    "token": "EDNT0DJP"
    },
    "direct": {
     "name": "AICC数卡商城",
@@ -148,7 +147,7 @@
   "gemini_pro": {
    "lowest": {
     "name": "店铺 S878919",
-    "price": 88.92,
+    "price": 98.69,
     "token": "S878919"
    },
    "direct": {
@@ -160,9 +159,9 @@
   },
   "gemini_ultra": {
    "lowest": {
-    "name": "小北AI",
-    "price": 528,
-    "token": "S764490"
+    "name": "码愿AI",
+    "price": 85.16,
+    "token": "6YHGJOPN"
    },
    "direct": {
     "name": "AICC数卡商城",
@@ -173,18 +172,22 @@
   },
   "gemini_pro_short": {
    "lowest": {
-    "name": "AICC数卡商城",
-    "price": 32.88,
-    "token": "aicc98.com",
-    "verified": true
+    "name": "7237846",
+    "price": 32,
+    "token": "S358946"
    },
-   "direct": null
+   "direct": {
+    "name": "闪购狐",
+    "price": 78,
+    "token": "goufox.com",
+    "verified": true
+   }
   },
   "gemini_pro_3month": {
    "lowest": {
-    "name": "X AI",
-    "price": 35,
-    "token": "heimao-ai"
+    "name": "7237846",
+    "price": 32,
+    "token": "S358946"
    },
    "direct": null
   },
@@ -230,9 +233,9 @@
   },
   "grok_heavy": {
    "lowest": {
-    "name": "鹰鹰小铺",
-    "price": 817.31,
-    "token": "GUEOI7Z9"
+    "name": "码愿AI",
+    "price": 753.34,
+    "token": "6YHGJOPN"
    },
    "direct": {
     "name": "云端小铺",
@@ -278,9 +281,9 @@
   },
   "gpt_otp": {
    "lowest": {
-    "name": "OpcAi_Family",
-    "price": 0.98,
-    "token": "TVHUVT0A"
+    "name": "AIShop",
+    "price": 0.96,
+    "token": "aishop888"
    },
    "direct": {
     "name": "AICC数卡商城",
