@@ -145,22 +145,24 @@ bun scripts/parse-llms.mjs /tmp/llms.txt
 
 ## 当前快照
 
-`data/prices.json` 是 2026-12-21 18:33 从水獭抓的行情：
-243 家店、20,145 件在售，23 档。核对过的几个价：Gemini Pro ¥102.8（AI咕咕嘎嘎）、
-Gemini Pro 3个月 ¥40.99（无手续费波吉小店，库存 9，单买显式 3 个月最低、
+`data/prices.json` 是 2026-12-22 07:32 从水獭抓的行情：
+241 家店、20,049 件在售，23 档。核对过的几个价：Gemini Pro ¥88.92（店铺 S878919，
+直达跳过 USDT-only 的 ai猪猪侠 ¥128.7，取 AI-MEMBER ¥130.91）、
+Gemini Pro 3个月 ¥40.99（无手续费波吉小店，库存 10，单买显式 3 个月最低、
 随机地区成品号、协议开通、不质保订阅、不支持反重力）、
-Gemini Ultra ¥523.25（土豆AI小铺，库存 2，较上一轮 ¥85.16 回升）、
+Gemini Ultra ¥140（X AI，库存 21，较上一轮 ¥523.25 回落）、
+Claude 20X ¥1493.5（NexToken，较上一轮 ¥1116.5 上升）、
 Plus 月付直充 ¥105（HuaBF，usdt_only，主按钮走水獭，直达 AI-MEMBER ¥112.78）、
 Plus 成品号 ¥50（解郁杂货店，主按钮走水獭）、
 Claude Pro ¥138.97（AI-MEMBER，主按钮直达该店）、
-Grok Heavy ¥753.34（码愿AI）、Grok Super ¥124.63（AI大白杂货铺）、
+Grok Heavy ¥753.34（码愿AI）、Grok Super ¥118.45（Ai小伙计）、
 短效 Plus ¥8.22（一梦AI货源）、Pro 100 ¥566.5（哈基米的AI小屋）、
 Cursor Pro ¥35.69（llms.txt 本轮核心行缺这一档，按 MCP 补一行同格式：
 店内最高 ¥210、in_stock 6 家）、Cursor Ultra ¥947.6、
 Plus 年卡 ¥1230（王哈哈，usdt_only，主按钮走水獭）、
 Plus 半价直充 ¥56、Pro 200 ¥840.98、
 Codex 额度 ¥69（HuaBF，usdt_only，主按钮走水獭）、接码号 ¥0.98。
-短效 Gemini Pro 最低变为店铺 IZXNXB0I ¥31.93，主按钮回水獭、直达闪购狐 ¥78。
+短效 Gemini Pro 最低变为 7237846 ¥35，主按钮回水獭、直达闪购狐 ¥78。
 
 ## 自动更新停滞复盘（2026-12-18 修）
 
