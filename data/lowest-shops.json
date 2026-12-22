@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-22 07:32 CST",
- "note": "2026-12-22 07:32快照（MCP generated_at 2026-12-21 23:32 UTC），23档MCP第一条in_stock价与llms逐档一致；llms.txt本轮核心行缺cursor_pro，按MCP补一行同格式（最低¥35.69 AI OPC、店内最高¥210、in_stock 6家）。gemini_pro_3month从gemini_pro_short商品页标题显式含3个月的有货listings过滤（排除不足三个月等）：单买最低¥40.99 无手续费波吉小店(TH52WUW7,库存10,随机地区成品号、协议开通、不质保订阅、不支持反重力)，可见合格15条、可见最高¥59.8，未见批发价。Gemini Ultra最低回落至¥140 X AI(库存21)；Claude 20X最低升至¥1493.5 NexToken；Gemini Pro最低¥88.92店铺 S878919，直达跳过usdt_only的ai猪猪侠¥128.7取AI-MEMBER ¥130.91；Plus直充最低¥105 HuaBF usdt_only主按钮走水獭、直达AI-MEMBER ¥112.78；Plus成品号/Grok Plus最低解郁杂货店shop.xujunjiong.cc按USDT-only主按钮走水獭；Plus年卡最低王哈哈shop.whh985.com ¥1230 usdt_only主按钮走水獭（直达跳过usdt_only的ai猪猪侠¥1350）；Go/半价/Codex最低HuaBF usdt_only主按钮走水獭；Claude Pro最低仍AI-MEMBER ¥138.97已验证独立域名非usdt_only，主按钮直达、direct清空。theyulin.com未出现,绝不直链。直达店取白名单第一条非usdt_only in_stock。",
+ "generated_at": "2026-12-22 12:33 CST",
+ "note": "2026-12-22 12:33快照（MCP generated_at 2026-12-22 04:33 UTC），23档MCP第一条in_stock价与llms逐档一致；llms.txt本轮核心行缺cursor_pro，按MCP补一行同格式（最低¥35.69 AI OPC、店内最高¥210、in_stock 6家）。gemini_pro_3month从gemini_pro_short商品页标题显式含3个月的有货listings过滤（排除不足三个月等）：单买最低¥40.99 无手续费波吉小店(TH52WUW7,库存28,随机地区成品号、协议开通、不质保订阅、不支持反重力)，商品页文本只提取到前20条报价、其中可见合格7条、可见最高¥47.14，未见批发价。Gemini Ultra最低回升至¥528 7237846(库存1)；短效Gemini Pro最低¥33 小北AI；短效Plus最低¥8.24 stayAI；Gemini Pro最低¥88.92 AI咕咕嘎嘎，直达跳过usdt_only的ai猪猪侠¥128.7取AI-MEMBER ¥130.91；Plus直充最低¥105 HuaBF usdt_only主按钮走水獭、直达AI-MEMBER ¥112.78；Plus成品号/Grok Plus最低解郁杂货店shop.xujunjiong.cc按USDT-only主按钮走水獭；Plus年卡最低王哈哈shop.whh985.com ¥1230 usdt_only主按钮走水獭；Go/半价/Codex最低HuaBF usdt_only主按钮走水獭；Claude Pro最低仍AI-MEMBER ¥138.97已验证独立域名非usdt_only，主按钮直达、direct清空。theyulin.com未出现,绝不直链。直达店取白名单第一条非usdt_only in_stock。",
  "shops": {
   "gpt_plus_topup": {
    "lowest": {
@@ -46,9 +46,9 @@
   },
   "gpt_plus_short": {
    "lowest": {
-    "name": "一梦AI货源",
-    "price": 8.22,
-    "token": "S104052"
+    "name": "stayAI",
+    "price": 8.24,
+    "token": "QHN4YVQP"
    },
    "direct": {
     "name": "云端小铺",
@@ -100,7 +100,7 @@
   },
   "gpt_pro_20x": {
    "lowest": {
-    "name": "Cursor 专卖",
+    "name": "Cursor专卖",
     "price": 840.98,
     "token": "cursor-pro"
    },
@@ -148,9 +148,9 @@
   },
   "gemini_pro": {
    "lowest": {
-    "name": "店铺 S878919",
+    "name": "AI咕咕嘎嘎",
     "price": 88.92,
-    "token": "S878919"
+    "token": "S166169"
    },
    "direct": {
     "name": "AI-MEMBER发卡网",
@@ -161,9 +161,9 @@
   },
   "gemini_ultra": {
    "lowest": {
-    "name": "X AI",
-    "price": 140,
-    "token": "heimao-ai"
+    "name": "7237846",
+    "price": 528,
+    "token": "S358946"
    },
    "direct": {
     "name": "AICC数卡商城",
@@ -174,9 +174,9 @@
   },
   "gemini_pro_short": {
    "lowest": {
-    "name": "7237846",
-    "price": 35,
-    "token": "S358946"
+    "name": "小北AI",
+    "price": 33,
+    "token": "S764490"
    },
    "direct": {
     "name": "闪购狐",
