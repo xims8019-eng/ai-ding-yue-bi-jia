@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-23 07:33 CST",
- "note": "2026-12-23 07:33快照（MCP generated_at 2026-12-22 23:33 UTC），23档MCP第一条in_stock价与llms逐档一致；llms.txt本轮核心行缺cursor_pro，按MCP补一行同格式（最低¥35.69 AI OPC、店内最高¥210、in_stock 6家）。gemini_pro_3month从gemini_pro_short商品页标题显式含3个月的有货listings过滤（排除不足三个月等）：单买最低¥40.99 无手续费波吉小店(TH52WUW7,库存19,随机地区成品号、协议开通、不质保订阅、不支持反重力)，商品页文本只提取到前20条报价、其中可见合格4条、可见最高¥47.14，未见批发价。短效Plus最低¥9.46 优质AI科技；短效Gemini Pro最低¥35 店铺7237846(S358946)；Grok 15x最低¥413.79 汤姆AI源头专卖、直达改AICC ¥728.8；Grok Plus直达改AICC ¥58.88；Grok Heavy直达改AICC ¥1368；Codex最低¥68.77 大个儿；接码号最低¥0.15 汤姆AI源头专卖、直达云端小铺¥16；Gemini Ultra ¥125 X AI；Pro 200 ¥960 HuaBF usdt_only主按钮走水獭；Plus年卡¥1280 沐风小铺usdt_only；Plus直充/半价HuaBF usdt_only；Plus成品号/Grok Plus解郁杂货店shop.xujunjiong.cc按USDT-only主按钮走水獭；Claude Pro最低AI-MEMBER ¥138.97已验证独立域名非usdt_only，主按钮直达、direct清空。theyulin.com未出现,绝不直链。直达店取白名单第一条非usdt_only in_stock。",
+ "generated_at": "2026-12-23 12:33 CST",
+ "note": "2026-12-23 12:33快照（MCP generated_at 2026-12-23 04:33 UTC），23档MCP第一条in_stock价与llms逐档一致；llms.txt本轮核心行缺cursor_pro，按MCP补一行同格式（最低¥35.69 AI OPC、店内最高¥210、in_stock 6家）。gemini_pro_3month从gemini_pro_short商品页标题显式含3个月的有货listings过滤（排除不足三个月等）：单买最低¥14.7 可乐Gemini专营(T6R369O3,库存18,3个月代订阅代充值1次、含订阅绑卡全套流程、质保标题未注明)，商品页文本只提取到前20条报价、其中可见合格4条（14.7/21.63/40.99/44.29）、可见最高¥44.29，未见批发价。短效Plus最低¥8.91 汤姆AI源头专卖；短效Gemini Pro最低¥14.7 可乐Gemini专营；Claude 5X最低¥754.56 速速上车ai源头专卖；Plus成品号最低¥50 速速上车ai源头专卖（解郁杂货店同价第二）；Codex最低¥68.88 店铺S556321；接码号最低¥0.31 汤姆AI源头专卖、直达云端小铺¥16；Gemini Ultra ¥125 X AI；Pro 200 ¥960 HuaBF usdt_only主按钮走水獭；Plus年卡¥1280 沐风小铺usdt_only；Plus直充/半价HuaBF usdt_only；Grok Plus解郁杂货店shop.xujunjiong.cc按USDT-only主按钮走水獭；Claude Pro最低AI-MEMBER ¥138.97已验证独立域名非usdt_only，主按钮直达、direct清空。theyulin.com未出现,绝不直链。直达店取白名单第一条非usdt_only in_stock。",
  "shops": {
   "gpt_plus_topup": {
    "lowest": {
@@ -18,10 +18,9 @@
   },
   "gpt_plus_month": {
    "lowest": {
-    "name": "解郁杂货店",
+    "name": "速速上车ai源头专卖",
     "price": 50,
-    "token": "shop.xujunjiong.cc",
-    "usdt_only": true
+    "token": "S393579"
    },
    "direct": {
     "name": "闪购狐",
@@ -45,9 +44,9 @@
   },
   "gpt_plus_short": {
    "lowest": {
-    "name": "优质AI科技",
-    "price": 9.46,
-    "token": "youzhi"
+    "name": "汤姆AI源头专卖",
+    "price": 8.91,
+    "token": "tangmuai"
    },
    "direct": {
     "name": "云端小铺",
@@ -122,9 +121,9 @@
   },
   "claude_5x": {
    "lowest": {
-    "name": "壹号铺",
-    "price": 760.72,
-    "token": "S962873"
+    "name": "速速上车ai源头专卖",
+    "price": 754.56,
+    "token": "S393579"
    },
    "direct": {
     "name": "云端小铺",
@@ -174,9 +173,9 @@
   },
   "gemini_pro_short": {
    "lowest": {
-    "name": "7237846",
-    "price": 35,
-    "token": "S358946"
+    "name": "可乐Gemini专营",
+    "price": 14.7,
+    "token": "T6R369O3"
    },
    "direct": {
     "name": "闪购狐",
@@ -187,9 +186,9 @@
   },
   "gemini_pro_3month": {
    "lowest": {
-    "name": "无手续费波吉小店",
-    "price": 40.99,
-    "token": "TH52WUW7"
+    "name": "可乐Gemini专营",
+    "price": 14.7,
+    "token": "T6R369O3"
    },
    "direct": null
   },
@@ -269,9 +268,9 @@
   },
   "codex_credit": {
    "lowest": {
-    "name": "大个儿",
-    "price": 68.77,
-    "token": "S677698"
+    "name": "店铺 S556321",
+    "price": 68.88,
+    "token": "S556321"
    },
    "direct": {
     "name": "AICC数卡商城",
@@ -283,7 +282,7 @@
   "gpt_otp": {
    "lowest": {
     "name": "汤姆AI源头专卖",
-    "price": 0.15,
+    "price": 0.31,
     "token": "tangmuai"
    },
    "direct": {
