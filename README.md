@@ -145,27 +145,29 @@ bun scripts/parse-llms.mjs /tmp/llms.txt
 
 ## 当前快照
 
-`data/prices.json` 是 2026-12-24 12:34 从水獭抓的行情：
-254 家店、26,737 件在售，23 档。核对过的几个价：Gemini Ultra ¥480.39
-（码愿AI，库存 1，直达 AICC ¥668）、Pro 200 ¥960（HuaBF，usdt_only，
-主按钮走水獭）、Claude 5X ¥754.56（速速上车ai源头专卖）、Claude 20X ¥1498.65
-（哈基米的AI小屋）、短效 Plus ¥4.8（比爆铺AI，直达 ai猪猪侠 ¥49.5）、Plus 年卡 ¥1280
-（沐风小铺，usdt_only，主按钮走水獭，直达 ai猪猪侠 ¥1350）、Go ¥27（AI 代充商城，未验证不直链）、
-Codex 额度 ¥42.9（比爆铺AI，直达 AICC ¥72.8）、短效 Gemini Pro ¥37.4（小北AI）、
-Gemini Pro ¥88.92（AI咕咕嘎嘎，直达 ai猪猪侠 ¥128.7）、
-Gemini Pro 3个月 ¥40.99（无手续费波吉小店，
-库存 22，单买显式 3 个月最低、3个月随机地区成品号、协议开通、
-不质保订阅、不支持反重力；商品页文本只提取到前 20 条报价，可见合格 7 条、
-可见最高 ¥48.72；¥49.44「小米渠道 Gemini pro三个月会员成品号」标题为汉字
-「三个月」非显式「3个月」，按严格口径未计入）、
-Plus 月付直充 ¥90（比爆铺AI，直达 AI-MEMBER ¥112.78）、
-Plus 成品号 ¥42.15（阿尔法智选，直达 ai猪猪侠 ¥55）、Claude Pro ¥138.97
+`data/prices.json` 是 2026-12-25 07:35 从水獭抓的行情：
+252 家店、26,232 件在售，23 档。核对过的几个价：Gemini Ultra ¥54.38
+（chiyu，库存 4，直达 AICC ¥668）、Pro 200 ¥960（HuaBF，usdt_only，
+主按钮走水獭）、Pro 100 ¥580（秋九一卡网，usdt_only，主按钮走水獭，
+直达 AICC ¥638.8）、Claude 5X ¥754.56（速速上车ai源头专卖，直达云端小铺 ¥899；
+ai猪猪侠 ¥830 本轮 usdt_only 已跳过）、Claude 20X ¥1498.65
+（哈基米的AI小屋，直达闪购狐 ¥1899；ai猪猪侠 ¥1640 本轮 usdt_only 已跳过）、
+短效 Plus ¥4.94（比爆铺AI，直达云端小铺 ¥58）、Plus 年卡 ¥1280
+（沐风小铺，usdt_only，主按钮走水獭，直达 ai猪猪侠 ¥1350）、Go ¥27（AI 代充商城，直达 AI-MEMBER ¥37.26）、
+Codex 额度 ¥28.31（幻境MirageAI，直达 AICC ¥72.8）、短效 Gemini Pro ¥32.96（招代理低价gemini、plus，直达闪购狐 ¥78）、
+Gemini Pro ¥63.8（小北AI，直达 ai猪猪侠 ¥128.7）、
+Gemini Pro 3个月 ¥52.92（土豆AI批发，
+库存 26，单买显式 3 个月最低、真机订阅稳定成品号、质保未注明；
+商品页文本只提取到前 20 条报价，可见合格 2 条、
+可见最高 ¥78；含 3-6 个月区间的 ¥81.89 与汉字「三个月」¥148.81 未计入）、
+Plus 月付直充 ¥92.7（比爆铺AI，直达 AI-MEMBER ¥112.78）、
+Plus 成品号 ¥48.8（轨迹小铺，直达 ai猪猪侠 ¥68.2）、Claude Pro ¥138.97
 （AI-MEMBER发卡网，已验证独立域名，主按钮直达该店）、Grok Heavy ¥753.34（码愿AI，直达 ai猪猪侠 ¥1360）、
-Grok Super ¥113.3（与世隔绝的AI小店）、Grok Plus ¥25（ruilao的ai小店，直达 AICC ¥58.88）、
+Grok Super ¥113.3（与世隔绝的AI小店，直达闪购狐 ¥168）、Grok Plus ¥25（ruilao的ai小店，直达 AICC ¥58.88）、
 Grok 15x ¥413.79（汤姆AI源头专卖，直达 ai猪猪侠 ¥712）、
-Pro 100 ¥566.5（哈基米的AI小屋）、
 Cursor Pro ¥35.69（llms.txt 本轮核心行仍缺这一档，按 MCP 补一行同格式：
-店内最高 ¥210、in_stock 7 家）、Cursor Ultra ¥665.5（比爆铺AI）、Plus 半价直充 ¥56、
+店内最高 ¥210、in_stock 6 家，直达月饼店铺 ¥210）、Cursor Ultra ¥947.6（哈基米的AI小屋）、Plus 半价直充 ¥56
+（HuaBF，usdt_only，主按钮走水獭，直达 AICC ¥78.86）、
 接码号 ¥0.31（汤姆AI源头专卖，直达 AICC ¥3.98）。
 
 ## 自动更新停滞复盘（2026-12-18 修）
