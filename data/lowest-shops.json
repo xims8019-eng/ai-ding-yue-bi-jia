@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-27 12:34 CST",
- "note": "2026-12-27 12:34快照（257家/31411件）。水獭MCP JSON本轮仍与llms不对齐（gpt_plus_short MCP21.32 vs llms22.66、gpt_pro_5x 551 vs 580），故最低价店用各SKU商品页最低到手价+报价第1名核对（浏览器13:03-13:12，22档价与llms一致；半价/Pro100站内曾短暂切另一套快照，复访与llms一致），直达店用7家白名单店铺页核对。变化：短效Plus最低鹰鹰小铺¥22.66（原领跑¥4.94，直达云端¥58）；Pro100最低秋九一卡网¥580 usdt_only主按钮走水獭（直达AICC¥638.8）；接码最低AI全球购¥0.81；Gemini Pro 3个月单买最低¥50.88土豆AI小铺（真机订阅稳定成品号、库存26、标题未标质保；合格4条、最高¥78闪购狐协议不质保，之前3个月/3-6个月排除，全列表无更低合格）；直达价更新：AI-MEMBER Plus直充¥112/Go¥37/年卡¥1350，Gemini Pro直达ai猪猪侠改代开通¥104.5（成品号¥95规格未明未采用），Codex直达AICC改¥72.8（250点档，300万档已无）；Grok Super直达清空：闪购狐¥168现为Grok Premium半价、Super单独商品无（三合一¥862非同规格）；Cursor Pro直达保留月饼质保档¥210（另不质保¥150）；Claude 5X/20X ai猪猪侠¥830/¥1640仅USDT跳过；HuaBF半价/Pro200水獭标仅USDT、店铺页付款说法不一，保守按usdt_only主按钮走水獭；短效Gemini最低ai猪猪侠¥26水獭有listing、店铺分类页未找到该商品，主按钮仍直达该店首页；Grok Heavy直达ai猪猪侠¥1360页注grok系列暂时先别下单。theyulin.com未出现绝不直链。",
+ "generated_at": "2026-12-27 18:23 CST",
+ "note": "2026-12-27 18:23快照（257家/31529件）。核心22档价与12:34相比仅Pro 100 ¥580→¥566.5（哈基米的AI小屋，商品页核对、RMB非USDT，主按钮走水獭，直达AICC ¥638.8沿用今日13:02轮白名单核对）；其余21档价未变，最低/直达店沿用13:02轮商品页+白名单店铺页核对结果（MCP JSON仍只回3条shop_floors且价与llms不对齐，如gemini_pro_short MCP¥25.18 vs llms¥26）。Gemini Pro 3个月：短效页全列表117条报价行展开核对，标题显式3个月且有货合格仅1条——闪购狐¥78随机地区成品号、协议开通不质保订阅（上一版¥50.88土豆AI小铺真机订阅已不在合格列表）；之前3个月过期号¥29.87、不足三个月¥46.35起、3-6个月¥81.89起均排除，无批发合格项。闪购狐为已验证独立域名goufox.com，主按钮直达该店、direct清空。theyulin.com未出现绝不直链；usdt_only最低店（解郁杂货店/小新/沐风/HuaBF/秋九一）主按钮走水獭不变。",
  "shops": {
   "gpt_plus_topup": {
    "lowest": {
@@ -86,10 +86,9 @@
   },
   "gpt_pro_5x": {
    "lowest": {
-    "name": "秋九一卡网",
-    "price": 580,
-    "token": "autnine.com",
-    "usdt_only": true
+    "name": "哈基米的AI小屋",
+    "price": 566.5,
+    "token": "EDNT0DJP"
    },
    "direct": {
     "name": "AICC数卡商城",
@@ -184,9 +183,10 @@
   },
   "gemini_pro_3month": {
    "lowest": {
-    "name": "土豆AI小铺",
-    "price": 50.88,
-    "token": "土豆AI小铺"
+    "name": "闪购狐",
+    "price": 78,
+    "token": "goufox.com",
+    "verified": true
    },
    "direct": null
   },
