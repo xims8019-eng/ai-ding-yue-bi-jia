@@ -145,31 +145,35 @@ bun scripts/parse-llms.mjs /tmp/llms.txt
 
 ## 当前快照
 
-`data/prices.json` 是 2026-12-25 12:34 从水獭抓的行情：
-253 家店、26,476 件在售，23 档。核对过的几个价：Gemini Ultra ¥518.11
-（土豆AI批发，库存 1，低价档售罄后跳涨，直达 AICC ¥668）、Pro 200 ¥960（HuaBF，usdt_only，
-主按钮走水獭）、Pro 100 ¥580（秋九一卡网，usdt_only，主按钮走水獭，
-直达 AICC ¥638.8）、Claude 5X ¥754.56（速速上车ai源头专卖，直达云端小铺 ¥899；
+`data/prices.json` 是 2026-12-27 07:34 从水獭抓的行情：
+257 家店、31,151 件在售，23 档。核对过的几个价：Gemini Ultra ¥368.74
+（加菲猫的千层饼，上一版 ¥514，直达 AICC ¥668）、Pro 200 ¥960（HuaBF，usdt_only，
+主按钮走水獭）、Pro 100 ¥569.99（瑕蝶AI，直达 AICC ¥638.8）、Claude 5X ¥754.56（速速上车ai源头专卖，直达云端小铺 ¥899；
 ai猪猪侠 ¥830 本轮 usdt_only 已跳过）、Claude 20X ¥1498.65
 （哈基米的AI小屋，直达闪购狐 ¥1899；ai猪猪侠 ¥1640 本轮 usdt_only 已跳过）、
-短效 Plus ¥4.94（比爆铺AI，直达云端小铺 ¥58）、Plus 年卡 ¥1280
-（沐风小铺，usdt_only，主按钮走水獭，直达 AI-MEMBER ¥1359.45，ai猪猪侠 ¥1350 本轮无货）、Go ¥27（AI 代充商城，直达 AI-MEMBER ¥37.26）、
-Codex 额度 ¥28.31（幻境MirageAI，直达 ai猪猪侠 ¥82.5）、短效 Gemini Pro ¥26（ai猪猪侠，
+短效 Plus ¥4.94（领跑AI工作室，直达云端小铺 ¥58）、Plus 年卡 ¥1280
+（沐风小铺，usdt_only，主按钮走水獭，直达 AI-MEMBER ¥1359.45）、Go ¥26（小新，usdt_only，
+主按钮走水獭，直达 AI-MEMBER ¥37.26）、
+Codex 额度 ¥28.31（幻境MirageAI，直达 AICC ¥69.8（300万额度档，原 ¥72.8 档已无）；HuaBF ¥69 usdt_only 已跳过）、短效 Gemini Pro ¥26（ai猪猪侠，
 已验证独立域名，主按钮直达该店）、
-Gemini Pro ¥88.41（店铺 S878919，直达 ai猪猪侠 ¥110）、
-Gemini Pro 3个月 ¥40.99（无手续费波吉小店，
-库存 1，单买显式 3 个月最低、随机地区成品号、协议开通不质保订阅、不支持反重力；
+Gemini Pro ¥87.87（GPT-Alipay，未验证域名主按钮走水獭，直达 ai猪猪侠 ¥115.5）、
+Gemini Pro 3个月 ¥32.19（7237846，
+单买显式 3 个月最低、不质保订阅不包反重力、质保2H首登、库存 23；
 商品页文本只提取到前 20 条报价，可见合格 4 条、
-可见最高 ¥78；汉字「三个月或者不足三个月」¥36.05/¥36.26/¥42.64 与 3-12 个月区间 ¥72.10/¥81.73 未计入）、
-Plus 月付直充 ¥92.7（比爆铺AI，直达 AI-MEMBER ¥112.78）、
-Plus 成品号 ¥51.5（602，直达 ai猪猪侠 ¥68.2）、Claude Pro ¥138.97
-（AI-MEMBER发卡网，已验证独立域名，主按钮直达该店）、Grok Heavy ¥753.34（码愿AI，直达 ai猪猪侠 ¥1360）、
-Grok Super ¥113.3（与世隔绝的AI小店，直达闪购狐 ¥168）、Grok Plus ¥25（ruilao的ai小店，直达 AICC ¥58.88）、
+可见最高 ¥55.41，真机订阅最低 ¥50.88；不足三个月与 1-3 个月未计入）、
+Plus 月付直充 ¥92.7（领跑AI工作室，直达 AI-MEMBER ¥112.78）、
+Plus 成品号 ¥50（解郁杂货店，按 USDT-only 主按钮走水獭，直达 ai猪猪侠 ¥60）、Claude Pro ¥138.97
+（AI-MEMBER发卡网，已验证独立域名，主按钮直达该店）、Grok Heavy ¥1270（秋九一卡网，usdt_only，
+主按钮走水獭，直达 ai猪猪侠 ¥1360）、
+Grok Super ¥52.8（猫王AI高品质源头，直达闪购狐 ¥168）、Grok Plus ¥25（ruilao的ai小店，直达 AICC ¥58.88）、
 Grok 15x ¥413.79（汤姆AI源头专卖，直达 ai猪猪侠 ¥712）、
-Cursor Pro ¥35.69（llms.txt 本轮核心行仍缺这一档，按 MCP 补一行同格式：
-店内最高 ¥210、in_stock 6 家，直达月饼店铺 ¥210）、Cursor Ultra ¥947.6（哈基米的AI小屋）、Plus 半价直充 ¥56
-（HuaBF，usdt_only，主按钮走水獭，直达 AICC ¥78.86）、
-接码号 ¥0.31（汤姆AI源头专卖，直达 AICC ¥3.98）。
+Cursor Pro ¥35.69（AI OPC，9 家在售，直达月饼店铺 ¥210；此前直达闪购狐 ¥168 实为 SuperGrok 三合一含 Cursor，非 Cursor Pro 单独商品，本轮更正）、Cursor Ultra ¥682.35（知客AI）、Plus 半价直充 ¥56
+（HuaBF，usdt_only，主按钮走水獭；直达 AICC ¥78.86 本轮有货，已恢复）、
+接码号 ¥0.81（汤姆AI源头专卖，直达 AICC ¥3.98）。
+注：本轮水獭 MCP JSON 只回 3 条 shop_floors 且价与 llms.txt 不对齐，
+最低价店改用各 SKU 商品页 Description 核对、直达店改用白名单店铺页核对。
+AICC / AI-MEMBER 店铺页大号价为 USDT 付价、RMB 付价更高
+（如 AICC Pro 100 USDT ¥638.8 / RMB ¥677.13），直达价沿用历轮店铺页标价口径。
 
 ## 自动更新停滞复盘（2026-12-18 修）
 

@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-25 12:34 CST",
- "note": "2026-12-25 12:34快照（MCP generated_at 2026-12-25 04:34 UTC），22档MCP第一条in_stock价与llms逐档一致；llms.txt本轮核心行仍缺cursor_pro，按MCP补一行同格式（最低¥35.69 AI OPC、店内最高¥210、in_stock 6家）。gemini_pro_3month从gemini_pro_short商品页前20条标题显式含「3个月/3 个月」的有货listings过滤：单买最低¥40.99 无手续费波吉小店(TH52WUW7,库存1,随机地区成品号、协议开通不质保订阅、不支持反重力)，可见合格4条（¥40.99/¥44.19/¥52.92/¥78）、可见最高¥78，未见批发价；汉字「三个月或者不足三个月」¥36.05/¥36.26/¥42.64与3-12个月区间¥72.10/¥81.73已排除。Claude Pro最低店AI-MEMBER ¥138.97与短效Gemini Pro最低店ai猪猪侠 ¥26均为已验证独立域名，主按钮直达该店、直达清空。直达店取白名单第一条非usdt_only in_stock：Claude 5X ai猪猪侠¥830、Claude 20X ai猪猪侠¥1640、Codex c.aivbra.com¥69均为usdt_only已跳过；Plus年卡ai猪猪侠¥1350本轮无货，直达改AI-MEMBER ¥1359.45；Gemini Pro直达ai猪猪侠¥110、Codex直达ai猪猪侠¥82.5。Pro 100最低秋九一卡网¥580、Plus年卡沐风、Plus半价与Pro 200的HuaBF为usdt_only，主按钮走水獭。theyulin.com未出现,绝不直链；解郁杂货店shop.xujunjiong.cc非任何档最低价店。",
+ "generated_at": "2026-12-27 07:34 CST",
+ "note": "2026-12-27 07:34快照（257家/31151件）。水獭MCP JSON本轮仍只回3条shop_floors且价与llms不对齐（gemini_ultra MCP最低383.16 vs llms 368.74、gpt_plus_short 4.65 vs 4.94），故最低价店用各SKU商品页Description核对（22档价与llms逐档一致），直达店用7家白名单店铺页核对（浏览器滚动全页，核验约07:32-07:33）。变化：Plus成品号最低解郁杂货店¥50（shop.xujunjiong.cc按USDT-only主按钮走水獭，直达ai猪猪侠¥60）；Plus直充/短效Plus最低领跑AI工作室¥92.7/¥4.94（token未核实到，用店名）；Pro100最低瑕蝶AI¥569.99（token未核实到）；Gemini Ultra最低加菲猫的千层饼¥368.74（Q443OV9C）；Gemini Pro直达ai猪猪侠128.7->115.5；Plus半价直达AICC¥78.86本轮有货恢复；Cursor Pro直达更正：闪购狐¥168实为SuperGrok三合一（含Cursor）非Cursor Pro单独商品，改月饼店铺fk.ybkjs.top¥210（Cursor月卡，库存5）；Codex直达AICC¥72.8档已无，现300万额度¥69.8。AICC/AI-MEMBER店铺页大号价为USDT付价、RMB付价更高（如AICC Pro100 USDT638.8/RMB677.13、Ultra USDT668/RMB708.08），直达价沿用历轮店铺页标价口径。Gemini Pro 3个月从gemini_pro_short商品页前20条标题显式含「3个月」的有货listings过滤：单买最低¥32.19 7237846(S358946，不质保订阅不包反重力、质保2H首登、库存23)，可见合格4条、可见最高¥55.41，真机订阅最低¥50.88土豆AI小铺；不足三个月/1-3个月已排除，未见批发价。Claude 5X/20X ai猪猪侠¥830/¥1640仅USDT跳过，直达云端¥899/闪购狐¥1899确认有货。theyulin.com未出现绝不直链。",
  "shops": {
   "gpt_plus_topup": {
    "lowest": {
-    "name": "比爆铺AI",
+    "name": "领跑AI工作室",
     "price": 92.7,
-    "token": "YEMUUYGE"
+    "token": "领跑AI工作室"
    },
    "direct": {
     "name": "AI-MEMBER发卡网",
@@ -17,22 +17,24 @@
   },
   "gpt_plus_month": {
    "lowest": {
-    "name": "602",
-    "price": 51.5,
-    "token": "602"
+    "name": "解郁杂货店",
+    "price": 50,
+    "token": "shop.xujunjiong.cc",
+    "usdt_only": true
    },
    "direct": {
     "name": "ai猪猪侠",
-    "price": 68.2,
+    "price": 60,
     "token": "aizzx.me",
     "verified": true
    }
   },
   "gpt_go": {
    "lowest": {
-    "name": "AI 代充商城",
-    "price": 27,
-    "token": "shop.zynexus.top"
+    "name": "小新",
+    "price": 26,
+    "token": "xiaoxin-98.xin",
+    "usdt_only": true
    },
    "direct": {
     "name": "AI-MEMBER发卡网",
@@ -43,9 +45,9 @@
   },
   "gpt_plus_short": {
    "lowest": {
-    "name": "比爆铺AI",
+    "name": "领跑AI工作室",
     "price": 4.94,
-    "token": "YEMUUYGE"
+    "token": "领跑AI工作室"
    },
    "direct": {
     "name": "云端小铺",
@@ -84,10 +86,9 @@
   },
   "gpt_pro_5x": {
    "lowest": {
-    "name": "秋九一卡网",
-    "price": 580,
-    "token": "autnine.com",
-    "usdt_only": true
+    "name": "瑕蝶AI",
+    "price": 569.99,
+    "token": "瑕蝶AI"
    },
    "direct": {
     "name": "AICC数卡商城",
@@ -147,22 +148,22 @@
   },
   "gemini_pro": {
    "lowest": {
-    "name": "店铺 S878919",
-    "price": 88.41,
-    "token": "S878919"
+    "name": "GPT-Alipay",
+    "price": 87.87,
+    "token": "gpt-alipay.com"
    },
    "direct": {
     "name": "ai猪猪侠",
-    "price": 110,
+    "price": 115.5,
     "token": "aizzx.me",
     "verified": true
    }
   },
   "gemini_ultra": {
    "lowest": {
-    "name": "土豆AI批发",
-    "price": 518.11,
-    "token": "S186302"
+    "name": "加菲猫的千层饼",
+    "price": 368.74,
+    "token": "Q443OV9C"
    },
    "direct": {
     "name": "AICC数卡商城",
@@ -182,17 +183,17 @@
   },
   "gemini_pro_3month": {
    "lowest": {
-    "name": "无手续费波吉小店",
-    "price": 40.99,
-    "token": "TH52WUW7"
+    "name": "7237846",
+    "price": 32.19,
+    "token": "S358946"
    },
    "direct": null
   },
   "grok_super": {
    "lowest": {
-    "name": "与世隔绝的AI小店",
-    "price": 113.3,
-    "token": "luoerl"
+    "name": "猫王AI高品质源头",
+    "price": 52.8,
+    "token": "maoai"
    },
    "direct": {
     "name": "闪购狐",
@@ -229,9 +230,10 @@
   },
   "grok_heavy": {
    "lowest": {
-    "name": "码愿AI",
-    "price": 753.34,
-    "token": "6YHGJOPN"
+    "name": "秋九一卡网",
+    "price": 1270,
+    "token": "autnine.com",
+    "usdt_only": true
    },
    "direct": {
     "name": "ai猪猪侠",
@@ -255,9 +257,9 @@
   },
   "cursor_ultra": {
    "lowest": {
-    "name": "哈基米的AI小屋",
-    "price": 947.6,
-    "token": "EDNT0DJP"
+    "name": "知客AI",
+    "price": 682.35,
+    "token": "知客AI"
    },
    "direct": null
   },
@@ -268,16 +270,16 @@
     "token": "mirage"
    },
    "direct": {
-    "name": "ai猪猪侠",
-    "price": 82.5,
-    "token": "aizzx.me",
+    "name": "AICC数卡商城",
+    "price": 69.8,
+    "token": "aicc98.com",
     "verified": true
    }
   },
   "gpt_otp": {
    "lowest": {
     "name": "汤姆AI源头专卖",
-    "price": 0.31,
+    "price": 0.81,
     "token": "tangmuai"
    },
    "direct": {
