@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-28 12:36 CST",
- "note": "2026-12-28 12:36快照（260家/33412件）。与12-28 07:35相比变动4档，商品页核对最低店：Plus成品¥54.59→¥54.58店铺602（直达ai猪猪侠¥60沿用）；短效Plus¥25.29→¥24.29可乐Gemini专营（直达云端小铺¥58沿用）；Codex额度¥28.31→¥10.28 AI创星（Codex额度畅用进阶卡6H、库存16，直达AICC¥72.8沿用250点档）；Gemini Pro 3个月¥78→¥41.2店铺IZXNXB0I（三个月成品号、高质量自动发货、不包反重力、在售；合格共4条：猫王AI高品质源头¥55.08质保1h、比爆铺AI¥58.83、闪购狐¥78协议开通不质保，直达闪购狐¥78、主按钮走水獭；1-3个月¥58.61/3-6个月混合¥81.89起/18个月/不足三个月/年卡排除，3-18个月拼接¥32.88为无货未计入，无50个起批发合格项）。其余19档价未变，最低/直达沿用07:35核对。llms.txt本轮未列cursor_pro行，按商品页合成¥35.69/最高¥210/有货7家（AI OPC、直达月饼店铺¥210不变）。theyulin.com未出现绝不直链；usdt_only最低店主按钮走水獭。MCP JSON仍只回3条shop_floors且价与llms不对齐，最低店以商品页为准。",
+ "generated_at": "2026-12-28 18:35 CST",
+ "note": "2026-12-28 18:35快照（260家/34007件）。与12-28 12:36相比变动7档，商品页核对最低店：Plus直充¥92.7→¥85.49小奶娃AI（质保25天特殊续费档，直达AI-MEMBER¥112沿用）；Plus成品¥54.58→¥54.33汤姆AI源头专卖（直达ai猪猪侠¥60沿用）；短效Plus¥24.29→¥12.34 AI创星（专解弹邮箱二验非成品号、质保6小时，直达云端小铺¥58沿用，置顶行¥58）；Super Grok¥50.6→¥118.45 Ai小伙计（半价优惠号才能买的Premium 4x，直达仍无）；Codex额度¥10.28→¥38.31大个儿（官方充值100额度、库存5，直达AICC¥72.8沿用250点档）；接码号¥0.81→¥0.82狗儿（直达AICC¥3.98沿用）；Gemini Pro 3个月¥41.2→¥48.6猫王AI高品质源头（家宽注册·质保1h、3个月成品号不包反重力、在售；合格显式3个月共21条，次低无手续费波吉小店¥51.29、码愿AI¥54.49、闪购狐¥78协议开通不质保，直达闪购狐¥78、主按钮走水獭；部分不满3个月¥48.72起/1-3个月¥58.61/年卡¥360排除，无50个起批发合格项，写「三个月」条目未计入合格数）。其余16档价未变，最低/直达沿用12:36核对。llms.txt本轮未列cursor_pro行，按商品页合成¥35.69/最高¥210/有货7家（AI OPC、直达月饼店铺¥210不变）。theyulin.com未出现绝不直链；usdt_only最低店主按钮走水獭。MCP JSON仍只回3条shop_floors且价与llms不对齐（gemini_pro_short floors¥20.66 vs llms¥22.25），最低店以商品页为准，3个月档经实时浏览器展开99条核对。",
  "shops": {
   "gpt_plus_topup": {
    "lowest": {
-    "name": "领跑AI工作室",
-    "price": 92.7,
-    "token": "领跑AI工作室"
+    "name": "小奶娃AI",
+    "price": 85.49,
+    "token": "小奶娃AI"
    },
    "direct": {
     "name": "AI-MEMBER发卡网",
@@ -17,9 +17,9 @@
   },
   "gpt_plus_month": {
    "lowest": {
-    "name": "602",
-    "price": 54.58,
-    "token": "602"
+    "name": "汤姆AI源头专卖",
+    "price": 54.33,
+    "token": "tangmuai"
    },
    "direct": {
     "name": "ai猪猪侠",
@@ -44,9 +44,9 @@
   },
   "gpt_plus_short": {
    "lowest": {
-    "name": "可乐Gemini专营",
-    "price": 24.29,
-    "token": "可乐Gemini专营"
+    "name": "AI创星",
+    "price": 12.34,
+    "token": "AI创星"
    },
    "direct": {
     "name": "云端小铺",
@@ -191,9 +191,9 @@
   },
   "gemini_pro_3month": {
    "lowest": {
-    "name": "IZXNXB0I",
-    "price": 41.2,
-    "token": "IZXNXB0I"
+    "name": "猫王AI高品质源头",
+    "price": 48.6,
+    "token": "maoai"
    },
    "direct": {
     "name": "闪购狐",
@@ -204,9 +204,9 @@
   },
   "grok_super": {
    "lowest": {
-    "name": "猫王AI高品质源头",
-    "price": 50.6,
-    "token": "maoai"
+    "name": "Ai小伙计",
+    "price": 118.45,
+    "token": "Ai小伙计"
    },
    "direct": null
   },
@@ -273,9 +273,9 @@
   },
   "codex_credit": {
    "lowest": {
-    "name": "AI创星",
-    "price": 10.28,
-    "token": "AI创星"
+    "name": "大个儿",
+    "price": 38.31,
+    "token": "大个儿"
    },
    "direct": {
     "name": "AICC数卡商城",
@@ -286,9 +286,9 @@
   },
   "gpt_otp": {
    "lowest": {
-    "name": "AI全球购",
-    "price": 0.81,
-    "token": "AI全球购"
+    "name": "狗儿",
+    "price": 0.82,
+    "token": "狗儿"
    },
    "direct": {
     "name": "AICC数卡商城",
