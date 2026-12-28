@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-28 07:35 CST",
- "note": "2026-12-28 07:35快照（259家/33134件）。与12-27 18:23相比变动7档，商品页核对最低店：Plus成品¥50→¥54.59码愿AI（直达ai猪猪侠¥60沿用，商品页¥60行在售）；短效Plus¥22.66→¥25.29可乐Gemini专营（直达云端小铺¥58，店铺页核于12-28 07:31有货）；Claude Pro¥138.97→¥132.99小跳蛙AI仅USDT，主按钮走水獭，直达AI-MEMBER¥138.97；Claude 5X¥754.56→¥750.44 ai跑起来（直达云端¥899沿用昨日核对）；短效Gemini¥26→¥22.25小跳蛙AI，直达ai猪猪侠¥26，主按钮走水獭；Grok Super¥52.8→¥50.6猫王AI高品质源头（14天成品），直达清空；Cursor Ultra¥682.35→¥963.05比爆铺AI，直达清空。其余16档价未变，最低/直达沿用12-27核对。llms.txt本轮未列cursor_pro行，按商品页合成¥35.69/最高¥210/有货7家（AI OPC、直达月饼店铺¥210不变）。Gemini Pro 3个月：短效页全列表111行展开核对，纯显式3个月有货合格仅闪购狐¥78随机地区成品号、协议开通不质保订阅；Aishuka商城¥32.88为3-18个月拼接标题（页面标签3-18个月）、陆柒科技1-3个月¥58.61、码愿AI 3个月+少量3-6个月混合¥81.89、不足三个月¥146.16起均排除，无50个起批发合格项。闪购狐为已验证独立域名goufox.com，主按钮直达、direct清空。theyulin.com未出现绝不直链；usdt_only最低店（小新/沐风/HuaBF/秋九一/小跳蛙AI Claude Pro）主按钮走水獭。MCP JSON仍只回3条shop_floors且价与llms不对齐（如短效Plus MCP¥25.75 vs llms¥25.29、Cursor Ultra MCP¥891.6 vs llms¥963.05），最低店以商品页Description为准。",
+ "generated_at": "2026-12-28 12:36 CST",
+ "note": "2026-12-28 12:36快照（260家/33412件）。与12-28 07:35相比变动4档，商品页核对最低店：Plus成品¥54.59→¥54.58店铺602（直达ai猪猪侠¥60沿用）；短效Plus¥25.29→¥24.29可乐Gemini专营（直达云端小铺¥58沿用）；Codex额度¥28.31→¥10.28 AI创星（Codex额度畅用进阶卡6H、库存16，直达AICC¥72.8沿用250点档）；Gemini Pro 3个月¥78→¥41.2店铺IZXNXB0I（三个月成品号、高质量自动发货、不包反重力、在售；合格共4条：猫王AI高品质源头¥55.08质保1h、比爆铺AI¥58.83、闪购狐¥78协议开通不质保，直达闪购狐¥78、主按钮走水獭；1-3个月¥58.61/3-6个月混合¥81.89起/18个月/不足三个月/年卡排除，3-18个月拼接¥32.88为无货未计入，无50个起批发合格项）。其余19档价未变，最低/直达沿用07:35核对。llms.txt本轮未列cursor_pro行，按商品页合成¥35.69/最高¥210/有货7家（AI OPC、直达月饼店铺¥210不变）。theyulin.com未出现绝不直链；usdt_only最低店主按钮走水獭。MCP JSON仍只回3条shop_floors且价与llms不对齐，最低店以商品页为准。",
  "shops": {
   "gpt_plus_topup": {
    "lowest": {
@@ -17,9 +17,9 @@
   },
   "gpt_plus_month": {
    "lowest": {
-    "name": "码愿AI",
-    "price": 54.59,
-    "token": "码愿AI"
+    "name": "602",
+    "price": 54.58,
+    "token": "602"
    },
    "direct": {
     "name": "ai猪猪侠",
@@ -45,7 +45,7 @@
   "gpt_plus_short": {
    "lowest": {
     "name": "可乐Gemini专营",
-    "price": 25.29,
+    "price": 24.29,
     "token": "可乐Gemini专营"
    },
    "direct": {
@@ -191,12 +191,16 @@
   },
   "gemini_pro_3month": {
    "lowest": {
+    "name": "IZXNXB0I",
+    "price": 41.2,
+    "token": "IZXNXB0I"
+   },
+   "direct": {
     "name": "闪购狐",
     "price": 78,
     "token": "goufox.com",
     "verified": true
-   },
-   "direct": null
+   }
   },
   "grok_super": {
    "lowest": {
@@ -269,9 +273,9 @@
   },
   "codex_credit": {
    "lowest": {
-    "name": "幻境MirageAI",
-    "price": 28.31,
-    "token": "mirage"
+    "name": "AI创星",
+    "price": 10.28,
+    "token": "AI创星"
    },
    "direct": {
     "name": "AICC数卡商城",
