@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-30 12:34 CST",
- "note": "2026-12-30 12:34快照（266家/33610件）。与12-30 07:33相比变动5档，商品页核对最低店：Plus成品号¥54→¥51.4 阿尔法智选（独享双质保28天，直达ai猪猪侠¥60沿用）；Pro 100¥566.5→¥576.8 源头AI（成品号质保订阅，直达AICC¥638.8沿用）；Gemini Pro¥87.87→¥80.34 加菲猫的千层饼（一个月成品质保一个月订阅，直达ai猪猪侠¥104.5沿用）；Cursor Ultra¥980.56→¥1222.1 boji1334yd（正规实付月卡成品号质保28天，无直达）；Codex额度¥4.07→¥6.05 速速上车ai源头专卖（2H加强卡4并发，直达AICC¥72.8沿用）。Gemini Pro 3个月¥78闪购狐不变，合格显式3个月共1条、无次低（部分不满1个月¥47.59/52.94/54.08、3-18个月¥48.88、1个月到3个月随机¥49.44、3-12个月¥60.33排除，无50个起批发合格项，实时浏览器展开103行核对）。其余价未变，最低/直达沿用07:33核对。theyulin.com未出现绝不直链；usdt_only最低店主按钮走水獭。",
+ "generated_at": "2026-12-30 18:22 CST",
+ "note": "2026-12-30 18:22快照（266家/33856件）。与12-30 12:34相比变动8档，商品页核对最低店：Pro 100¥576.8→¥580 秋九一卡网（卡充CDK一个月质保订阅、仅USDT，主按钮走水獭，直达AICC¥638.8沿用）；短效Plus¥8.95→¥9.27 十二AI（带rt带帐密已接码质保1h，直达云端小铺¥58沿用）；Codex额度¥6.05→¥38.23 大个儿（官方充值100额度充个人账号，直达AICC¥72.8沿用）；Plus成品号¥51.4→¥52.43 阿尔法智选（双质保28天，直达ai猪猪侠¥60沿用）；接码号¥0.82→¥0.52 狗儿（直达AICC¥3.98沿用）；Gemini Ultra¥368.74→¥514 希思罗AI（土区卡充Ultra 100$一个月质保订阅，直达AICC¥668沿用）；短效Gemini Pro¥20.9→¥22.25 小跳蛙AI（1个月成品质保首登，直达ai猪猪侠¥26经展开核对）；Gemini Pro 3个月¥78→¥43.26 店铺 IZXNXB0I（三个月成品号高质量自动发货不包反重力，在售；合格显式3个月共4条，次低¥66.85幻境MirageAI质保首登、闪购狐¥78协议开通不质保作直达、汤姆AI源头专卖¥78.18；部分不满1个月¥47.59/52.94/54.08、3-18个月¥48.88、3-12个月¥58.5/60.33/70.32、1个月到3个月随机¥49.44排除，无50个起批发合格项，实时浏览器展开109行核对）。其余价未变，最低/直达沿用12:34核对。theyulin.com未出现绝不直链；usdt_only最低店主按钮走水獭。",
  "shops": {
   "gpt_plus_topup": {
    "lowest": {
@@ -18,7 +18,7 @@
   "gpt_plus_month": {
    "lowest": {
     "name": "阿尔法智选",
-    "price": 51.4,
+    "price": 52.43,
     "token": "阿尔法智选"
    },
    "direct": {
@@ -44,9 +44,9 @@
   },
   "gpt_plus_short": {
    "lowest": {
-    "name": "chiyu",
-    "price": 8.95,
-    "token": "chiyu"
+    "name": "十二AI",
+    "price": 9.27,
+    "token": "十二AI"
    },
    "direct": {
     "name": "云端小铺",
@@ -85,9 +85,10 @@
   },
   "gpt_pro_5x": {
    "lowest": {
-    "name": "源头AI",
-    "price": 576.8,
-    "token": "源头AI"
+    "name": "秋九一卡网",
+    "price": 580,
+    "token": "autnine.com",
+    "usdt_only": true
    },
    "direct": {
     "name": "AICC数卡商城",
@@ -164,9 +165,9 @@
   },
   "gemini_ultra": {
    "lowest": {
-    "name": "加菲猫的千层饼",
-    "price": 368.74,
-    "token": "Q443OV9C"
+    "name": "希思罗AI",
+    "price": 514,
+    "token": "希思罗AI"
    },
    "direct": {
     "name": "AICC数卡商城",
@@ -177,9 +178,9 @@
   },
   "gemini_pro_short": {
    "lowest": {
-    "name": "速速上车ai源头专卖",
-    "price": 20.9,
-    "token": "速速上车ai源头专卖"
+    "name": "小跳蛙AI",
+    "price": 22.25,
+    "token": "小跳蛙AI"
    },
    "direct": {
     "name": "ai猪猪侠",
@@ -190,12 +191,16 @@
   },
   "gemini_pro_3month": {
    "lowest": {
+    "name": "店铺 IZXNXB0I",
+    "price": 43.26,
+    "token": "IZXNXB0I"
+   },
+   "direct": {
     "name": "闪购狐",
     "price": 78,
     "token": "goufox.com",
     "verified": true
-   },
-   "direct": null
+   }
   },
   "grok_super": {
    "lowest": {
@@ -269,9 +274,9 @@
   },
   "codex_credit": {
    "lowest": {
-    "name": "速速上车ai源头专卖",
-    "price": 6.05,
-    "token": "速速上车ai源头专卖"
+    "name": "大个儿",
+    "price": 38.23,
+    "token": "大个儿"
    },
    "direct": {
     "name": "AICC数卡商城",
@@ -283,7 +288,7 @@
   "gpt_otp": {
    "lowest": {
     "name": "狗儿",
-    "price": 0.82,
+    "price": 0.52,
     "token": "狗儿"
    },
    "direct": {
