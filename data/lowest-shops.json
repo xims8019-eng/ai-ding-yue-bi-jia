@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-30 18:22 CST",
- "note": "2026-12-30 18:22快照（266家/33856件）。与12-30 12:34相比变动8档，商品页核对最低店：Pro 100¥576.8→¥580 秋九一卡网（卡充CDK一个月质保订阅、仅USDT，主按钮走水獭，直达AICC¥638.8沿用）；短效Plus¥8.95→¥9.27 十二AI（带rt带帐密已接码质保1h，直达云端小铺¥58沿用）；Codex额度¥6.05→¥38.23 大个儿（官方充值100额度充个人账号，直达AICC¥72.8沿用）；Plus成品号¥51.4→¥52.43 阿尔法智选（双质保28天，直达ai猪猪侠¥60沿用）；接码号¥0.82→¥0.52 狗儿（直达AICC¥3.98沿用）；Gemini Ultra¥368.74→¥514 希思罗AI（土区卡充Ultra 100$一个月质保订阅，直达AICC¥668沿用）；短效Gemini Pro¥20.9→¥22.25 小跳蛙AI（1个月成品质保首登，直达ai猪猪侠¥26经展开核对）；Gemini Pro 3个月¥78→¥43.26 店铺 IZXNXB0I（三个月成品号高质量自动发货不包反重力，在售；合格显式3个月共4条，次低¥66.85幻境MirageAI质保首登、闪购狐¥78协议开通不质保作直达、汤姆AI源头专卖¥78.18；部分不满1个月¥47.59/52.94/54.08、3-18个月¥48.88、3-12个月¥58.5/60.33/70.32、1个月到3个月随机¥49.44排除，无50个起批发合格项，实时浏览器展开109行核对）。其余价未变，最低/直达沿用12:34核对。theyulin.com未出现绝不直链；usdt_only最低店主按钮走水獭。",
+ "generated_at": "2026-12-31 18:34 CST",
+ "note": "2026-12-31 18:34快照（270家/34628件）。与12-31 12:34相比变动8档，商品页核对最低店：短效Plus¥2.27→¥23.58 MMB补给站（质保1小时老号，直达云端小铺¥58沿用）；Gemini Ultra¥360.18→¥514 希思罗AI（土区卡充质保24小时，直达AICC¥668沿用）；Pro 100¥576.8→¥580 秋九一卡网（仅USDT，主按钮走水獭，直达AICC¥638.8沿用）；Plus成品号¥52.43→¥52.94 ai小铺888（质保25天，直达ai猪猪侠¥60沿用）；Codex额度¥39.66→¥20.37 大个儿（50额度，直达AICC¥72.8沿用）；Gemini Pro¥87.87→¥97.66 超梦ai（官方充值质保30天，直达ai猪猪侠¥104.5沿用）；Grok Plus¥48.2→¥49 解郁杂货店（shop.xujunjiong.cc按USDT-only主按钮走水獭、不直链，直达ai猪猪侠¥62沿用）；Grok 15x¥413.79→¥433.84 领跑AI工作室（半价开通，直达ai猪猪侠¥712沿用）。Gemini Pro 3个月¥43.26不变：短效页确认三个月成品号¥43.26在售，¥40为3-18个月区间已排除，无更低显式3个月价；店铺IZXNXB0I/合格4条/直达闪购狐¥78沿用。其余价未变，最低/直达沿用。theyulin.com未出现绝不直链；usdt_only最低店主按钮走水獭。",
  "shops": {
   "gpt_plus_topup": {
    "lowest": {
@@ -17,9 +17,9 @@
   },
   "gpt_plus_month": {
    "lowest": {
-    "name": "阿尔法智选",
-    "price": 52.43,
-    "token": "阿尔法智选"
+    "name": "ai小铺888",
+    "price": 52.94,
+    "token": "ai小铺888"
    },
    "direct": {
     "name": "ai猪猪侠",
@@ -44,9 +44,9 @@
   },
   "gpt_plus_short": {
    "lowest": {
-    "name": "十二AI",
-    "price": 9.27,
-    "token": "十二AI"
+    "name": "MMB补给站",
+    "price": 23.58,
+    "token": "MMB补给站"
    },
    "direct": {
     "name": "云端小铺",
@@ -57,10 +57,9 @@
   },
   "gpt_plus_year": {
    "lowest": {
-    "name": "沐风小铺",
-    "price": 1280,
-    "token": "mfhubs.com",
-    "usdt_only": true
+    "name": "小跳蛙AI",
+    "price": 1239.99,
+    "token": "小跳蛙AI"
    },
    "direct": {
     "name": "AI-MEMBER发卡网",
@@ -87,7 +86,7 @@
    "lowest": {
     "name": "秋九一卡网",
     "price": 580,
-    "token": "autnine.com",
+    "token": "秋九一卡网",
     "usdt_only": true
    },
    "direct": {
@@ -99,9 +98,9 @@
   },
   "gpt_pro_20x": {
    "lowest": {
-    "name": "哈基米的AI小屋",
-    "price": 875.5,
-    "token": "EDNT0DJP"
+    "name": "汤姆AI源头专卖",
+    "price": 873.44,
+    "token": "tangmuai"
    },
    "direct": {
     "name": "AICC数卡商城",
@@ -112,17 +111,12 @@
   },
   "claude_pro": {
    "lowest": {
-    "name": "小跳蛙AI",
-    "price": 132.99,
-    "token": "小跳蛙AI",
-    "usdt_only": true
-   },
-   "direct": {
     "name": "AI-MEMBER发卡网",
-    "price": 138.97,
+    "price": 130.91,
     "token": "ai-member.icu",
     "verified": true
-   }
+   },
+   "direct": null
   },
   "claude_5x": {
    "lowest": {
@@ -152,9 +146,9 @@
   },
   "gemini_pro": {
    "lowest": {
-    "name": "加菲猫的千层饼",
-    "price": 80.34,
-    "token": "加菲猫的千层饼"
+    "name": "超梦ai",
+    "price": 97.66,
+    "token": "超梦ai"
    },
    "direct": {
     "name": "ai猪猪侠",
@@ -204,9 +198,9 @@
   },
   "grok_super": {
    "lowest": {
-    "name": "Ai小伙计",
-    "price": 118.45,
-    "token": "Ai小伙计"
+    "name": "云端卡",
+    "price": 143.12,
+    "token": "云端卡"
    },
    "direct": null
   },
@@ -226,9 +220,9 @@
   },
   "grok_super_15x": {
    "lowest": {
-    "name": "汤姆AI源头专卖",
-    "price": 413.79,
-    "token": "tangmuai"
+    "name": "领跑AI工作室",
+    "price": 433.84,
+    "token": "领跑AI工作室"
    },
    "direct": {
     "name": "ai猪猪侠",
@@ -239,10 +233,9 @@
   },
   "grok_heavy": {
    "lowest": {
-    "name": "秋九一卡网",
-    "price": 1270,
-    "token": "autnine.com",
-    "usdt_only": true
+    "name": "灰太狼AI订阅",
+    "price": 929.06,
+    "token": "灰太狼AI订阅"
    },
    "direct": {
     "name": "ai猪猪侠",
@@ -266,16 +259,16 @@
   },
   "cursor_ultra": {
    "lowest": {
-    "name": "boji1334yd",
-    "price": 1222.1,
-    "token": "boji1334yd"
+    "name": "灰太狼AI订阅",
+    "price": 685.47,
+    "token": "灰太狼AI订阅"
    },
    "direct": null
   },
   "codex_credit": {
    "lowest": {
     "name": "大个儿",
-    "price": 38.23,
+    "price": 20.37,
     "token": "大个儿"
    },
    "direct": {
