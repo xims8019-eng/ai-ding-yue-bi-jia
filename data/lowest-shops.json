@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-31 18:34 CST",
- "note": "2026-12-31 18:34快照（270家/34628件）。与12-31 12:34相比变动8档，商品页核对最低店：短效Plus¥2.27→¥23.58 MMB补给站（质保1小时老号，直达云端小铺¥58沿用）；Gemini Ultra¥360.18→¥514 希思罗AI（土区卡充质保24小时，直达AICC¥668沿用）；Pro 100¥576.8→¥580 秋九一卡网（仅USDT，主按钮走水獭，直达AICC¥638.8沿用）；Plus成品号¥52.43→¥52.94 ai小铺888（质保25天，直达ai猪猪侠¥60沿用）；Codex额度¥39.66→¥20.37 大个儿（50额度，直达AICC¥72.8沿用）；Gemini Pro¥87.87→¥97.66 超梦ai（官方充值质保30天，直达ai猪猪侠¥104.5沿用）；Grok Plus¥48.2→¥49 解郁杂货店（shop.xujunjiong.cc按USDT-only主按钮走水獭、不直链，直达ai猪猪侠¥62沿用）；Grok 15x¥413.79→¥433.84 领跑AI工作室（半价开通，直达ai猪猪侠¥712沿用）。Gemini Pro 3个月¥43.26不变：短效页确认三个月成品号¥43.26在售，¥40为3-18个月区间已排除，无更低显式3个月价；店铺IZXNXB0I/合格4条/直达闪购狐¥78沿用。其余价未变，最低/直达沿用。theyulin.com未出现绝不直链；usdt_only最低店主按钮走水獭。",
+ "generated_at": "2027-01-01 12:35 CST",
+ "note": "2027-01-01 12:35快照（271家/34899件）。与07:33相比变动4档，商品页核对最低店：Gemini Ultra¥514→¥368.74 加菲猫的千层饼（5X成品号仅质保首登，在售，直达AICC¥668沿用）；Plus年卡¥1239.99→¥1280 沐风小铺（iOS年卡CDK库存1、仅USDT，主按钮走水獭，直达AI-MEMBER¥1350沿用；¥1239.99为未公开库存报价不计可买最低）；短效Gemini Pro¥23.99→¥26 ai猪猪侠（已验证独立域名aizzx.me，主按钮直达该店、直达清空；¥23.99为未公开库存报价）；Codex额度¥20.37→¥19.94 大个儿（50额度库存10，直达AICC¥72.8沿用）。Gemini Pro 3个月¥43.26不变：短效页确认三个月成品号¥43.26在售，¥40为3-18个月区间已排除，无更低显式3个月价；店铺IZXNXB0I/直达闪购狐¥78沿用。其余价未变，最低/直达沿用。theyulin.com未出现绝不直链；usdt_only最低店主按钮走水獭。",
  "shops": {
   "gpt_plus_topup": {
    "lowest": {
@@ -17,9 +17,9 @@
   },
   "gpt_plus_month": {
    "lowest": {
-    "name": "ai小铺888",
-    "price": 52.94,
-    "token": "ai小铺888"
+    "name": "llcuio",
+    "price": 51.4,
+    "token": "llcuio"
    },
    "direct": {
     "name": "ai猪猪侠",
@@ -44,9 +44,9 @@
   },
   "gpt_plus_short": {
    "lowest": {
-    "name": "MMB补给站",
-    "price": 23.58,
-    "token": "MMB补给站"
+    "name": "比爆铺AI",
+    "price": 4.31,
+    "token": "比爆铺AI"
    },
    "direct": {
     "name": "云端小铺",
@@ -57,9 +57,10 @@
   },
   "gpt_plus_year": {
    "lowest": {
-    "name": "小跳蛙AI",
-    "price": 1239.99,
-    "token": "小跳蛙AI"
+    "name": "沐风小铺",
+    "price": 1280,
+    "token": "沐风小铺",
+    "usdt_only": true
    },
    "direct": {
     "name": "AI-MEMBER发卡网",
@@ -146,9 +147,9 @@
   },
   "gemini_pro": {
    "lowest": {
-    "name": "超梦ai",
-    "price": 97.66,
-    "token": "超梦ai"
+    "name": "GPT-Alipay",
+    "price": 95.95,
+    "token": "GPT-Alipay"
    },
    "direct": {
     "name": "ai猪猪侠",
@@ -159,9 +160,9 @@
   },
   "gemini_ultra": {
    "lowest": {
-    "name": "希思罗AI",
-    "price": 514,
-    "token": "希思罗AI"
+    "name": "加菲猫的千层饼",
+    "price": 368.74,
+    "token": "加菲猫的千层饼"
    },
    "direct": {
     "name": "AICC数卡商城",
@@ -172,16 +173,12 @@
   },
   "gemini_pro_short": {
    "lowest": {
-    "name": "小跳蛙AI",
-    "price": 22.25,
-    "token": "小跳蛙AI"
-   },
-   "direct": {
     "name": "ai猪猪侠",
     "price": 26,
     "token": "aizzx.me",
     "verified": true
-   }
+   },
+   "direct": null
   },
   "gemini_pro_3month": {
    "lowest": {
@@ -268,7 +265,7 @@
   "codex_credit": {
    "lowest": {
     "name": "大个儿",
-    "price": 20.37,
+    "price": 19.94,
     "token": "大个儿"
    },
    "direct": {
